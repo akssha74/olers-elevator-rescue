@@ -1,0 +1,1370 @@
+{
+ "label": "CONFIRM-v2 C2 EAGLE-I null customers_out records, C2 counties, raw files 2014-2025 (exposure only)",
+ "created_utc": "2026-09-30T07:39:16Z",
+ "method": "CONFIRM-v2 C2: EAGLE-I null customers_out records in the C2 counties, 2014-2025, from the RAW 15-minute files. build_eaglei reads customers_out with pd.to_numeric(errors='coerce').fillna(0), so the hourly build holds nulls as zeros; they are recoverable only from the raw CSVs. Files: raw/eaglei/eaglei_outages_2014..2021.csv and common.KILLED_EAGLEI/eaglei_outages_2022..2025.csv (the files build_eaglei, the audit, the calibration and B2 prep read; md5 checked against logs/eaglei_build_info.jsonl, scratch/exploratory/eaglei_hourly/build_info_2025.json and the audit's 2014-2018 build_info). A record is null if customers_out (2023: column `sum`) is empty or non-numeric (as v2_cal_nulls). Rows are streamed and kept only for the C2 county FIPS codes.",
+ "records_file": "scratch/confirm-v2/C2/eaglei_null_records.parquet",
+ "null_records_total": 9792,
+ "null_records_by_county_year": {
+  "6075": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 0,
+   "2018": 129,
+   "2019": 610,
+   "2020": 1865,
+   "2021": 143,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 351
+  },
+  "53033": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 1,
+   "2018": 219,
+   "2019": 25,
+   "2020": 61,
+   "2021": 134,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 27
+  },
+  "36005": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 8,
+   "2018": 85,
+   "2019": 115,
+   "2020": 153,
+   "2021": 174,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 1
+  },
+  "36047": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 8,
+   "2018": 85,
+   "2019": 115,
+   "2020": 153,
+   "2021": 174,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 1
+  },
+  "36061": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 8,
+   "2018": 85,
+   "2019": 115,
+   "2020": 153,
+   "2021": 174,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 1
+  },
+  "36081": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 7,
+   "2018": 56,
+   "2019": 113,
+   "2020": 137,
+   "2021": 150,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 1
+  },
+  "36085": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 8,
+   "2018": 85,
+   "2019": 115,
+   "2020": 153,
+   "2021": 174,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 1
+  },
+  "39061": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 8,
+   "2018": 97,
+   "2019": 128,
+   "2020": 1343,
+   "2021": 47,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 253
+  },
+  "24031": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 3,
+   "2018": 12,
+   "2019": 24,
+   "2020": 788,
+   "2021": 7,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 2
+  },
+  "27123": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 2,
+   "2018": 8,
+   "2019": 22,
+   "2020": 227,
+   "2021": 208,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 231
+  },
+  "53061": {
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 0,
+   "2018": 0,
+   "2019": 9,
+   "2020": 13,
+   "2021": 113,
+   "2022": 0,
+   "2023": 0,
+   "2024": 0,
+   "2025": 74
+  }
+ },
+ "audit_rawstats_crosscheck": {
+  "compared": "empty customers_out rows per county-year vs /tmp/post_unseal_audit/rawstats (audit counties only)",
+  "disagreements": {}
+ },
+ "files": [
+  {
+   "year": 2014,
+   "file": "raw/eaglei/eaglei_outages_2014.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 1689460,
+   "first_record": "2014-11-01 04:00:00",
+   "last_record": "2014-12-31 00:00:00",
+   "c2_rows": 28851,
+   "c2_null_rows": 0,
+   "by_county": {
+    "6075": {
+     "rows": 0,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 0,
+     "days_with_null_row": 0
+    },
+    "53033": {
+     "rows": 3096,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 60,
+     "days_with_null_row": 0
+    },
+    "36005": {
+     "rows": 2346,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 60,
+     "days_with_null_row": 0
+    },
+    "36047": {
+     "rows": 5407,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 61,
+     "days_with_null_row": 0
+    },
+    "36061": {
+     "rows": 1918,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 59,
+     "days_with_null_row": 0
+    },
+    "36081": {
+     "rows": 5145,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 61,
+     "days_with_null_row": 0
+    },
+    "36085": {
+     "rows": 1624,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 60,
+     "days_with_null_row": 0
+    },
+    "39061": {
+     "rows": 4364,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 60,
+     "days_with_null_row": 0
+    },
+    "24031": {
+     "rows": 1629,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 56,
+     "days_with_null_row": 0
+    },
+    "27123": {
+     "rows": 3322,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 61,
+     "days_with_null_row": 0
+    },
+    "53061": {
+     "rows": 0,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 0,
+     "days_with_null_row": 0
+    }
+   },
+   "secs": 3.5,
+   "md5": "c7bfcf4b7fd26292f8d8801a26e8c52f",
+   "md5_reference": "/tmp/post_unseal_audit/eaglei_hourly/build_info_2014.json",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2015,
+   "file": "raw/eaglei/eaglei_outages_2015.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 12939157,
+   "first_record": "2015-01-01 00:00:00",
+   "last_record": "2015-12-31 00:00:00",
+   "c2_rows": 206689,
+   "c2_null_rows": 0,
+   "by_county": {
+    "6075": {
+     "rows": 0,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 0,
+     "days_with_null_row": 0
+    },
+    "53033": {
+     "rows": 24845,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 363,
+     "days_with_null_row": 0
+    },
+    "36005": {
+     "rows": 16794,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 364,
+     "days_with_null_row": 0
+    },
+    "36047": {
+     "rows": 31640,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 364,
+     "days_with_null_row": 0
+    },
+    "36061": {
+     "rows": 16179,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 361,
+     "days_with_null_row": 0
+    },
+    "36081": {
+     "rows": 31906,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36085": {
+     "rows": 13375,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 362,
+     "days_with_null_row": 0
+    },
+    "39061": {
+     "rows": 27848,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 360,
+     "days_with_null_row": 0
+    },
+    "24031": {
+     "rows": 20743,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 354,
+     "days_with_null_row": 0
+    },
+    "27123": {
+     "rows": 23170,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 364,
+     "days_with_null_row": 0
+    },
+    "53061": {
+     "rows": 189,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 13,
+     "days_with_null_row": 0
+    }
+   },
+   "secs": 32.3,
+   "md5": "774d837e6a0d4f20aab5c82448538d37",
+   "md5_reference": "/tmp/post_unseal_audit/eaglei_hourly/build_info_2015.json",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2016,
+   "file": "raw/eaglei/eaglei_outages_2016.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 13306024,
+   "first_record": "2016-01-01 00:00:00",
+   "last_record": "2016-12-31 00:00:00",
+   "c2_rows": 195094,
+   "c2_null_rows": 0,
+   "by_county": {
+    "6075": {
+     "rows": 0,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 0,
+     "days_with_null_row": 0
+    },
+    "53033": {
+     "rows": 33369,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "36005": {
+     "rows": 14539,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 363,
+     "days_with_null_row": 0
+    },
+    "36047": {
+     "rows": 31018,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "36061": {
+     "rows": 11847,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 363,
+     "days_with_null_row": 0
+    },
+    "36081": {
+     "rows": 29544,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "36085": {
+     "rows": 10843,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 363,
+     "days_with_null_row": 0
+    },
+    "39061": {
+     "rows": 27427,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 364,
+     "days_with_null_row": 0
+    },
+    "24031": {
+     "rows": 26187,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "27123": {
+     "rows": 10238,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 251,
+     "days_with_null_row": 0
+    },
+    "53061": {
+     "rows": 82,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 4,
+     "days_with_null_row": 0
+    }
+   },
+   "secs": 30.0,
+   "md5": "8e4e85e81db474a708278aabef1198ec",
+   "md5_reference": "/tmp/post_unseal_audit/eaglei_hourly/build_info_2016.json",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2017,
+   "file": "raw/eaglei/eaglei_outages_2017.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 15078364,
+   "first_record": "2017-01-01 00:00:00",
+   "last_record": "2017-12-31 00:00:00",
+   "c2_rows": 198751,
+   "c2_null_rows": 53,
+   "by_county": {
+    "6075": {
+     "rows": 1,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 1,
+     "days_with_null_row": 0
+    },
+    "53033": {
+     "rows": 34075,
+     "null_rows": 1,
+     "empty_rows": 1,
+     "days_with_row": 365,
+     "days_with_null_row": 1
+    },
+    "36005": {
+     "rows": 14661,
+     "null_rows": 8,
+     "empty_rows": 8,
+     "days_with_row": 364,
+     "days_with_null_row": 7
+    },
+    "36047": {
+     "rows": 32375,
+     "null_rows": 8,
+     "empty_rows": 8,
+     "days_with_row": 365,
+     "days_with_null_row": 7
+    },
+    "36061": {
+     "rows": 12648,
+     "null_rows": 8,
+     "empty_rows": 8,
+     "days_with_row": 330,
+     "days_with_null_row": 7
+    },
+    "36081": {
+     "rows": 31467,
+     "null_rows": 7,
+     "empty_rows": 7,
+     "days_with_row": 365,
+     "days_with_null_row": 7
+    },
+    "36085": {
+     "rows": 9345,
+     "null_rows": 8,
+     "empty_rows": 8,
+     "days_with_row": 334,
+     "days_with_null_row": 7
+    },
+    "39061": {
+     "rows": 25328,
+     "null_rows": 8,
+     "empty_rows": 8,
+     "days_with_row": 346,
+     "days_with_null_row": 6
+    },
+    "24031": {
+     "rows": 23505,
+     "null_rows": 3,
+     "empty_rows": 3,
+     "days_with_row": 364,
+     "days_with_null_row": 3
+    },
+    "27123": {
+     "rows": 14964,
+     "null_rows": 2,
+     "empty_rows": 2,
+     "days_with_row": 278,
+     "days_with_null_row": 2
+    },
+    "53061": {
+     "rows": 382,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 6,
+     "days_with_null_row": 0
+    }
+   },
+   "secs": 38.1,
+   "md5": "4faaeeb3b3e8e2d13d0e9238617ce3ce",
+   "md5_reference": "/tmp/post_unseal_audit/eaglei_hourly/build_info_2017.json",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2018,
+   "file": "raw/eaglei/eaglei_outages_2018.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 21776806,
+   "first_record": "2018-01-01 00:00:00",
+   "last_record": "2018-12-31 00:00:00",
+   "c2_rows": 208483,
+   "c2_null_rows": 861,
+   "by_county": {
+    "6075": {
+     "rows": 13651,
+     "null_rows": 129,
+     "empty_rows": 129,
+     "days_with_row": 210,
+     "days_with_null_row": 43
+    },
+    "53033": {
+     "rows": 32750,
+     "null_rows": 219,
+     "empty_rows": 219,
+     "days_with_row": 365,
+     "days_with_null_row": 19
+    },
+    "36005": {
+     "rows": 18346,
+     "null_rows": 85,
+     "empty_rows": 85,
+     "days_with_row": 364,
+     "days_with_null_row": 55
+    },
+    "36047": {
+     "rows": 33740,
+     "null_rows": 85,
+     "empty_rows": 85,
+     "days_with_row": 365,
+     "days_with_null_row": 55
+    },
+    "36061": {
+     "rows": 85,
+     "null_rows": 85,
+     "empty_rows": 85,
+     "days_with_row": 55,
+     "days_with_null_row": 55
+    },
+    "36081": {
+     "rows": 32872,
+     "null_rows": 56,
+     "empty_rows": 56,
+     "days_with_row": 365,
+     "days_with_null_row": 41
+    },
+    "36085": {
+     "rows": 85,
+     "null_rows": 85,
+     "empty_rows": 85,
+     "days_with_row": 55,
+     "days_with_null_row": 55
+    },
+    "39061": {
+     "rows": 28065,
+     "null_rows": 97,
+     "empty_rows": 97,
+     "days_with_row": 365,
+     "days_with_null_row": 30
+    },
+    "24031": {
+     "rows": 26024,
+     "null_rows": 12,
+     "empty_rows": 12,
+     "days_with_row": 364,
+     "days_with_null_row": 12
+    },
+    "27123": {
+     "rows": 22852,
+     "null_rows": 8,
+     "empty_rows": 8,
+     "days_with_row": 363,
+     "days_with_null_row": 8
+    },
+    "53061": {
+     "rows": 13,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 2,
+     "days_with_null_row": 0
+    }
+   },
+   "secs": 54.4,
+   "md5": "726543e4a392e220108b035ba4c52e43",
+   "md5_reference": "/tmp/post_unseal_audit/eaglei_hourly/build_info_2018.json",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2019,
+   "file": "raw/eaglei/eaglei_outages_2019.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 24074122,
+   "first_record": "2019-01-01 00:00:00",
+   "last_record": "2019-12-31 00:00:00",
+   "c2_rows": 228679,
+   "c2_null_rows": 1391,
+   "by_county": {
+    "6075": {
+     "rows": 25942,
+     "null_rows": 610,
+     "empty_rows": 610,
+     "days_with_row": 365,
+     "days_with_null_row": 107
+    },
+    "53033": {
+     "rows": 33544,
+     "null_rows": 25,
+     "empty_rows": 25,
+     "days_with_row": 365,
+     "days_with_null_row": 15
+    },
+    "36005": {
+     "rows": 16919,
+     "null_rows": 115,
+     "empty_rows": 115,
+     "days_with_row": 364,
+     "days_with_null_row": 72
+    },
+    "36047": {
+     "rows": 32809,
+     "null_rows": 115,
+     "empty_rows": 115,
+     "days_with_row": 365,
+     "days_with_null_row": 72
+    },
+    "36061": {
+     "rows": 2838,
+     "null_rows": 115,
+     "empty_rows": 115,
+     "days_with_row": 155,
+     "days_with_null_row": 72
+    },
+    "36081": {
+     "rows": 32298,
+     "null_rows": 113,
+     "empty_rows": 113,
+     "days_with_row": 365,
+     "days_with_null_row": 57
+    },
+    "36085": {
+     "rows": 2209,
+     "null_rows": 115,
+     "empty_rows": 115,
+     "days_with_row": 154,
+     "days_with_null_row": 72
+    },
+    "39061": {
+     "rows": 26992,
+     "null_rows": 128,
+     "empty_rows": 128,
+     "days_with_row": 365,
+     "days_with_null_row": 31
+    },
+    "24031": {
+     "rows": 26199,
+     "null_rows": 24,
+     "empty_rows": 24,
+     "days_with_row": 365,
+     "days_with_null_row": 15
+    },
+    "27123": {
+     "rows": 19410,
+     "null_rows": 22,
+     "empty_rows": 22,
+     "days_with_row": 365,
+     "days_with_null_row": 13
+    },
+    "53061": {
+     "rows": 9519,
+     "null_rows": 9,
+     "empty_rows": 9,
+     "days_with_row": 200,
+     "days_with_null_row": 6
+    }
+   },
+   "secs": 41.5,
+   "md5": "0ff77af0106486eb7bdc6c5051bd916a",
+   "md5_reference": "logs/eaglei_build_info.jsonl",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2020,
+   "file": "raw/eaglei/eaglei_outages_2020.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 25545517,
+   "first_record": "2020-01-01 00:00:00",
+   "last_record": "2020-12-31 00:00:00",
+   "c2_rows": 243493,
+   "c2_null_rows": 5046,
+   "by_county": {
+    "6075": {
+     "rows": 22348,
+     "null_rows": 1865,
+     "empty_rows": 1865,
+     "days_with_row": 365,
+     "days_with_null_row": 128
+    },
+    "53033": {
+     "rows": 34472,
+     "null_rows": 61,
+     "empty_rows": 61,
+     "days_with_row": 366,
+     "days_with_null_row": 32
+    },
+    "36005": {
+     "rows": 18838,
+     "null_rows": 153,
+     "empty_rows": 153,
+     "days_with_row": 363,
+     "days_with_null_row": 67
+    },
+    "36047": {
+     "rows": 30517,
+     "null_rows": 153,
+     "empty_rows": 153,
+     "days_with_row": 366,
+     "days_with_null_row": 67
+    },
+    "36061": {
+     "rows": 9387,
+     "null_rows": 153,
+     "empty_rows": 153,
+     "days_with_row": 359,
+     "days_with_null_row": 67
+    },
+    "36081": {
+     "rows": 30491,
+     "null_rows": 137,
+     "empty_rows": 137,
+     "days_with_row": 366,
+     "days_with_null_row": 62
+    },
+    "36085": {
+     "rows": 9066,
+     "null_rows": 153,
+     "empty_rows": 153,
+     "days_with_row": 358,
+     "days_with_null_row": 67
+    },
+    "39061": {
+     "rows": 25046,
+     "null_rows": 1343,
+     "empty_rows": 1343,
+     "days_with_row": 365,
+     "days_with_null_row": 54
+    },
+    "24031": {
+     "rows": 25280,
+     "null_rows": 788,
+     "empty_rows": 788,
+     "days_with_row": 366,
+     "days_with_null_row": 23
+    },
+    "27123": {
+     "rows": 19604,
+     "null_rows": 227,
+     "empty_rows": 227,
+     "days_with_row": 365,
+     "days_with_null_row": 82
+    },
+    "53061": {
+     "rows": 18444,
+     "null_rows": 13,
+     "empty_rows": 13,
+     "days_with_row": 364,
+     "days_with_null_row": 7
+    }
+   },
+   "secs": 56.4,
+   "md5": "3b1e76e7ff0445da2b9a2fe4819c0e88",
+   "md5_reference": "logs/eaglei_build_info.jsonl",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2021,
+   "file": "raw/eaglei/eaglei_outages_2021.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 24826102,
+   "first_record": "2021-01-01 00:00:00",
+   "last_record": "2021-12-31 00:00:00",
+   "c2_rows": 254919,
+   "c2_null_rows": 1498,
+   "by_county": {
+    "6075": {
+     "rows": 22369,
+     "null_rows": 143,
+     "empty_rows": 143,
+     "days_with_row": 353,
+     "days_with_null_row": 64
+    },
+    "53033": {
+     "rows": 34416,
+     "null_rows": 134,
+     "empty_rows": 134,
+     "days_with_row": 365,
+     "days_with_null_row": 32
+    },
+    "36005": {
+     "rows": 20617,
+     "null_rows": 174,
+     "empty_rows": 174,
+     "days_with_row": 364,
+     "days_with_null_row": 44
+    },
+    "36047": {
+     "rows": 31797,
+     "null_rows": 174,
+     "empty_rows": 174,
+     "days_with_row": 365,
+     "days_with_null_row": 44
+    },
+    "36061": {
+     "rows": 11069,
+     "null_rows": 174,
+     "empty_rows": 174,
+     "days_with_row": 362,
+     "days_with_null_row": 44
+    },
+    "36081": {
+     "rows": 31865,
+     "null_rows": 150,
+     "empty_rows": 150,
+     "days_with_row": 365,
+     "days_with_null_row": 40
+    },
+    "36085": {
+     "rows": 9489,
+     "null_rows": 174,
+     "empty_rows": 174,
+     "days_with_row": 358,
+     "days_with_null_row": 44
+    },
+    "39061": {
+     "rows": 26962,
+     "null_rows": 47,
+     "empty_rows": 47,
+     "days_with_row": 365,
+     "days_with_null_row": 31
+    },
+    "24031": {
+     "rows": 26140,
+     "null_rows": 7,
+     "empty_rows": 7,
+     "days_with_row": 365,
+     "days_with_null_row": 5
+    },
+    "27123": {
+     "rows": 20254,
+     "null_rows": 208,
+     "empty_rows": 208,
+     "days_with_row": 364,
+     "days_with_null_row": 99
+    },
+    "53061": {
+     "rows": 19941,
+     "null_rows": 113,
+     "empty_rows": 113,
+     "days_with_row": 364,
+     "days_with_null_row": 10
+    }
+   },
+   "secs": 36.9,
+   "md5": "b5a5912be793ca22dddcc73ca2c3379d",
+   "md5_reference": "logs/eaglei_build_info.jsonl",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2022,
+   "file": "../../disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2022.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 25796465,
+   "first_record": "2022-01-01 00:00:00",
+   "last_record": "2022-12-31 23:45:00",
+   "c2_rows": 260061,
+   "c2_null_rows": 0,
+   "by_county": {
+    "6075": {
+     "rows": 24465,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "53033": {
+     "rows": 33849,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36005": {
+     "rows": 20583,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 364,
+     "days_with_null_row": 0
+    },
+    "36047": {
+     "rows": 30652,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36061": {
+     "rows": 13050,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36081": {
+     "rows": 31202,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36085": {
+     "rows": 10736,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 359,
+     "days_with_null_row": 0
+    },
+    "39061": {
+     "rows": 28000,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "24031": {
+     "rows": 26046,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "27123": {
+     "rows": 20134,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "53061": {
+     "rows": 21344,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    }
+   },
+   "secs": 54.8,
+   "md5": "0cd04f23ac90ec4ec20ce3a63dcfa25a",
+   "md5_reference": "logs/eaglei_build_info.jsonl",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2023,
+   "file": "../../disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2023.csv",
+   "value_column": "sum",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "sum",
+    "run_start_time"
+   ],
+   "rows": 26101051,
+   "first_record": "2023-01-01 00:00:00",
+   "last_record": "2023-12-31 23:45:00",
+   "c2_rows": 241030,
+   "c2_null_rows": 0,
+   "by_county": {
+    "6075": {
+     "rows": 26674,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "53033": {
+     "rows": 33397,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36005": {
+     "rows": 13419,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 362,
+     "days_with_null_row": 0
+    },
+    "36047": {
+     "rows": 27720,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36061": {
+     "rows": 9445,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 360,
+     "days_with_null_row": 0
+    },
+    "36081": {
+     "rows": 28179,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36085": {
+     "rows": 9192,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 357,
+     "days_with_null_row": 0
+    },
+    "39061": {
+     "rows": 26274,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "24031": {
+     "rows": 25567,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "27123": {
+     "rows": 21358,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 364,
+     "days_with_null_row": 0
+    },
+    "53061": {
+     "rows": 19805,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    }
+   },
+   "secs": 57.6,
+   "md5": "4ef3f9290884b4151a43333d28f67369",
+   "md5_reference": "logs/eaglei_build_info.jsonl",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2024,
+   "file": "../../disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2024.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time",
+    "total_customers"
+   ],
+   "rows": 27701334,
+   "first_record": "2024-01-01 00:00:00",
+   "last_record": "2024-12-31 23:45:00",
+   "c2_rows": 254751,
+   "c2_null_rows": 0,
+   "by_county": {
+    "6075": {
+     "rows": 25869,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "53033": {
+     "rows": 34655,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "36005": {
+     "rows": 15202,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "36047": {
+     "rows": 29564,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "36061": {
+     "rows": 10772,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 365,
+     "days_with_null_row": 0
+    },
+    "36081": {
+     "rows": 30175,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "36085": {
+     "rows": 10168,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 357,
+     "days_with_null_row": 0
+    },
+    "39061": {
+     "rows": 26900,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "24031": {
+     "rows": 27921,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "27123": {
+     "rows": 23029,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    },
+    "53061": {
+     "rows": 20496,
+     "null_rows": 0,
+     "empty_rows": 0,
+     "days_with_row": 366,
+     "days_with_null_row": 0
+    }
+   },
+   "secs": 30.5,
+   "md5": "13183facf56c196c061a238303c87973",
+   "md5_reference": "logs/eaglei_build_info.jsonl",
+   "md5_matches_reference": true
+  },
+  {
+   "year": 2025,
+   "file": "../../disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2025.csv",
+   "value_column": "customers_out",
+   "header": [
+    "fips_code",
+    "county",
+    "state",
+    "customers_out",
+    "run_start_time"
+   ],
+   "rows": 30482141,
+   "first_record": "2025-01-01 00:00:00",
+   "last_record": "2025-12-31 23:45:00",
+   "c2_rows": 258734,
+   "c2_null_rows": 943,
+   "by_county": {
+    "6075": {
+     "rows": 27420,
+     "null_rows": 351,
+     "empty_rows": 351,
+     "days_with_row": 365,
+     "days_with_null_row": 14
+    },
+    "53033": {
+     "rows": 34732,
+     "null_rows": 27,
+     "empty_rows": 27,
+     "days_with_row": 365,
+     "days_with_null_row": 26
+    },
+    "36005": {
+     "rows": 16604,
+     "null_rows": 1,
+     "empty_rows": 1,
+     "days_with_row": 365,
+     "days_with_null_row": 1
+    },
+    "36047": {
+     "rows": 31089,
+     "null_rows": 1,
+     "empty_rows": 1,
+     "days_with_row": 365,
+     "days_with_null_row": 1
+    },
+    "36061": {
+     "rows": 12643,
+     "null_rows": 1,
+     "empty_rows": 1,
+     "days_with_row": 362,
+     "days_with_null_row": 1
+    },
+    "36081": {
+     "rows": 30775,
+     "null_rows": 1,
+     "empty_rows": 1,
+     "days_with_row": 365,
+     "days_with_null_row": 1
+    },
+    "36085": {
+     "rows": 12025,
+     "null_rows": 1,
+     "empty_rows": 1,
+     "days_with_row": 364,
+     "days_with_null_row": 1
+    },
+    "39061": {
+     "rows": 27273,
+     "null_rows": 253,
+     "empty_rows": 253,
+     "days_with_row": 361,
+     "days_with_null_row": 17
+    },
+    "24031": {
+     "rows": 28137,
+     "null_rows": 2,
+     "empty_rows": 2,
+     "days_with_row": 365,
+     "days_with_null_row": 2
+    },
+    "27123": {
+     "rows": 21008,
+     "null_rows": 231,
+     "empty_rows": 231,
+     "days_with_row": 364,
+     "days_with_null_row": 19
+    },
+    "53061": {
+     "rows": 17028,
+     "null_rows": 74,
+     "empty_rows": 74,
+     "days_with_row": 323,
+     "days_with_null_row": 64
+    }
+   },
+   "secs": 321.0,
+   "md5": "cd2feb1282a42fb048cb6885398bc1cc",
+   "md5_reference": "scratch/exploratory/eaglei_hourly/build_info_2025.json",
+   "md5_matches_reference": true
+  }
+ ]
+}

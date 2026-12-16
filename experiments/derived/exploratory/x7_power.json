@@ -1,0 +1,2769 @@
+{
+ "label": "EXPLORATORY. Development data only (2022-2024 pilot events; 2020-2021 and 2025 exposure-only in X7). Informs the confirmatory preregistration; not confirmatory evidence.",
+ "step": "X7",
+ "choices": "pilot definitions reused unchanged (events.episodes, events.link, estimate.prep window rule). 2025 exposure is\n  built from the EAGLE-I 2025 file with build_eaglei.build (same code as 2019-2024). 2025 eligibility uses 2024 NFIRS\n  aggregates for the 650 candidate counties. Projections: (a) design scaling: pilot bootstrap deviations scaled by\n  sqrt of the ratio of (X'X)^-1 diagonal elements (keeps the pilot's skewed shape; a normal approximation is also\n  reported but fails the pilot self-check); (b) stratified event resampling: each block event is replaced by a\n  pilot event drawn from the same pilot quartile of event design size (sum of onset3), 2,000 replicates.",
+ "outcome_access": "no NFIRS outcome counts read for 2020-2021 windows or any 2025 data; 2025 eligibility from 2024 NFIRS aggregates (prior-year rule)",
+ "block_2020_2021": {
+  "events_all_by_year": {
+   "2020": 154,
+   "2021": 218
+  },
+  "events_pilot_definition_by_year": {
+   "2020": 62,
+   "2021": 60
+  },
+  "events_with_eligible_county_by_year": {
+   "2020": 50,
+   "2021": 42
+  },
+  "eligible_outage_county_windows": 326,
+  "eligible_counties_unique": 204,
+  "eligible_county_years": {
+   "2020": 471,
+   "2021": 415
+  },
+  "design_rows": 22374,
+  "design_rows_with_G_prediction": 22374,
+  "events_with_design_rows": 92,
+  "rows_overlapping_pilot_windows": 0,
+  "newly_out_proxy_sum_onset3_over_3": 25326220.50083979,
+  "design_leverage_top": {
+   "onset3": [
+    {
+     "event_id": 317,
+     "fips": 48201,
+     "county": "Harris, TX",
+     "uc": 0.18249469547832614,
+     "share": 0.1289567721186758,
+     "event_start_utc": "2021-02-14 02:00:00"
+    },
+    {
+     "event_id": 317,
+     "fips": 48039,
+     "county": "Brazoria, TX",
+     "uc": 0.0494298160428401,
+     "share": 0.05150382180952157,
+     "event_start_utc": "2021-02-14 02:00:00"
+    },
+    {
+     "event_id": 418,
+     "fips": 26163,
+     "county": "Wayne, MI",
+     "uc": 0.1509190810095849,
+     "share": 0.041701513889858176,
+     "event_start_utc": "2021-08-10 09:00:00"
+    },
+    {
+     "event_id": 226,
+     "fips": 17031,
+     "county": "Cook, IL",
+     "uc": 0.2058508598723316,
+     "share": 0.033034063260358446,
+     "event_start_utc": "2020-08-10 14:00:00"
+    },
+    {
+     "event_id": 317,
+     "fips": 48439,
+     "county": "Tarrant, TX",
+     "uc": 0.0802950917645838,
+     "share": 0.02764975467472206,
+     "event_start_utc": "2021-02-14 02:00:00"
+    }
+   ],
+   "onset3_x_uc": [
+    {
+     "event_id": 166,
+     "fips": 37089,
+     "county": "Henderson, NC",
+     "uc": 60.291666666666664,
+     "share": 0.5050782889295432,
+     "event_start_utc": "2020-04-12 17:00:00"
+    },
+    {
+     "event_id": 271,
+     "fips": 37089,
+     "county": "Henderson, NC",
+     "uc": 60.291666666666664,
+     "share": 0.30819540621125197,
+     "event_start_utc": "2020-10-28 22:00:00"
+    },
+    {
+     "event_id": 222,
+     "fips": 37129,
+     "county": "New Hanover, NC",
+     "uc": 4.800314465408805,
+     "share": 0.11773267745193414,
+     "event_start_utc": "2020-08-04 02:00:00"
+    },
+    {
+     "event_id": 182,
+     "fips": 37119,
+     "county": "Mecklenburg, NC",
+     "uc": 2.7531591651284963,
+     "share": 0.02163242557485222,
+     "event_start_utc": "2020-05-22 20:00:00"
+    },
+    {
+     "event_id": 166,
+     "fips": 37119,
+     "county": "Mecklenburg, NC",
+     "uc": 2.7531591651284963,
+     "share": 0.01021639506133862,
+     "event_start_utc": "2020-04-12 17:00:00"
+    }
+   ]
+  }
+ },
+ "eaglei_2025_build": {
+  "year": 2025,
+  "source": "../disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2025.csv",
+  "md5": "cd2feb1282a42fb048cb6885398bc1cc",
+  "bytes": 1402347695,
+  "rows_15min": 30482141,
+  "rows_bad_fips": 0,
+  "county_hours_nonzero": 8874464,
+  "counties": 3076,
+  "hours_with_no_snapshot": 2,
+  "hours_with_partial_snapshots": 2,
+  "gap_hours_first20": [
+   "2025-03-20 21:00:00",
+   "2025-03-20 22:00:00"
+  ],
+  "secs": 86.9
+ },
+ "block_2025": {
+  "events_all": 231,
+  "events_pilot_definition": 66,
+  "events_with_eligible_county": 46,
+  "eligible_outage_county_windows": 97,
+  "eligible_counties_unique": 81,
+  "eligible_counties_not_in_pilot_panel": 1,
+  "eligible_county_years_2025": 509,
+  "counties_ge12_353_in_2024_not_candidates_eligibility_unknown": 35,
+  "design_rows": 7225,
+  "events_with_design_rows": 46,
+  "newly_out_proxy_sum_onset3_over_3": 6970943.75,
+  "design_leverage_top": {
+   "onset3": [
+    {
+     "event_id": 281,
+     "fips": 6071,
+     "county": "San Bernardino, CA",
+     "uc": 0.06943150656411537,
+     "share": 0.567280223801173,
+     "event_start_utc": "2025-01-09 15:00:00"
+    },
+    {
+     "event_id": 280,
+     "fips": 6111,
+     "county": "Ventura, CA",
+     "uc": 0.0669336204345554,
+     "share": 0.3715120444751246,
+     "event_start_utc": "2025-01-08 21:00:00"
+    },
+    {
+     "event_id": 355,
+     "fips": 42003,
+     "county": "Allegheny, PA",
+     "uc": 0.0949418885254944,
+     "share": 0.01822243552978006,
+     "event_start_utc": "2025-04-29 20:00:00"
+    },
+    {
+     "event_id": 495,
+     "fips": 6075,
+     "county": "San Francisco, CA",
+     "uc": 0.6001296763335924,
+     "share": 0.0042789571808016244,
+     "event_start_utc": "2025-12-20 22:00:00"
+    },
+    {
+     "event_id": 468,
+     "fips": 53033,
+     "county": "King, WA",
+     "uc": 0.2493421489524189,
+     "share": 0.0021648501996510074,
+     "event_start_utc": "2025-10-25 14:00:00"
+    }
+   ],
+   "onset3_x_uc": [
+    {
+     "event_id": 281,
+     "fips": 6071,
+     "county": "San Bernardino, CA",
+     "uc": 0.06943150656411537,
+     "share": 0.3839924618219886,
+     "event_start_utc": "2025-01-09 15:00:00"
+    },
+    {
+     "event_id": 280,
+     "fips": 6111,
+     "county": "Ventura, CA",
+     "uc": 0.0669336204345554,
+     "share": 0.23370790839371627,
+     "event_start_utc": "2025-01-08 21:00:00"
+    },
+    {
+     "event_id": 495,
+     "fips": 6075,
+     "county": "San Francisco, CA",
+     "uc": 0.6001296763335924,
+     "share": 0.21639141360021052,
+     "event_start_utc": "2025-12-20 22:00:00"
+    },
+    {
+     "event_id": 397,
+     "fips": 37063,
+     "county": "Durham, NC",
+     "uc": 2.8656790945406123,
+     "share": 0.04611243881139861,
+     "event_start_utc": "2025-06-19 22:00:00"
+    },
+    {
+     "event_id": 355,
+     "fips": 42003,
+     "county": "Allegheny, PA",
+     "uc": 0.0949418885254944,
+     "share": 0.023063968274864847,
+     "event_start_utc": "2025-04-29 20:00:00"
+    }
+   ]
+  },
+  "checks": {
+   "pilot_definition_2024_events_in_2024_2025_rebuild": 92,
+   "pilot_2024_events": 92,
+   "eligibility_rule_reimplementation_agreement_2024": 1.0,
+   "gap_hours_2024_2025": 10
+  },
+  "note": "2025 counterfactual predictions do not exist yet (weather and instruments end in 2024); 2025 NFIRS availability was not checked (sealed)."
+ },
+ "projections": {
+  "pilot_self_check": {
+   "n_events": 150,
+   "design_size_sum_onset3": 141009849.37091064,
+   "events_per_pilot_size_quartile": [
+    38,
+    37,
+    37,
+    38
+   ],
+   "E1": {
+    "T": {
+     "pilot_beta": 0.013007580897596295,
+     "pilot_ci95": [
+      0.004853579599854588,
+      0.041951366735828874
+     ],
+     "pilot_width": 0.03709778713597429,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.03709778713597429,
+      "power_bootstrap_shape": {
+       "pilot": 0.7785,
+       "half_pilot": 0.4435,
+       "pilot_ci_lower": 0.3915
+      },
+      "power_normal_approx": {
+       "pilot": 0.27952230422722585,
+       "half_pilot": 0.10560819425714936,
+       "pilot_ci_lower": 0.08063088957646092
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014021889099992926,
+      "q025": 0.005145133647809268,
+      "q975": 0.04236865022270248,
+      "projected_width": 0.037223516574893215,
+      "power": {
+       "pilot": 0.795,
+       "half_pilot": 0.44,
+       "pilot_ci_lower": 0.392
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.013298953080401198,
+     "pilot_ci95": [
+      0.005009558183010814,
+      0.04301912000122665
+     ],
+     "pilot_width": 0.03800956181821584,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.03800956181821584,
+      "power_bootstrap_shape": {
+       "pilot": 0.7805,
+       "half_pilot": 0.4455,
+       "pilot_ci_lower": 0.396
+      },
+      "power_normal_approx": {
+       "pilot": 0.27854592094249997,
+       "half_pilot": 0.10536678700900515,
+       "pilot_ci_lower": 0.0810914918249065
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014312792642993927,
+      "q025": 0.005329524669731726,
+      "q975": 0.04340220596202862,
+      "projected_width": 0.0380726812922969,
+      "power": {
+       "pilot": 0.8005,
+       "half_pilot": 0.4425,
+       "pilot_ci_lower": 0.3945
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.013125735958569024,
+     "pilot_ci95": [
+      0.004658716061318151,
+      0.04330829771720315
+     ],
+     "pilot_width": 0.038649581655884994,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.038649581655884994,
+      "power_bootstrap_shape": {
+       "pilot": 0.7585,
+       "half_pilot": 0.4395,
+       "pilot_ci_lower": 0.3865
+      },
+      "power_normal_approx": {
+       "pilot": 0.2652603878799299,
+       "half_pilot": 0.10209376521404935,
+       "pilot_ci_lower": 0.07593958715533154
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014124441490762342,
+      "q025": 0.004954945605868171,
+      "q975": 0.043550783660168874,
+      "projected_width": 0.0385958380543007,
+      "power": {
+       "pilot": 0.782,
+       "half_pilot": 0.435,
+       "pilot_ci_lower": 0.3855
+      }
+     }
+    }
+   },
+   "B": {
+    "T": {
+     "pilot_beta": 0.08920870333031031,
+     "pilot_ci95": [
+      0.028991256701543743,
+      0.31854707668246074
+     ],
+     "pilot_width": 0.289555819980917,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.289555819980917,
+      "power_bootstrap_shape": {
+       "pilot": 0.697,
+       "half_pilot": 0.426,
+       "pilot_ci_lower": 0.3855
+      },
+      "power_normal_approx": {
+       "pilot": 0.22670518228282097,
+       "half_pilot": 0.09270202364346039,
+       "pilot_ci_lower": 0.06782121560775464
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.09748361406676445,
+      "q025": 0.02928116356649893,
+      "q975": 0.3204639682904362,
+      "projected_width": 0.2911828047239373,
+      "power": {
+       "pilot": 0.7155,
+       "half_pilot": 0.4305,
+       "pilot_ci_lower": 0.3935
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.09093488956017298,
+     "pilot_ci95": [
+      0.02953497954129677,
+      0.3260913454703075
+     ],
+     "pilot_width": 0.29655636592901075,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.29655636592901075,
+      "power_bootstrap_shape": {
+       "pilot": 0.6975,
+       "half_pilot": 0.424,
+       "pilot_ci_lower": 0.3845
+      },
+      "power_normal_approx": {
+       "pilot": 0.2250129555175628,
+       "half_pilot": 0.09229283307951794,
+       "pilot_ci_lower": 0.06763118802450437
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.09941773103558033,
+      "q025": 0.030114466780656976,
+      "q975": 0.32696510546309865,
+      "projected_width": 0.29685063868244166,
+      "power": {
+       "pilot": 0.7155,
+       "half_pilot": 0.43,
+       "pilot_ci_lower": 0.3925
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.0900064677116047,
+     "pilot_ci95": [
+      0.027642988056832934,
+      0.3271925900151492
+     ],
+     "pilot_width": 0.29954960195831626,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.29954960195831626,
+      "power_bootstrap_shape": {
+       "pilot": 0.6755,
+       "half_pilot": 0.417,
+       "pilot_ci_lower": 0.3805
+      },
+      "power_normal_approx": {
+       "pilot": 0.21791500237481698,
+       "half_pilot": 0.09057876571313307,
+       "pilot_ci_lower": 0.06511643788273076
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.09855634538614477,
+      "q025": 0.02795016686719445,
+      "q975": 0.32703042471326493,
+      "projected_width": 0.2990802578460705,
+      "power": {
+       "pilot": 0.7,
+       "half_pilot": 0.425,
+       "pilot_ci_lower": 0.39
+      }
+     }
+    }
+   },
+   "C": {
+    "T": {
+     "pilot_beta": 0.11993534939010952,
+     "pilot_ci95": [
+      -0.021165848250122007,
+      0.4378520975764983
+     ],
+     "pilot_width": 0.4590179458266203,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.4590179458266203,
+      "power_bootstrap_shape": {
+       "pilot": 0.446,
+       "half_pilot": 0.316,
+       "pilot_ci_lower": 0.1835
+      },
+      "power_normal_approx": {
+       "pilot": 0.17612092128714635,
+       "half_pilot": 0.08054129566740643,
+       "pilot_ci_lower": 0.053746732628299015
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1450584232844721,
+      "q025": -0.026956825976941608,
+      "q975": 0.4326406614252534,
+      "projected_width": 0.459597487402195,
+      "power": {
+       "pilot": 0.414,
+       "half_pilot": 0.31,
+       "pilot_ci_lower": 0.1685
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.12059422586691416,
+     "pilot_ci95": [
+      -0.02404998740885888,
+      0.44178899965083906
+     ],
+     "pilot_width": 0.46583898705969795,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.46583898705969795,
+      "power_bootstrap_shape": {
+       "pilot": 0.4455,
+       "half_pilot": 0.312,
+       "pilot_ci_lower": 0.176
+      },
+      "power_normal_approx": {
+       "pilot": 0.17374211664999017,
+       "half_pilot": 0.07997181478939157,
+       "pilot_ci_lower": 0.054700488546087236
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.14601977224609963,
+      "q025": -0.030435518520228282,
+      "q975": 0.43634976531981073,
+      "projected_width": 0.46678528384003903,
+      "power": {
+       "pilot": 0.4045,
+       "half_pilot": 0.3035,
+       "pilot_ci_lower": 0.164
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.12093113561788789,
+     "pilot_ci95": [
+      -0.025829134295335617,
+      0.4467647310374313
+     ],
+     "pilot_width": 0.4725938653327669,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.4725938653327669,
+      "power_bootstrap_shape": {
+       "pilot": 0.4415,
+       "half_pilot": 0.31,
+       "pilot_ci_lower": 0.172
+      },
+      "power_normal_approx": {
+       "pilot": 0.17082701746228537,
+       "half_pilot": 0.079274069796328,
+       "pilot_ci_lower": 0.055270067354311815
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.14649640974367298,
+      "q025": -0.031522962018480746,
+      "q975": 0.4416442989470865,
+      "projected_width": 0.47316726096556727,
+      "power": {
+       "pilot": 0.404,
+       "half_pilot": 0.3045,
+       "pilot_ci_lower": 0.163
+      }
+     }
+    }
+   }
+  },
+  "block_2020_2021": {
+   "n_events": 92,
+   "design_size_sum_onset3": 75978661.50251937,
+   "events_per_pilot_size_quartile": [
+    26,
+    28,
+    14,
+    24
+   ],
+   "E1": {
+    "T": {
+     "pilot_beta": 0.013007580897596295,
+     "pilot_ci95": [
+      0.004853579599854588,
+      0.041951366735828874
+     ],
+     "pilot_width": 0.03709778713597429,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 5.575756358863655,
+      "projected_width": 0.08759915141495113,
+      "power_bootstrap_shape": {
+       "pilot": 0.4115,
+       "half_pilot": 0.3495,
+       "pilot_ci_lower": 0.337
+      },
+      "power_normal_approx": {
+       "pilot": 0.08962374690038313,
+       "half_pilot": 0.059754156861521385,
+       "pilot_ci_lower": 0.05541681439801663
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.015153969635509048,
+      "q025": 0.0037553942245644946,
+      "q975": 0.051727060182623935,
+      "projected_width": 0.04797166595805944,
+      "power": {
+       "pilot": 0.611,
+       "half_pilot": 0.4475,
+       "pilot_ci_lower": 0.4165
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.013298953080401198,
+     "pilot_ci95": [
+      0.005009558183010814,
+      0.04301912000122665
+     ],
+     "pilot_width": 0.03800956181821584,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 5.575756358863655,
+      "projected_width": 0.08975212857645262,
+      "power_bootstrap_shape": {
+       "pilot": 0.412,
+       "half_pilot": 0.35,
+       "pilot_ci_lower": 0.3375
+      },
+      "power_normal_approx": {
+       "pilot": 0.08945245525442579,
+       "half_pilot": 0.05971249447154954,
+       "pilot_ci_lower": 0.05549736079460581
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.015595598142519155,
+      "q025": 0.003970105740879168,
+      "q975": 0.052406400390487745,
+      "projected_width": 0.04843629464960858,
+      "power": {
+       "pilot": 0.6145,
+       "half_pilot": 0.445,
+       "pilot_ci_lower": 0.4135
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.013125735958569024,
+     "pilot_ci95": [
+      0.004658716061318151,
+      0.04330829771720315
+     ],
+     "pilot_width": 0.038649581655884994,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 5.575756358863655,
+      "projected_width": 0.09126340994919481,
+      "power_bootstrap_shape": {
+       "pilot": 0.41,
+       "half_pilot": 0.3485,
+       "pilot_ci_lower": 0.336
+      },
+      "power_normal_approx": {
+       "pilot": 0.08712974285940417,
+       "half_pilot": 0.059147197631619124,
+       "pilot_ci_lower": 0.05459502731443119
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.015566084571918437,
+      "q025": 0.003650445903731395,
+      "q975": 0.052609393375409035,
+      "projected_width": 0.04895894747167764,
+      "power": {
+       "pilot": 0.5965,
+       "half_pilot": 0.4435,
+       "pilot_ci_lower": 0.4075
+      }
+     }
+    }
+   },
+   "B": {
+    "T": {
+     "pilot_beta": 0.08920870333031031,
+     "pilot_ci95": [
+      0.028991256701543743,
+      0.31854707668246074
+     ],
+     "pilot_width": 0.289555819980917,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.15760228237671647,
+      "projected_width": 0.11495121072430697,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 0.8745,
+       "pilot_ci_lower": 0.572
+      },
+      "power_normal_approx": {
+       "pilot": 0.8604059732700187,
+       "half_pilot": 0.33060652958677716,
+       "pilot_ci_lower": 0.16728116379788882
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1357002163280296,
+      "q025": 0.022033166861861308,
+      "q975": 0.3491928470803218,
+      "projected_width": 0.3271596802184605,
+      "power": {
+       "pilot": 0.5175,
+       "half_pilot": 0.4705,
+       "pilot_ci_lower": 0.444
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.09093488956017298,
+     "pilot_ci95": [
+      0.02953497954129677,
+      0.3260913454703075
+     ],
+     "pilot_width": 0.29655636592901075,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.15760228237671647,
+      "projected_width": 0.117730368237071,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 0.8725,
+       "pilot_ci_lower": 0.569
+      },
+      "power_normal_approx": {
+       "pilot": 0.8571963889885728,
+       "half_pilot": 0.3280201422560924,
+       "pilot_ci_lower": 0.1660089676189568
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.13561359369825354,
+      "q025": 0.022565957452346817,
+      "q975": 0.3510010890132726,
+      "projected_width": 0.3284351315609258,
+      "power": {
+       "pilot": 0.5205,
+       "half_pilot": 0.47,
+       "pilot_ci_lower": 0.4465
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.0900064677116047,
+     "pilot_ci95": [
+      0.027642988056832934,
+      0.3271925900151492
+     ],
+     "pilot_width": 0.29954960195831626,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.15760228237671647,
+      "projected_width": 0.11891865761621373,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 0.8525,
+       "pilot_ci_lower": 0.54
+      },
+      "power_normal_approx": {
+       "pilot": 0.8430202934300847,
+       "half_pilot": 0.31713681123720744,
+       "pilot_ci_lower": 0.14918311929890535
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1377180000948537,
+      "q025": 0.020490819396836706,
+      "q975": 0.3549894858375387,
+      "projected_width": 0.334498666440702,
+      "power": {
+       "pilot": 0.5155,
+       "half_pilot": 0.4685,
+       "pilot_ci_lower": 0.4405
+      }
+     }
+    }
+   },
+   "C": {
+    "T": {
+     "pilot_beta": 0.11993534939010952,
+     "pilot_ci95": [
+      -0.021165848250122007,
+      0.4378520975764983
+     ],
+     "pilot_width": 0.4590179458266203,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.021793343839181935,
+      "projected_width": 0.06776284018403131,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 1.0,
+       "pilot_ci_lower": 0.0475
+      },
+      "power_normal_approx": {
+       "pilot": 0.9999996789721617,
+       "half_pilot": 0.9343581644255897,
+       "pilot_ci_lower": 0.2317181607972195
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.16220244713478582,
+      "q025": -0.05444590428806785,
+      "q975": 0.4929303629824628,
+      "projected_width": 0.5473762672705307,
+      "power": {
+       "pilot": 0.405,
+       "half_pilot": 0.308,
+       "pilot_ci_lower": 0.172
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.12059422586691416,
+     "pilot_ci95": [
+      -0.02404998740885888,
+      0.44178899965083906
+     ],
+     "pilot_width": 0.46583898705969795,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.021793343839181935,
+      "projected_width": 0.06876980109082843,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 1.0,
+       "pilot_ci_lower": 0.0515
+      },
+      "power_normal_approx": {
+       "pilot": 0.9999995540066918,
+       "half_pilot": 0.9301678209067612,
+       "pilot_ci_lower": 0.2783271597618296
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.16182673364468997,
+      "q025": -0.05415523110607652,
+      "q975": 0.4988256268089182,
+      "projected_width": 0.5529808579149947,
+      "power": {
+       "pilot": 0.404,
+       "half_pilot": 0.312,
+       "pilot_ci_lower": 0.1715
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.12093113561788789,
+     "pilot_ci95": [
+      -0.025829134295335617,
+      0.4467647310374313
+     ],
+     "pilot_width": 0.4725938653327669,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.021793343839181935,
+      "projected_width": 0.06976699464511586,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 0.9995,
+       "pilot_ci_lower": 0.057999999999999996
+      },
+      "power_normal_approx": {
+       "pilot": 0.9999993334713839,
+       "half_pilot": 0.9246950862434157,
+       "pilot_ci_lower": 0.30579134745369047
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.16401393990161817,
+      "q025": -0.05700285193895612,
+      "q975": 0.5034946779966357,
+      "projected_width": 0.5604975299355919,
+      "power": {
+       "pilot": 0.401,
+       "half_pilot": 0.308,
+       "pilot_ci_lower": 0.1675
+      }
+     }
+    }
+   }
+  },
+  "block_2025": {
+   "n_events": 46,
+   "design_size_sum_onset3": 20912831.25,
+   "events_per_pilot_size_quartile": [
+    19,
+    13,
+    7,
+    7
+   ],
+   "E1": {
+    "T": {
+     "pilot_beta": 0.013007580897596295,
+     "pilot_ci95": [
+      0.004853579599854588,
+      0.041951366735828874
+     ],
+     "pilot_width": 0.03709778713597429,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 2.4509063253544388,
+      "projected_width": 0.058077961068874806,
+      "power_bootstrap_shape": {
+       "pilot": 0.505,
+       "half_pilot": 0.3775,
+       "pilot_ci_lower": 0.356
+      },
+      "power_normal_approx": {
+       "pilot": 0.14188600427239942,
+       "half_pilot": 0.0723474522846863,
+       "pilot_ci_lower": 0.06237763384146311
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.02380300087468485,
+      "q025": 0.0019106955126009535,
+      "q975": 0.07831187677505325,
+      "projected_width": 0.0764011812624523,
+      "power": {
+       "pilot": 0.5395,
+       "half_pilot": 0.4225,
+       "pilot_ci_lower": 0.3965
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.013298953080401198,
+     "pilot_ci95": [
+      0.005009558183010814,
+      0.04301912000122665
+     ],
+     "pilot_width": 0.03800956181821584,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 2.4509063253544388,
+      "projected_width": 0.05950537813568579,
+      "power_bootstrap_shape": {
+       "pilot": 0.508,
+       "half_pilot": 0.3785,
+       "pilot_ci_lower": 0.358
+      },
+      "power_normal_approx": {
+       "pilot": 0.14148521603876918,
+       "half_pilot": 0.07225145094879797,
+       "pilot_ci_lower": 0.06256230034202594
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.024208307828702647,
+      "q025": 0.0020414233598724583,
+      "q975": 0.07925360020372703,
+      "projected_width": 0.07721217684385458,
+      "power": {
+       "pilot": 0.538,
+       "half_pilot": 0.422,
+       "pilot_ci_lower": 0.3925
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.013125735958569024,
+     "pilot_ci95": [
+      0.004658716061318151,
+      0.04330829771720315
+     ],
+     "pilot_width": 0.038649581655884994,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 2.4509063253544388,
+      "projected_width": 0.06050735291868872,
+      "power_bootstrap_shape": {
+       "pilot": 0.497,
+       "half_pilot": 0.378,
+       "pilot_ci_lower": 0.352
+      },
+      "power_normal_approx": {
+       "pilot": 0.13605089205766205,
+       "half_pilot": 0.07094928599732117,
+       "pilot_ci_lower": 0.060494645781575256
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.02453870095706529,
+      "q025": 0.0016397956434343495,
+      "q975": 0.07955130886385492,
+      "projected_width": 0.07791151322042057,
+      "power": {
+       "pilot": 0.529,
+       "half_pilot": 0.4125,
+       "pilot_ci_lower": 0.377
+      }
+     }
+    }
+   },
+   "B": {
+    "T": {
+     "pilot_beta": 0.08920870333031031,
+     "pilot_ci95": [
+      0.028991256701543743,
+      0.31854707668246074
+     ],
+     "pilot_width": 0.289555819980917,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 9.453878295535425,
+      "projected_width": 0.8903019038717475,
+      "power_bootstrap_shape": {
+       "pilot": 0.3855,
+       "half_pilot": 0.37,
+       "pilot_ci_lower": 0.366
+      },
+      "power_normal_approx": {
+       "pilot": 0.06784901604971394,
+       "half_pilot": 0.05442557942180309,
+       "pilot_ci_lower": 0.05186431203750781
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.20884884342722815,
+      "q025": 0.009079220947717763,
+      "q975": 0.52959576670795,
+      "projected_width": 0.5205165457602323,
+      "power": {
+       "pilot": 0.521,
+       "half_pilot": 0.4,
+       "pilot_ci_lower": 0.3615
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.09093488956017298,
+     "pilot_ci95": [
+      0.02953497954129677,
+      0.3260913454703075
+     ],
+     "pilot_width": 0.29655636592901075,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 9.453878295535425,
+      "projected_width": 0.9118265942963442,
+      "power_bootstrap_shape": {
+       "pilot": 0.385,
+       "half_pilot": 0.368,
+       "pilot_ci_lower": 0.3665
+      },
+      "power_normal_approx": {
+       "pilot": 0.06767953315892578,
+       "half_pilot": 0.05438381487704282,
+       "pilot_ci_lower": 0.05184455797207078
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.20628275315034764,
+      "q025": 0.009696270522990833,
+      "q975": 0.5247810674198057,
+      "projected_width": 0.5150847968968149,
+      "power": {
+       "pilot": 0.5265,
+       "half_pilot": 0.4065,
+       "pilot_ci_lower": 0.371
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.0900064677116047,
+     "pilot_ci95": [
+      0.027642988056832934,
+      0.3271925900151492
+     ],
+     "pilot_width": 0.29954960195831626,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 9.453878295535425,
+      "projected_width": 0.9210299449173188,
+      "power_bootstrap_shape": {
+       "pilot": 0.383,
+       "half_pilot": 0.368,
+       "pilot_ci_lower": 0.366
+      },
+      "power_normal_approx": {
+       "pilot": 0.06696933618481585,
+       "half_pilot": 0.05420875088612666,
+       "pilot_ci_lower": 0.05158282821496318
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.2099909326239386,
+      "q025": 0.007253421090134457,
+      "q975": 0.5280616833642565,
+      "projected_width": 0.520808262274122,
+      "power": {
+       "pilot": 0.5165,
+       "half_pilot": 0.4025,
+       "pilot_ci_lower": 0.3585
+      }
+     }
+    }
+   },
+   "C": {
+    "T": {
+     "pilot_beta": 0.11993534939010952,
+     "pilot_ci95": [
+      -0.021165848250122007,
+      0.4378520975764983
+     ],
+     "pilot_width": 0.4590179458266203,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 4.887872831419295,
+      "projected_width": 1.014821393990819,
+      "power_bootstrap_shape": {
+       "pilot": 0.3055,
+       "half_pilot": 0.2625,
+       "pilot_ci_lower": 0.2025
+      },
+      "power_normal_approx": {
+       "pilot": 0.07492361045309834,
+       "half_pilot": 0.05616460972718204,
+       "pilot_ci_lower": 0.05076181123695868
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.19128854819183938,
+      "q025": -0.1295272525174915,
+      "q975": 0.6138764891405619,
+      "projected_width": 0.7434037416580535,
+      "power": {
+       "pilot": 0.3215,
+       "half_pilot": 0.247,
+       "pilot_ci_lower": 0.1605
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.12059422586691416,
+     "pilot_ci95": [
+      -0.02404998740885888,
+      0.44178899965083906
+     ],
+     "pilot_width": 0.46583898705969795,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 4.887872831419295,
+      "projected_width": 1.029901716308403,
+      "power_bootstrap_shape": {
+       "pilot": 0.302,
+       "half_pilot": 0.259,
+       "pilot_ci_lower": 0.194
+      },
+      "power_normal_approx": {
+       "pilot": 0.07445987013375148,
+       "half_pilot": 0.05605086500278776,
+       "pilot_ci_lower": 0.050956158977129816
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1894770001593591,
+      "q025": -0.13332785757053175,
+      "q975": 0.6148352217576931,
+      "projected_width": 0.7481630793282249,
+      "power": {
+       "pilot": 0.323,
+       "half_pilot": 0.2455,
+       "pilot_ci_lower": 0.156
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.12093113561788789,
+     "pilot_ci95": [
+      -0.025829134295335617,
+      0.4467647310374313
+     ],
+     "pilot_width": 0.4725938653327669,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 4.887872831419295,
+      "projected_width": 1.0448357620197735,
+      "power_bootstrap_shape": {
+       "pilot": 0.3005,
+       "half_pilot": 0.259,
+       "pilot_ci_lower": 0.1945
+      },
+      "power_normal_approx": {
+       "pilot": 0.07389164155147959,
+       "half_pilot": 0.055911445683792776,
+       "pilot_ci_lower": 0.05107214170803076
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.19182269733279,
+      "q025": -0.1339993033263594,
+      "q975": 0.6225597099540999,
+      "projected_width": 0.7565590132804594,
+      "power": {
+       "pilot": 0.324,
+       "half_pilot": 0.246,
+       "pilot_ci_lower": 0.1555
+      }
+     }
+    }
+   }
+  },
+  "combined_2020_2021_2025": {
+   "n_events": 138,
+   "design_size_sum_onset3": 96891492.75251937,
+   "events_per_pilot_size_quartile": [
+    45,
+    41,
+    21,
+    31
+   ],
+   "E1": {
+    "T": {
+     "pilot_beta": 0.013007580897596295,
+     "pilot_ci95": [
+      0.004853579599854588,
+      0.041951366735828874
+     ],
+     "pilot_width": 0.03709778713597429,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.702173138749638,
+      "projected_width": 0.04840050258784384,
+      "power_bootstrap_shape": {
+       "pilot": 0.589,
+       "half_pilot": 0.3945,
+       "pilot_ci_lower": 0.367
+      },
+      "power_normal_approx": {
+       "pilot": 0.18362575570517414,
+       "half_pilot": 0.0823387268628237,
+       "pilot_ci_lower": 0.06787745702205754
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014442718149356562,
+      "q025": 0.004529064408229187,
+      "q975": 0.045188042692739565,
+      "projected_width": 0.04065897828451038,
+      "power": {
+       "pilot": 0.7025,
+       "half_pilot": 0.4445,
+       "pilot_ci_lower": 0.4145
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.013298953080401198,
+     "pilot_ci95": [
+      0.005009558183010814,
+      0.04301912000122665
+     ],
+     "pilot_width": 0.03800956181821584,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.702173138749638,
+      "projected_width": 0.04959007092262381,
+      "power_bootstrap_shape": {
+       "pilot": 0.5955,
+       "half_pilot": 0.399,
+       "pilot_ci_lower": 0.369
+      },
+      "power_normal_approx": {
+       "pilot": 0.1830436743889859,
+       "half_pilot": 0.08219926609254757,
+       "pilot_ci_lower": 0.06814486975806078
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014805000119177767,
+      "q025": 0.004657924613950673,
+      "q975": 0.046199105080247424,
+      "projected_width": 0.04154118046629675,
+      "power": {
+       "pilot": 0.703,
+       "half_pilot": 0.444,
+       "pilot_ci_lower": 0.4115
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.013125735958569024,
+     "pilot_ci95": [
+      0.004658716061318151,
+      0.04330829771720315
+     ],
+     "pilot_width": 0.038649581655884994,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.702173138749638,
+      "projected_width": 0.050425087892661306,
+      "power_bootstrap_shape": {
+       "pilot": 0.577,
+       "half_pilot": 0.3945,
+       "pilot_ci_lower": 0.3655
+      },
+      "power_normal_approx": {
+       "pilot": 0.17514638005563865,
+       "half_pilot": 0.08030798033180273,
+       "pilot_ci_lower": 0.06515181935545225
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014599768380174346,
+      "q025": 0.0042675463668865096,
+      "q975": 0.04623403738569587,
+      "projected_width": 0.04196649101880936,
+      "power": {
+       "pilot": 0.681,
+       "half_pilot": 0.437,
+       "pilot_ci_lower": 0.407
+      }
+     }
+    }
+   },
+   "B": {
+    "T": {
+     "pilot_beta": 0.08920870333031031,
+     "pilot_ci95": [
+      0.028991256701543743,
+      0.31854707668246074
+     ],
+     "pilot_width": 0.289555819980917,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.1549631708822983,
+      "projected_width": 0.11398469611821625,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 0.884,
+       "pilot_ci_lower": 0.574
+      },
+      "power_normal_approx": {
+       "pilot": 0.8660562098594479,
+       "half_pilot": 0.3352807942560791,
+       "pilot_ci_lower": 0.16933343976584256
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.10381393201057304,
+      "q025": 0.02660719621473302,
+      "q975": 0.333023457952979,
+      "projected_width": 0.306416261738246,
+      "power": {
+       "pilot": 0.627,
+       "half_pilot": 0.4595,
+       "pilot_ci_lower": 0.4415
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.09093488956017298,
+     "pilot_ci95": [
+      0.02953497954129677,
+      0.3260913454703075
+     ],
+     "pilot_width": 0.29655636592901075,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.1549631708822983,
+      "projected_width": 0.11674048635792776,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 0.88,
+       "pilot_ci_lower": 0.571
+      },
+      "power_normal_approx": {
+       "pilot": 0.8629087648642859,
+       "half_pilot": 0.33265746182788697,
+       "pilot_ci_lower": 0.16803911837158372
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.10560471084879874,
+      "q025": 0.026950967471732586,
+      "q975": 0.3379627675177221,
+      "projected_width": 0.3110118000459895,
+      "power": {
+       "pilot": 0.6285,
+       "half_pilot": 0.4595,
+       "pilot_ci_lower": 0.44
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.0900064677116047,
+     "pilot_ci95": [
+      0.027642988056832934,
+      0.3271925900151492
+     ],
+     "pilot_width": 0.29954960195831626,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.1549631708822983,
+      "projected_width": 0.11791878455007934,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 0.858,
+       "pilot_ci_lower": 0.544
+      },
+      "power_normal_approx": {
+       "pilot": 0.8489888387725314,
+       "half_pilot": 0.32161670668451886,
+       "pilot_ci_lower": 0.15091935370072732
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1047287196778797,
+      "q025": 0.025017502867744883,
+      "q975": 0.3406966752202211,
+      "projected_width": 0.3156791723524762,
+      "power": {
+       "pilot": 0.614,
+       "half_pilot": 0.458,
+       "pilot_ci_lower": 0.44
+      }
+     }
+    }
+   },
+   "C": {
+    "T": {
+     "pilot_beta": 0.11993534939010952,
+     "pilot_ci95": [
+      -0.021165848250122007,
+      0.4378520975764983
+     ],
+     "pilot_width": 0.4590179458266203,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.021540725735808175,
+      "projected_width": 0.06736895808449003,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 1.0,
+       "pilot_ci_lower": 0.048
+      },
+      "power_normal_approx": {
+       "pilot": 0.9999997398647472,
+       "half_pilot": 0.9369100917017935,
+       "pilot_ci_lower": 0.23388513269327635
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.159166982332791,
+      "q025": -0.032214092396488446,
+      "q975": 0.4585099455906927,
+      "projected_width": 0.4907240379871811,
+      "power": {
+       "pilot": 0.415,
+       "half_pilot": 0.305,
+       "pilot_ci_lower": 0.1665
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.12059422586691416,
+     "pilot_ci95": [
+      -0.02404998740885888,
+      0.44178899965083906
+     ],
+     "pilot_width": 0.46583898705969795,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.021540725735808175,
+      "projected_width": 0.06837006587363377,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 1.0,
+       "pilot_ci_lower": 0.0535
+      },
+      "power_normal_approx": {
+       "pilot": 0.999999636995691,
+       "half_pilot": 0.9328212200011863,
+       "pilot_ci_lower": 0.28100937387131225
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.15972111457783839,
+      "q025": -0.034965810155987605,
+      "q975": 0.460468645148726,
+      "projected_width": 0.4954344553047136,
+      "power": {
+       "pilot": 0.4085,
+       "half_pilot": 0.299,
+       "pilot_ci_lower": 0.159
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.12093113561788789,
+     "pilot_ci95": [
+      -0.025829134295335617,
+      0.4467647310374313
+     ],
+     "pilot_width": 0.4725938653327669,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 0.021540725735808175,
+      "projected_width": 0.06936146308453085,
+      "power_bootstrap_shape": {
+       "pilot": 1.0,
+       "half_pilot": 0.9995,
+       "pilot_ci_lower": 0.058499999999999996
+      },
+      "power_normal_approx": {
+       "pilot": 0.9999994545435057,
+       "half_pilot": 0.9274754830890195,
+       "pilot_ci_lower": 0.30876196385851534
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.16099058338374928,
+      "q025": -0.036721212140320834,
+      "q975": 0.4673616321761485,
+      "projected_width": 0.5040828443164693,
+      "power": {
+       "pilot": 0.4065,
+       "half_pilot": 0.301,
+       "pilot_ci_lower": 0.155
+      }
+     }
+    }
+   }
+  },
+  "pilot": {
+   "n_events": 150,
+   "design_size_sum_onset3": 141009849.37091064
+  },
+  "power_note": "power = probability the block's 95% interval excludes 0 when the true coefficient is the pilot estimate, half of it, or the pilot lower bound. Replicates (design-scaled pilot bootstrap, or stratified resamples) are shifted exactly to the assumed effect; a replicate's interval = estimate - (median - 2.5th pct) to estimate + (97.5th pct - median) of the replicate distribution. The normal approximation (SE = width/3.92) is reported only as power_normal_approx: it gives 0.28 for the pilot itself although the pilot interval excludes 0, because the pilot bootstrap is strongly right-skewed. All methods assume block events resemble pilot events (same size strata or same residual variation per unit of design) and NFIRS reporting like the pilot's."
+ },
+ "projections_uc_le_1": {
+  "added_after_results": "u_c > 1 (more >= 20-unit housing units than EAGLE-I modelled customers) marks an implausibly small MCC denominator; Henderson NC (u_c 60) dominated the 2020-2021 interaction design, so these projections drop counties with u_c > 1 in pilot and blocks",
+  "counties_uc_gt_1": {
+   "pilot": 3,
+   "block_2020_2021": [
+    37063,
+    37089,
+    37119,
+    37129,
+    37183
+   ],
+   "block_2025": [
+    37063,
+    37119
+   ]
+  },
+  "pilot_self_check": {
+   "n_events": 150,
+   "design_size_sum_onset3": 141008692.87091064,
+   "events_per_pilot_size_quartile": [
+    38,
+    37,
+    37,
+    38
+   ],
+   "E1": {
+    "T": {
+     "pilot_beta": 0.013008272224782482,
+     "pilot_ci95": [
+      0.004855801157538656,
+      0.04195075495913654
+     ],
+     "pilot_width": 0.037094953801597885,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.037094953801597885,
+      "power_bootstrap_shape": {
+       "pilot": 0.7785,
+       "half_pilot": 0.4435,
+       "pilot_ci_lower": 0.3915
+      },
+      "power_normal_approx": {
+       "pilot": 0.2795818716639935,
+       "half_pilot": 0.10562292607281477,
+       "pilot_ci_lower": 0.08066411571779514
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014021811842232296,
+      "q025": 0.005145001158885684,
+      "q975": 0.04236841224461899,
+      "projected_width": 0.03722341108573331,
+      "power": {
+       "pilot": 0.795,
+       "half_pilot": 0.44,
+       "pilot_ci_lower": 0.392
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.013298986364847993,
+     "pilot_ci95": [
+      0.005009585497977148,
+      0.04301933412802599
+     ],
+     "pilot_width": 0.03800974863004884,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.03800974863004884,
+      "power_bootstrap_shape": {
+       "pilot": 0.7805,
+       "half_pilot": 0.4455,
+       "pilot_ci_lower": 0.396
+      },
+      "power_normal_approx": {
+       "pilot": 0.2785448160924445,
+       "half_pilot": 0.10536651390830933,
+       "pilot_ci_lower": 0.08109152577241359
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014312877559448895,
+      "q025": 0.005329482385401162,
+      "q975": 0.04340236430580639,
+      "projected_width": 0.03807288192040523,
+      "power": {
+       "pilot": 0.8005,
+       "half_pilot": 0.4425,
+       "pilot_ci_lower": 0.3945
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.01312590307678405,
+     "pilot_ci95": [
+      0.004658649976972524,
+      0.04331147313035888
+     ],
+     "pilot_width": 0.038652823153386355,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.038652823153386355,
+      "power_bootstrap_shape": {
+       "pilot": 0.7585,
+       "half_pilot": 0.4395,
+       "pilot_ci_lower": 0.3865
+      },
+      "power_normal_approx": {
+       "pilot": 0.2652295544604406,
+       "half_pilot": 0.1020861936528791,
+       "pilot_ci_lower": 0.07593443319243448
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014124428312478655,
+      "q025": 0.004954952476034662,
+      "q975": 0.04355077837830117,
+      "projected_width": 0.03859582590226651,
+      "power": {
+       "pilot": 0.782,
+       "half_pilot": 0.435,
+       "pilot_ci_lower": 0.3855
+      }
+     }
+    }
+   },
+   "B": {
+    "T": {
+     "pilot_beta": 0.08921110995504712,
+     "pilot_ci95": [
+      0.028991295264058744,
+      0.318545839277886
+     ],
+     "pilot_width": 0.28955454401382724,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.28955454401382724,
+      "power_bootstrap_shape": {
+       "pilot": 0.6975,
+       "half_pilot": 0.426,
+       "pilot_ci_lower": 0.3855
+      },
+      "power_normal_approx": {
+       "pilot": 0.2267164766317569,
+       "half_pilot": 0.09270475541133216,
+       "pilot_ci_lower": 0.06782142209134222
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.09748993436416753,
+      "q025": 0.02928124193607818,
+      "q975": 0.32047107354575133,
+      "projected_width": 0.29118983160967316,
+      "power": {
+       "pilot": 0.715,
+       "half_pilot": 0.4305,
+       "pilot_ci_lower": 0.3935
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.09093584476928808,
+     "pilot_ci95": [
+      0.029535332708509776,
+      0.3261016834323062
+     ],
+     "pilot_width": 0.29656635072379645,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.29656635072379645,
+      "power_bootstrap_shape": {
+       "pilot": 0.6975,
+       "half_pilot": 0.424,
+       "pilot_ci_lower": 0.3845
+      },
+      "power_normal_approx": {
+       "pilot": 0.22500469614128873,
+       "half_pilot": 0.09229083643914299,
+       "pilot_ci_lower": 0.06763041500154172
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.09941821197565272,
+      "q025": 0.030114421623905308,
+      "q975": 0.32696510546309865,
+      "projected_width": 0.29685068383919333,
+      "power": {
+       "pilot": 0.7155,
+       "half_pilot": 0.43,
+       "pilot_ci_lower": 0.3925
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.09000773789323717,
+     "pilot_ci95": [
+      0.027643892726754018,
+      0.3272055782848627
+     ],
+     "pilot_width": 0.2995616855581087,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.2995616855581087,
+      "power_bootstrap_shape": {
+       "pilot": 0.6755,
+       "half_pilot": 0.417,
+       "pilot_ci_lower": 0.3805
+      },
+      "power_normal_approx": {
+       "pilot": 0.2179060161885785,
+       "half_pilot": 0.09057659787548446,
+       "pilot_ci_lower": 0.06511620577719386
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.09855702412112188,
+      "q025": 0.02795008181131036,
+      "q975": 0.32703358495053253,
+      "projected_width": 0.29908350313922216,
+      "power": {
+       "pilot": 0.7,
+       "half_pilot": 0.425,
+       "pilot_ci_lower": 0.39
+      }
+     }
+    }
+   },
+   "C": {
+    "T": {
+     "pilot_beta": 0.11992614519358785,
+     "pilot_ci95": [
+      -0.021180255678983493,
+      0.4378556536748602
+     ],
+     "pilot_width": 0.4590359093538437,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.4590359093538437,
+      "power_bootstrap_shape": {
+       "pilot": 0.446,
+       "half_pilot": 0.316,
+       "pilot_ci_lower": 0.1835
+      },
+      "power_normal_approx": {
+       "pilot": 0.17609091441019373,
+       "half_pilot": 0.08053411144182952,
+       "pilot_ci_lower": 0.053751557649248195
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1450584232844721,
+      "q025": -0.02695750188761003,
+      "q975": 0.43264363426405994,
+      "projected_width": 0.45960113615167,
+      "power": {
+       "pilot": 0.414,
+       "half_pilot": 0.31,
+       "pilot_ci_lower": 0.1685
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.12060178288537472,
+     "pilot_ci95": [
+      -0.02404994405931665,
+      0.44180817105790127
+     ],
+     "pilot_width": 0.4658581151172179,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.4658581151172179,
+      "power_bootstrap_shape": {
+       "pilot": 0.446,
+       "half_pilot": 0.312,
+       "pilot_ci_lower": 0.176
+      },
+      "power_normal_approx": {
+       "pilot": 0.17374760677574386,
+       "half_pilot": 0.07997312900173723,
+       "pilot_ci_lower": 0.054700084124106166
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.14602307551345362,
+      "q025": -0.030422599370037513,
+      "q975": 0.4363591559875459,
+      "projected_width": 0.46678175535758337,
+      "power": {
+       "pilot": 0.4045,
+       "half_pilot": 0.3035,
+       "pilot_ci_lower": 0.164
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.12093543535218083,
+     "pilot_ci95": [
+      -0.025825795698315394,
+      0.4467648901274213
+     ],
+     "pilot_width": 0.4725906858257367,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.0,
+      "projected_width": 0.4725906858257367,
+      "power_bootstrap_shape": {
+       "pilot": 0.4415,
+       "half_pilot": 0.31,
+       "pilot_ci_lower": 0.172
+      },
+      "power_normal_approx": {
+       "pilot": 0.17083751255394833,
+       "half_pilot": 0.07927658164336515,
+       "pilot_ci_lower": 0.05526877090173634
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.14650253592087303,
+      "q025": -0.03152279364756262,
+      "q975": 0.4416443588576473,
+      "projected_width": 0.4731671525052099,
+      "power": {
+       "pilot": 0.404,
+       "half_pilot": 0.3045,
+       "pilot_ci_lower": 0.163
+      }
+     }
+    }
+   }
+  },
+  "block_2020_2021": {
+   "n_events": 91,
+   "design_size_sum_onset3": 74534666.75251937,
+   "events_per_pilot_size_quartile": [
+    27,
+    27,
+    13,
+    24
+   ],
+   "E1": {
+    "T": {
+     "pilot_beta": 0.013008272224782482,
+     "pilot_ci95": [
+      0.004855801157538656,
+      0.04195075495913654
+     ],
+     "pilot_width": 0.037094953801597885,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 5.64753613749845,
+      "projected_width": 0.08815447103582759,
+      "power_bootstrap_shape": {
+       "pilot": 0.411,
+       "half_pilot": 0.3495,
+       "pilot_ci_lower": 0.337
+      },
+      "power_normal_approx": {
+       "pilot": 0.08912137059339993,
+       "half_pilot": 0.05963195636362474,
+       "pilot_ci_lower": 0.05535343322103657
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014913215886860775,
+      "q025": 0.0037017338749961034,
+      "q975": 0.0490550020414674,
+      "projected_width": 0.0453532681664713,
+      "power": {
+       "pilot": 0.612,
+       "half_pilot": 0.446,
+       "pilot_ci_lower": 0.4145
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.013298986364847993,
+     "pilot_ci95": [
+      0.005009585497977148,
+      0.04301933412802599
+     ],
+     "pilot_width": 0.03800974863004884,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 5.64753613749845,
+      "projected_width": 0.09032843935075593,
+      "power_bootstrap_shape": {
+       "pilot": 0.41,
+       "half_pilot": 0.35,
+       "pilot_ci_lower": 0.337
+      },
+      "power_normal_approx": {
+       "pilot": 0.0889418150300054,
+       "half_pilot": 0.05958827293574767,
+       "pilot_ci_lower": 0.05542721855580026
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.015171552256981006,
+      "q025": 0.0038179810822295897,
+      "q975": 0.050109325988912136,
+      "projected_width": 0.04629134490668255,
+      "power": {
+       "pilot": 0.6155,
+       "half_pilot": 0.4475,
+       "pilot_ci_lower": 0.416
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.01312590307678405,
+     "pilot_ci95": [
+      0.004658649976972524,
+      0.04331147313035888
+     ],
+     "pilot_width": 0.038652823153386355,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 5.64753613749845,
+      "projected_width": 0.09185667671545629,
+      "power_bootstrap_shape": {
+       "pilot": 0.4075,
+       "half_pilot": 0.348,
+       "pilot_ci_lower": 0.3355
+      },
+      "power_normal_approx": {
+       "pilot": 0.08664439512908922,
+       "half_pilot": 0.05902898959012857,
+       "pilot_ci_lower": 0.05453552137423679
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.015177286322216939,
+      "q025": 0.0034942274971658197,
+      "q975": 0.049765401537636575,
+      "projected_width": 0.04627117404047076,
+      "power": {
+       "pilot": 0.599,
+       "half_pilot": 0.4455,
+       "pilot_ci_lower": 0.409
+      }
+     }
+    }
+   },
+   "B": {
+    "T": {
+     "pilot_beta": 0.08921110995504712,
+     "pilot_ci95": [
+      0.028991295264058744,
+      0.318545839277886
+     ],
+     "pilot_width": 0.28955454401382724,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 7.333643571193211,
+      "projected_width": 0.7841339978669943,
+      "power_bootstrap_shape": {
+       "pilot": 0.391,
+       "half_pilot": 0.371,
+       "pilot_ci_lower": 0.3665
+      },
+      "power_normal_approx": {
+       "pilot": 0.07307488665405788,
+       "half_pilot": 0.05571095875347606,
+       "pilot_ci_lower": 0.052405334090466285
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1253383954644871,
+      "q025": 0.02072672276115351,
+      "q975": 0.3517964137564113,
+      "projected_width": 0.3310696909952578,
+      "power": {
+       "pilot": 0.5265,
+       "half_pilot": 0.4735,
+       "pilot_ci_lower": 0.454
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.09093584476928808,
+     "pilot_ci95": [
+      0.029535332708509776,
+      0.3261016834323062
+     ],
+     "pilot_width": 0.29656635072379645,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 7.333643571193211,
+      "projected_width": 0.8031224618418377,
+      "power_bootstrap_shape": {
+       "pilot": 0.3925,
+       "half_pilot": 0.369,
+       "pilot_ci_lower": 0.3665
+      },
+      "power_normal_approx": {
+       "pilot": 0.07285276642177678,
+       "half_pilot": 0.0556564169480028,
+       "pilot_ci_lower": 0.052379721179074704
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.12681624488587348,
+      "q025": 0.021587940458501337,
+      "q975": 0.35723176154823316,
+      "projected_width": 0.33564382108973184,
+      "power": {
+       "pilot": 0.5305,
+       "half_pilot": 0.4715,
+       "pilot_ci_lower": 0.4505
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.09000773789323717,
+     "pilot_ci95": [
+      0.027643892726754018,
+      0.3272055782848627
+     ],
+     "pilot_width": 0.2995616855581087,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 7.333643571193211,
+      "projected_width": 0.811234038493411,
+      "power_bootstrap_shape": {
+       "pilot": 0.3915,
+       "half_pilot": 0.37,
+       "pilot_ci_lower": 0.367
+      },
+      "power_normal_approx": {
+       "pilot": 0.07193262803459294,
+       "half_pilot": 0.05543039119745775,
+       "pilot_ci_lower": 0.05204219406651539
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.12821389863134752,
+      "q025": 0.019466979115602003,
+      "q975": 0.3583461565713764,
+      "projected_width": 0.3388791774557744,
+      "power": {
+       "pilot": 0.522,
+       "half_pilot": 0.47,
+       "pilot_ci_lower": 0.45
+      }
+     }
+    }
+   },
+   "C": {
+    "T": {
+     "pilot_beta": 0.11992614519358785,
+     "pilot_ci95": [
+      -0.021180255678983493,
+      0.4378556536748602
+     ],
+     "pilot_width": 0.4590359093538437,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 3.425049426698591,
+      "projected_width": 0.8495326648852607,
+      "power_bootstrap_shape": {
+       "pilot": 0.3195,
+       "half_pilot": 0.2685,
+       "pilot_ci_lower": 0.1975
+      },
+      "power_normal_approx": {
+       "pilot": 0.08574846953797756,
+       "half_pilot": 0.0588107049185857,
+       "pilot_ci_lower": 0.05109059723240464
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1621690808462497,
+      "q025": -0.05073596050691495,
+      "q975": 0.4963993638508943,
+      "projected_width": 0.5471353243578092,
+      "power": {
+       "pilot": 0.399,
+       "half_pilot": 0.2975,
+       "pilot_ci_lower": 0.1675
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.12060178288537472,
+     "pilot_ci95": [
+      -0.02404994405931665,
+      0.44180817105790127
+     ],
+     "pilot_width": 0.4658581151172179,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 3.425049426698591,
+      "projected_width": 0.8621584454058154,
+      "power_bootstrap_shape": {
+       "pilot": 0.319,
+       "half_pilot": 0.2665,
+       "pilot_ci_lower": 0.1935
+      },
+      "power_normal_approx": {
+       "pilot": 0.08509049952857782,
+       "half_pilot": 0.05865033001064092,
+       "pilot_ci_lower": 0.05136655196237355
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.16371819072881794,
+      "q025": -0.05231999509478512,
+      "q975": 0.5060107812941252,
+      "projected_width": 0.5583307763889104,
+      "power": {
+       "pilot": 0.3925,
+       "half_pilot": 0.293,
+       "pilot_ci_lower": 0.1625
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.12093543535218083,
+     "pilot_ci95": [
+      -0.025825795698315394,
+      0.4467648901274213
+     ],
+     "pilot_width": 0.4725906858257367,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 3.425049426698591,
+      "projected_width": 0.8746183393247629,
+      "power_bootstrap_shape": {
+       "pilot": 0.318,
+       "half_pilot": 0.266,
+       "pilot_ci_lower": 0.192
+      },
+      "power_normal_approx": {
+       "pilot": 0.0842735715549468,
+       "half_pilot": 0.05845113138427967,
+       "pilot_ci_lower": 0.05153189817470934
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.16464204325389714,
+      "q025": -0.05403418247989276,
+      "q975": 0.511499881894576,
+      "projected_width": 0.5655340643744687,
+      "power": {
+       "pilot": 0.3945,
+       "half_pilot": 0.2945,
+       "pilot_ci_lower": 0.162
+      }
+     }
+    }
+   }
+  },
+  "block_2025": {
+   "n_events": 46,
+   "design_size_sum_onset3": 20828451.75,
+   "events_per_pilot_size_quartile": [
+    21,
+    11,
+    7,
+    7
+   ],
+   "E1": {
+    "T": {
+     "pilot_beta": 0.013008272224782482,
+     "pilot_ci95": [
+      0.004855801157538656,
+      0.04195075495913654
+     ],
+     "pilot_width": 0.037094953801597885,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 2.4511312519963653,
+      "projected_width": 0.05807619010400354,
+      "power_bootstrap_shape": {
+       "pilot": 0.505,
+       "half_pilot": 0.3775,
+       "pilot_ci_lower": 0.3565
+      },
+      "power_normal_approx": {
+       "pilot": 0.14190179710433415,
+       "half_pilot": 0.07235123507381333,
+       "pilot_ci_lower": 0.062389810888111796
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.023694906463239615,
+      "q025": 0.0018903378137848836,
+      "q975": 0.07910065683869272,
+      "projected_width": 0.07721031902490784,
+      "power": {
+       "pilot": 0.539,
+       "half_pilot": 0.4165,
+       "pilot_ci_lower": 0.3885
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.013298986364847993,
+     "pilot_ci95": [
+      0.005009585497977148,
+      0.04301933412802599
+     ],
+     "pilot_width": 0.03800974863004884,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 2.4511312519963653,
+      "projected_width": 0.059508401036181297,
+      "power_bootstrap_shape": {
+       "pilot": 0.508,
+       "half_pilot": 0.3785,
+       "pilot_ci_lower": 0.358
+      },
+      "power_normal_approx": {
+       "pilot": 0.14147613794379532,
+       "half_pilot": 0.07224927641008454,
+       "pilot_ci_lower": 0.06256115269161339
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.023872610101393743,
+      "q025": 0.0020470039811509924,
+      "q975": 0.07957854941840341,
+      "projected_width": 0.07753154543725241,
+      "power": {
+       "pilot": 0.5425,
+       "half_pilot": 0.4215,
+       "pilot_ci_lower": 0.3945
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.01312590307678405,
+     "pilot_ci95": [
+      0.004658649976972524,
+      0.04331147313035888
+     ],
+     "pilot_width": 0.038652823153386355,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 2.4511312519963653,
+      "projected_width": 0.06051520423825947,
+      "power_bootstrap_shape": {
+       "pilot": 0.497,
+       "half_pilot": 0.378,
+       "pilot_ci_lower": 0.352
+      },
+      "power_normal_approx": {
+       "pilot": 0.13603021157063563,
+       "half_pilot": 0.07094432871597313,
+       "pilot_ci_lower": 0.06049160591489046
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.0241302452061091,
+      "q025": 0.0016483829841550458,
+      "q975": 0.08022824082290383,
+      "projected_width": 0.0785798578387488,
+      "power": {
+       "pilot": 0.535,
+       "half_pilot": 0.4145,
+       "pilot_ci_lower": 0.3835
+      }
+     }
+    }
+   },
+   "B": {
+    "T": {
+     "pilot_beta": 0.08921110995504712,
+     "pilot_ci95": [
+      0.028991295264058744,
+      0.318545839277886
+     ],
+     "pilot_width": 0.28955454401382724,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 10.058730300367202,
+      "projected_width": 0.9183367550535624,
+      "power_bootstrap_shape": {
+       "pilot": 0.3835,
+       "half_pilot": 0.369,
+       "pilot_ci_lower": 0.366
+      },
+      "power_normal_approx": {
+       "pilot": 0.06676680666586249,
+       "half_pilot": 0.05415881090965621,
+       "pilot_ci_lower": 0.05175185494005553
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.207219079038577,
+      "q025": 0.009002151994840744,
+      "q975": 0.5332278180171967,
+      "projected_width": 0.5242256660223559,
+      "power": {
+       "pilot": 0.5195,
+       "half_pilot": 0.405,
+       "pilot_ci_lower": 0.365
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.09093584476928808,
+     "pilot_ci95": [
+      0.029535332708509776,
+      0.3261016834323062
+     ],
+     "pilot_width": 0.29656635072379645,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 10.058730300367202,
+      "projected_width": 0.940575051617088,
+      "power_bootstrap_shape": {
+       "pilot": 0.3835,
+       "half_pilot": 0.368,
+       "pilot_ci_lower": 0.3665
+      },
+      "power_normal_approx": {
+       "pilot": 0.06660584858737426,
+       "half_pilot": 0.05411911647351636,
+       "pilot_ci_lower": 0.05173319552625881
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.2063924429405361,
+      "q025": 0.009744298426942527,
+      "q975": 0.5289651943731766,
+      "projected_width": 0.519220895946234,
+      "power": {
+       "pilot": 0.5255,
+       "half_pilot": 0.403,
+       "pilot_ci_lower": 0.371
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.09000773789323717,
+     "pilot_ci95": [
+      0.027643892726754018,
+      0.3272055782848627
+     ],
+     "pilot_width": 0.2995616855581087,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 10.058730300367202,
+      "projected_width": 0.9500749062348413,
+      "power_bootstrap_shape": {
+       "pilot": 0.3815,
+       "half_pilot": 0.368,
+       "pilot_ci_lower": 0.366
+      },
+      "power_normal_approx": {
+       "pilot": 0.0659389970249532,
+       "half_pilot": 0.05395461257607914,
+       "pilot_ci_lower": 0.05148728746637371
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.20811661595444947,
+      "q025": 0.00728701706380623,
+      "q975": 0.5334098873837159,
+      "projected_width": 0.5261228703199097,
+      "power": {
+       "pilot": 0.521,
+       "half_pilot": 0.405,
+       "pilot_ci_lower": 0.361
+      }
+     }
+    }
+   },
+   "C": {
+    "T": {
+     "pilot_beta": 0.11992614519358785,
+     "pilot_ci95": [
+      -0.021180255678983493,
+      0.4378556536748602
+     ],
+     "pilot_width": 0.4590359093538437,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 6.296712512360655,
+      "projected_width": 1.1518703341617236,
+      "power_bootstrap_shape": {
+       "pilot": 0.2935,
+       "half_pilot": 0.2565,
+       "pilot_ci_lower": 0.2055
+      },
+      "power_normal_approx": {
+       "pilot": 0.06928559772108195,
+       "half_pilot": 0.054779386576172304,
+       "pilot_ci_lower": 0.050591121405404935
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1878968392593623,
+      "q025": -0.1317333088183301,
+      "q975": 0.6181977667536297,
+      "projected_width": 0.7499310755719598,
+      "power": {
+       "pilot": 0.3295,
+       "half_pilot": 0.255,
+       "pilot_ci_lower": 0.169
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.12060178288537472,
+     "pilot_ci95": [
+      -0.02404994405931665,
+      0.44180817105790127
+     ],
+     "pilot_width": 0.4658581151172179,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 6.296712512360655,
+      "projected_width": 1.1689894663957128,
+      "power_bootstrap_shape": {
+       "pilot": 0.292,
+       "half_pilot": 0.2545,
+       "pilot_ci_lower": 0.196
+      },
+      "power_normal_approx": {
+       "pilot": 0.06893286039851015,
+       "half_pilot": 0.05469254594265188,
+       "pilot_ci_lower": 0.050741122679585034
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.18963955349953465,
+      "q025": -0.14004894988992073,
+      "q975": 0.6217357032790491,
+      "projected_width": 0.7617846531689698,
+      "power": {
+       "pilot": 0.319,
+       "half_pilot": 0.242,
+       "pilot_ci_lower": 0.157
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.12093543535218083,
+     "pilot_ci95": [
+      -0.025825795698315394,
+      0.4467648901274213
+     ],
+     "pilot_width": 0.4725906858257367,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 6.296712512360655,
+      "projected_width": 1.1858836751357333,
+      "power_bootstrap_shape": {
+       "pilot": 0.2925,
+       "half_pilot": 0.254,
+       "pilot_ci_lower": 0.1965
+      },
+      "power_normal_approx": {
+       "pilot": 0.06849481505917746,
+       "half_pilot": 0.054584673526021775,
+       "pilot_ci_lower": 0.05083098943096957
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.19039099156864547,
+      "q025": -0.14201256614096985,
+      "q975": 0.6270223358391871,
+      "projected_width": 0.769034901980157,
+      "power": {
+       "pilot": 0.315,
+       "half_pilot": 0.244,
+       "pilot_ci_lower": 0.1575
+      }
+     }
+    }
+   }
+  },
+  "combined_2020_2021_2025": {
+   "n_events": 137,
+   "design_size_sum_onset3": 95363118.50251937,
+   "events_per_pilot_size_quartile": [
+    48,
+    38,
+    20,
+    31
+   ],
+   "E1": {
+    "T": {
+     "pilot_beta": 0.013008272224782482,
+     "pilot_ci95": [
+      0.004855801157538656,
+      0.04195075495913654
+     ],
+     "pilot_width": 0.037094953801597885,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.708924182628229,
+      "projected_width": 0.04849268510608557,
+      "power_bootstrap_shape": {
+       "pilot": 0.588,
+       "half_pilot": 0.3945,
+       "pilot_ci_lower": 0.367
+      },
+      "power_normal_approx": {
+       "pilot": 0.18311954806993389,
+       "half_pilot": 0.0822174441206204,
+       "pilot_ci_lower": 0.06782535320593495
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014042405639815209,
+      "q025": 0.0045305000861749,
+      "q975": 0.04650483589837892,
+      "projected_width": 0.04197433581220402,
+      "power": {
+       "pilot": 0.72,
+       "half_pilot": 0.446,
+       "pilot_ci_lower": 0.4145
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.013298986364847993,
+     "pilot_ci95": [
+      0.005009585497977148,
+      0.04301933412802599
+     ],
+     "pilot_width": 0.03800974863004884,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.708924182628229,
+      "projected_width": 0.04968855821028221,
+      "power_bootstrap_shape": {
+       "pilot": 0.595,
+       "half_pilot": 0.3985,
+       "pilot_ci_lower": 0.369
+      },
+      "power_normal_approx": {
+       "pilot": 0.18250375950267395,
+       "half_pilot": 0.08206991633624776,
+       "pilot_ci_lower": 0.06807249641756619
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014395241050035854,
+      "q025": 0.004662939776865002,
+      "q975": 0.04742268365839578,
+      "projected_width": 0.04275974388153078,
+      "power": {
+       "pilot": 0.721,
+       "half_pilot": 0.4455,
+       "pilot_ci_lower": 0.4145
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.01312590307678405,
+     "pilot_ci95": [
+      0.004658649976972524,
+      0.04331147313035888
+     ],
+     "pilot_width": 0.038652823153386355,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.708924182628229,
+      "projected_width": 0.050529222698685185,
+      "power_bootstrap_shape": {
+       "pilot": 0.573,
+       "half_pilot": 0.3945,
+       "pilot_ci_lower": 0.365
+      },
+      "power_normal_approx": {
+       "pilot": 0.1746205606554384,
+       "half_pilot": 0.08018210085530594,
+       "pilot_ci_lower": 0.06508846562632917
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.014276310643377005,
+      "q025": 0.00430286762100826,
+      "q975": 0.047601801270705506,
+      "projected_width": 0.043298933649697245,
+      "power": {
+       "pilot": 0.6945,
+       "half_pilot": 0.443,
+       "pilot_ci_lower": 0.41
+      }
+     }
+    }
+   },
+   "B": {
+    "T": {
+     "pilot_beta": 0.08921110995504712,
+     "pilot_ci95": [
+      0.028991295264058744,
+      0.318545839277886
+     ],
+     "pilot_width": 0.28955454401382724,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 4.241121931694442,
+      "projected_width": 0.5963081760274914,
+      "power_bootstrap_shape": {
+       "pilot": 0.418,
+       "half_pilot": 0.3755,
+       "pilot_ci_lower": 0.369
+      },
+      "power_normal_approx": {
+       "pilot": 0.09023256850727066,
+       "half_pilot": 0.059902208832273776,
+       "pilot_ci_lower": 0.05416669569652109
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.09861796133400702,
+      "q025": 0.026929923789597306,
+      "q975": 0.3335305614068031,
+      "projected_width": 0.3066006376172058,
+      "power": {
+       "pilot": 0.65,
+       "half_pilot": 0.4565,
+       "pilot_ci_lower": 0.4355
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.09093584476928808,
+     "pilot_ci95": [
+      0.029535332708509776,
+      0.3261016834323062
+     ],
+     "pilot_width": 0.29656635072379645,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 4.241121931694442,
+      "projected_width": 0.6107482798225105,
+      "power_bootstrap_shape": {
+       "pilot": 0.419,
+       "half_pilot": 0.376,
+       "pilot_ci_lower": 0.368
+      },
+      "power_normal_approx": {
+       "pilot": 0.08984289860155123,
+       "half_pilot": 0.05980745484438586,
+       "pilot_ci_lower": 0.05412231486221253
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.10021200033320073,
+      "q025": 0.027825669331096883,
+      "q975": 0.34018840333366385,
+      "projected_width": 0.312362734002567,
+      "power": {
+       "pilot": 0.658,
+       "half_pilot": 0.456,
+       "pilot_ci_lower": 0.4375
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.09000773789323717,
+     "pilot_ci95": [
+      0.027643892726754018,
+      0.3272055782848627
+     ],
+     "pilot_width": 0.2995616855581087,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 4.241121931694442,
+      "projected_width": 0.6169168677054035,
+      "power_bootstrap_shape": {
+       "pilot": 0.4145,
+       "half_pilot": 0.3745,
+       "pilot_ci_lower": 0.3675
+      },
+      "power_normal_approx": {
+       "pilot": 0.08822905050898693,
+       "half_pilot": 0.05941482801772663,
+       "pilot_ci_lower": 0.05353755258404904
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.09939100348323135,
+      "q025": 0.026028358641881535,
+      "q975": 0.3411089380688209,
+      "projected_width": 0.3150805794269394,
+      "power": {
+       "pilot": 0.6395,
+       "half_pilot": 0.4545,
+       "pilot_ci_lower": 0.435
+      }
+     }
+    }
+   },
+   "C": {
+    "T": {
+     "pilot_beta": 0.11992614519358785,
+     "pilot_ci95": [
+      -0.021180255678983493,
+      0.4378556536748602
+     ],
+     "pilot_width": 0.4590359093538437,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.8655342319410235,
+      "projected_width": 0.6269721818896083,
+      "power_bootstrap_shape": {
+       "pilot": 0.37,
+       "half_pilot": 0.2895,
+       "pilot_ci_lower": 0.191
+      },
+      "power_normal_approx": {
+       "pilot": 0.11646922358994784,
+       "half_pilot": 0.06624660107540581,
+       "pilot_ci_lower": 0.05200692834193962
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1486724144652332,
+      "q025": -0.03358909126359331,
+      "q975": 0.4672014287241111,
+      "projected_width": 0.5007905199877044,
+      "power": {
+       "pilot": 0.423,
+       "half_pilot": 0.3165,
+       "pilot_ci_lower": 0.181
+      }
+     }
+    },
+    "G": {
+     "pilot_beta": 0.12060178288537472,
+     "pilot_ci95": [
+      -0.02404994405931665,
+      0.44180817105790127
+     ],
+     "pilot_width": 0.4658581151172179,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.8655342319410235,
+      "projected_width": 0.6362902616859876,
+      "power_bootstrap_shape": {
+       "pilot": 0.362,
+       "half_pilot": 0.2855,
+       "pilot_ci_lower": 0.1885
+      },
+      "power_normal_approx": {
+       "pilot": 0.1152366233288129,
+       "half_pilot": 0.06594984724736314,
+       "pilot_ci_lower": 0.05251419857361837
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.14871650740060416,
+      "q025": -0.03515075066382016,
+      "q975": 0.47013329394451764,
+      "projected_width": 0.5052840446083378,
+      "power": {
+       "pilot": 0.4205,
+       "half_pilot": 0.3125,
+       "pilot_ci_lower": 0.1795
+      }
+     }
+    },
+    "L": {
+     "pilot_beta": 0.12093543535218083,
+     "pilot_ci95": [
+      -0.025825795698315394,
+      0.4467648901274213
+     ],
+     "pilot_width": 0.4725906858257367,
+     "design_scaling": {
+      "variance_ratio_block_over_pilot": 1.8655342319410235,
+      "projected_width": 0.6454859138361384,
+      "power_bootstrap_shape": {
+       "pilot": 0.3625,
+       "half_pilot": 0.2855,
+       "pilot_ci_lower": 0.1875
+      },
+      "power_normal_approx": {
+       "pilot": 0.11370646288563235,
+       "half_pilot": 0.06558130634723916,
+       "pilot_ci_lower": 0.05281821005107594
+      }
+     },
+     "stratified_resampling": {
+      "median": 0.1505989709805405,
+      "q025": -0.03650128710958457,
+      "q975": 0.476968616973941,
+      "projected_width": 0.5134699040835256,
+      "power": {
+       "pilot": 0.4175,
+       "half_pilot": 0.3135,
+       "pilot_ci_lower": 0.1755
+      }
+     }
+    }
+   }
+  }
+ },
+ "secs": 26.2
+}

@@ -1,0 +1,201 @@
+{
+ "label": "V2 CALIBRATION, development 2022-2024 only (no 2019, B1 or B2 outcome read); sets the floor F and the interval type of the DRAFT v2 preregistration by its rule before freezing",
+ "task": "1: reproduce D3 (development, hours -2..+1, F = 0)",
+ "written_utc": "2026-09-30T05:50:57Z",
+ "method": "V2 CALIBRATION task 1 (development only): reproduce D3's development surge ratio over hours -2..+1 with the new SR code (v2_cal_common, F = 0) on D3's inputs (the dry-run primary window set and its L excess / expected matrices, post_unseal_diag_common.load_block('DEV')), D3's bootstrap (2,000 event resamples, seed SEED + 7300 + 0, percentile) and D3's customers-out denominator (strengthen.exposure_sums: peak customers out of the outage windows). Every figure is compared with experiments/derived/post-unseal/diagnostics.json section D3 for exact equality. Also, for disclosure only, the development SR at each floor F with percentile and BCa intervals.",
+ "inputs": {
+  "windows": "experiments/scratch/confirm/dryrun/pool_353_primary.parquet",
+  "matrices": "experiments/scratch/confirm/dryrun/pool_353_primary.npz",
+  "d3_reference": "experiments/derived/post-unseal/diagnostics.json sections.D3.blocks.DEV.windows['-2..+1']"
+ },
+ "events": 147,
+ "windows_outage": 508,
+ "windows_placebo": 1320,
+ "windows_without_usable_hour_-2_+1": 41,
+ "customers_out_peak_sum": 29952997.25,
+ "d3_customers_out_peak_sum": 29952997.25,
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 20268229,
+  "seed_rule": "SEED + 7300 + block index (DEV = 0), as D3",
+  "d3_seed": 20268229,
+  "nonfinite_resamples": 0
+ },
+ "reproduces_d3_exactly": true,
+ "comparison": {
+  "outage_observed": {
+   "new_code": 466.0,
+   "d3": 466.0,
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  "outage_expected_L": {
+   "new_code": 37.93879538937472,
+   "d3": 37.93879538937472,
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  "outage_O_over_E": {
+   "new_code": {
+    "est": 12.282941385390156,
+    "ci95": [
+     9.88810335350481,
+     15.516573940477727
+    ]
+   },
+   "d3": {
+    "est": 12.282941385390156,
+    "ci95": [
+     9.88810335350481,
+     15.516573940477727
+    ]
+   },
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  "placebo_observed": {
+   "new_code": 246.0,
+   "d3": 246.0,
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  "placebo_expected_L": {
+   "new_code": 252.06579177382446,
+   "d3": 252.06579177382446,
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  "placebo_O_over_E": {
+   "new_code": {
+    "est": 0.9759356803986031,
+    "ci95": [
+     0.7412170328617824,
+     1.2782246309608338
+    ]
+   },
+   "d3": {
+    "est": 0.9759356803986031,
+    "ci95": [
+     0.7412170328617824,
+     1.2782246309608338
+    ]
+   },
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  "ratio_outage_OE_over_placebo_OE": {
+   "new_code": {
+    "est": 12.585810348048156,
+    "ci95": [
+     8.829317333771899,
+     18.122581505718188
+    ]
+   },
+   "d3": {
+    "est": 12.585810348048156,
+    "ci95": [
+     8.829317333771899,
+     18.122581505718188
+    ]
+   },
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  "excess_per_100k_O_minus_E": {
+   "new_code": {
+    "est": 1.4291097516480602,
+    "ci95": [
+     1.0145003950087803,
+     2.059084212222124
+    ]
+   },
+   "d3": {
+    "est": 1.4291097516480602,
+    "ci95": [
+     1.0145003950087803,
+     2.059084212222124
+    ]
+   },
+   "exact": true,
+   "max_abs_diff": 0.0
+  }
+ },
+ "dev_SR_by_floor_disclosure_only": {
+  "0.0": {
+   "SR": 12.585810348048156,
+   "ci95_percentile": [
+    8.829317333771899,
+    18.122581505718188
+   ],
+   "ci95_bca": [
+    9.362049223161067,
+    19.96277061299812
+   ],
+   "outage_expected_floored": 37.93879538937472,
+   "placebo_expected_floored": 252.06579177382446,
+   "windows_floored_outage": 0,
+   "windows_floored_placebo": 0
+  },
+  "0.01": {
+   "SR": 12.489655307831258,
+   "ci95_percentile": [
+    8.777493642011928,
+    17.959233153155683
+   ],
+   "ci95_bca": [
+    9.283338369789586,
+    19.80331046508016
+   ],
+   "outage_expected_floored": 38.404392128321334,
+   "placebo_expected_floored": 253.20981656099207,
+   "windows_floored_outage": 115,
+   "windows_floored_placebo": 272
+  },
+  "0.02": {
+   "SR": 12.127424251929167,
+   "ci95_percentile": [
+    8.546602830345563,
+    17.3846983036484
+   ],
+   "ci95_bca": [
+    9.02981613349499,
+    19.08494102839081
+   ],
+   "outage_expected_floored": 40.21125202485361,
+   "placebo_expected_floored": 257.4336751065124,
+   "windows_floored_outage": 238,
+   "windows_floored_placebo": 543
+  },
+  "0.05": {
+   "SR": 10.732313602697925,
+   "ci95_percentile": [
+    7.743434069927985,
+    15.391859140228071
+   ],
+   "ci95_bca": [
+    8.020269750667476,
+    16.38707150087777
+   ],
+   "outage_expected_floored": 49.234898458234966,
+   "placebo_expected_floored": 278.9430796800182,
+   "windows_floored_outage": 340,
+   "windows_floored_placebo": 824
+  }
+ },
+ "window_four_hour_E_quantiles": {
+  "outage": {
+   "0.1": 0.005512041971087456,
+   "0.25": 0.010868818266317248,
+   "0.5": 0.021733201574534178,
+   "0.75": 0.06676513236016035,
+   "0.9": 0.20894180536270143
+  },
+  "placebo": {
+   "0.1": 0.005895247054286301,
+   "0.25": 0.011663643002975732,
+   "0.5": 0.027480501565150917,
+   "0.75": 0.09821254387497902,
+   "0.9": 0.2550253324210644
+  }
+ }
+}

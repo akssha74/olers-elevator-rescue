@@ -1,0 +1,84 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_refit_l",
+ "method": "Amendment A1 item 1: refit L now (instruments.fit_l, frozen hyper-parameters and seed) on its original training     rows (non-outage hours of reporting-adequate county-years 2020-2023 outside the held-out weeks; read with that row     filter only; disclosed in A1, not a B1 unseal) and accept it only if its predictions equal the frozen L predictions     (predictions.parquet) on every panel row: identical finite pattern and max relative difference <= 1e-6. The     accepted model is saved with the frozen G coefficients in derived/confirm/instruments/ and is what B2 loads.",
+ "training_rows": 8257075,
+ "training_counties": 602,
+ "hyper_parameters": {
+  "early_stopping": true,
+  "interaction_cst": null,
+  "l2_regularization": 1.0,
+  "learning_rate": 0.1,
+  "loss": "poisson",
+  "max_bins": 255,
+  "max_depth": null,
+  "max_features": 1.0,
+  "max_iter": 500,
+  "max_leaf_nodes": 63,
+  "min_samples_leaf": 200,
+  "monotonic_cst": null,
+  "n_iter_no_change": 20,
+  "quantile": null,
+  "random_state": 20260929,
+  "scoring": "loss",
+  "tol": 1e-07,
+  "validation_fraction": 0.1,
+  "verbose": 0,
+  "warm_start": false
+ },
+ "features": [
+  "cmean",
+  "how",
+  "doy",
+  "holiday",
+  "trend",
+  "tmin",
+  "tmax",
+  "precip",
+  "wind",
+  "T",
+  "ai_lag7",
+  "ai_lag7_7d",
+  "ai_lag7_28d"
+ ],
+ "sklearn": "1.9.0",
+ "attempts": [
+  {
+   "n_threads": 4,
+   "n_iter": 95,
+   "fit_secs": 51.2,
+   "rows": 33248256,
+   "rows_with_frozen_prediction": 31670016,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal_float32": 1.0,
+   "by_year_max_relative_difference": {
+    "2019": 0.0,
+    "2020": 0.0,
+    "2021": 0.0,
+    "2022": 0.0,
+    "2023": 0.0,
+    "2024": 0.0
+   },
+   "reproduces": true
+  }
+ ],
+ "criterion": "finite pattern identical and max relative difference <= 1e-6 on every panel row",
+ "pass": true,
+ "files": {
+  "L_model": {
+   "path": "experiments/derived/confirm/instruments/instrument_L.pkl",
+   "sha256": "64c5e792ab46e7dae626c0b9c004bfccb8c3047e6451e00d7ec5afa651347c13"
+  },
+  "L_cmean": {
+   "path": "experiments/derived/confirm/instruments/instrument_L_cmean.csv",
+   "sha256": "a5e2d6f811ff135afbb365bd1ac3dda0dcce57a487e1836ec54cc50aa377c52e"
+  },
+  "G_coefficients": {
+   "path": "experiments/derived/confirm/instruments/instrument_G.npz",
+   "sha256": "e682c81f6fa38a212daab591aeee9f7259a7976515a76dd9c3a303c8c6172a1c",
+   "recovery_report": "experiments/derived/confirm/prep/instrument-G.json"
+  }
+ },
+ "secs": 104.9
+}

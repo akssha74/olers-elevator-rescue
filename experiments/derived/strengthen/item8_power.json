@@ -1,0 +1,1070 @@
+{
+ "label": "EXPLORATORY (development). 2022-2024 pilot events only for outcomes; 2020-2021 outage windows and all 2025 NFIRS data sealed (exposure only in item 8). Informs the confirmatory preregistration; not confirmatory evidence.",
+ "step": "item8_power",
+ "outcome_access": "block enumeration uses EAGLE-I exposure, eligibility aggregates (prior-year rule; 2025 from 2024 aggregates) and instrument predictions (G, 2020-2021) or frozen 2022-2024 baseline rates (2025, and 321 in both blocks); no NFIRS outcome of 2020-2021 windows or of 2025",
+ "block_2020_2021": {
+  "events_pilot_definition": 122,
+  "events_with_outage_window": 90,
+  "outage_windows": 299,
+  "placebo_windows": 1006,
+  "G_prediction_missing_share": 0.0,
+  "customers_out_peak_sum": 17833864.5
+ },
+ "block_2025": {
+  "events_pilot_definition": 66,
+  "events_with_outage_window": 46,
+  "outage_windows": 94,
+  "placebo_windows": 408,
+  "windows_without_frozen_rate": 3,
+  "eligible_counties_2025": 509,
+  "counties_ge12_353_in_2024_without_allinc_pull": 35,
+  "customers_out_peak_sum": 6126894.75,
+  "expected_counts_note": "2025 expected 353 = frozen 2022-2024 county mean x hour-of-week profile (no 2025 instrument predictions exist)"
+ },
+ "projections": {
+  "353_event_rho_G": {
+   "effects": {
+    "dev_estimate": 2.956372515221246,
+    "half_dev": 1.478186257610623,
+    "dev_ci_lower": 2.3312196625588926
+   },
+   "dev_self_check": {
+    "n_events": 147,
+    "customers_out_sum": 29952997.25,
+    "expected_count_outage_-6_72": 651.8923880485123,
+    "events_per_dev_N_quartile": [
+     37,
+     36,
+     37,
+     37
+    ],
+    "stratified_resampling": {
+     "median": 2.968257753038375,
+     "q025": 2.3846939598615933,
+     "q975": 3.694367543577525,
+     "projected_width": 1.3096735837159317,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.999,
+      "dev_ci_lower": 1.0
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 0.0,
+     "se": 0.4980649863991412,
+     "projected_width": 1.9524147466846336,
+     "dev_self_se": 0.4980649863991412,
+     "power": {
+      "dev_estimate": 0.999964916149605,
+      "half_dev": 0.8432391468998776,
+      "dev_ci_lower": 0.9967413607493223
+     },
+     "calibration_factor_to_dev_bootstrap": 0.6988117981921893,
+     "calibrated_projected_width": 1.3643704599476365,
+     "calibrated_power": {
+      "dev_estimate": 0.9999999999679848,
+      "half_dev": 0.9889022766661794,
+      "dev_ci_lower": 0.9999989201385188
+     }
+    }
+   },
+   "dev_bootstrap_width": 1.3643704599476365,
+   "block_2020_2021": {
+    "n_events": 90,
+    "customers_out_sum": 17833864.5,
+    "expected_count_outage_-6_72": 252.8247882782052,
+    "events_per_dev_N_quartile": [
+     30,
+     30,
+     10,
+     20
+    ],
+    "stratified_resampling": {
+     "median": 2.935732618229701,
+     "q025": 2.125197742591999,
+     "q975": 3.928432411722505,
+     "projected_width": 1.803234669130506,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.9365,
+      "dev_ci_lower": 1.0
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 0.0,
+     "se": 0.220998956638518,
+     "projected_width": 0.8663159100229906,
+     "dev_self_se": 0.4980649863991412,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.9999988699518675,
+      "dev_ci_lower": 1.0
+     },
+     "calibration_factor_to_dev_bootstrap": 0.6988117981921893,
+     "calibrated_projected_width": 0.6053917788856689,
+     "calibrated_power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.9999999999999865,
+      "dev_ci_lower": 1.0
+     }
+    }
+   },
+   "block_2025": {
+    "n_events": 46,
+    "customers_out_sum": 6126894.75,
+    "expected_count_outage_-6_72": 76.0669450334048,
+    "events_per_dev_N_quartile": [
+     17,
+     14,
+     8,
+     7
+    ],
+    "stratified_resampling": {
+     "median": 2.9878829739544797,
+     "q025": 1.8668182434818226,
+     "q975": 4.6290493934393995,
+     "projected_width": 2.762231149957577,
+     "power": {
+      "dev_estimate": 0.9995,
+      "half_dev": 0.72,
+      "dev_ci_lower": 0.9825
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 0.0,
+     "se": 0.3507036014863765,
+     "projected_width": 1.374758117826596,
+     "dev_self_se": 0.4980649863991412,
+     "power": {
+      "dev_estimate": 0.9999999999509441,
+      "half_dev": 0.9879307026805983,
+      "dev_ci_lower": 0.9999986155960776
+     },
+     "calibration_factor_to_dev_bootstrap": 0.6988117981921893,
+     "calibrated_projected_width": 0.9606971923977132,
+     "calibrated_power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.9999766490172742,
+      "dev_ci_lower": 0.9999999999999786
+     }
+    }
+   },
+   "combined_2020_2021_2025": {
+    "n_events": 136,
+    "customers_out_sum": 23960759.25,
+    "expected_count_outage_-6_72": 328.89173331161,
+    "events_per_dev_N_quartile": [
+     47,
+     44,
+     18,
+     27
+    ],
+    "stratified_resampling": {
+     "median": 2.9447151360420123,
+     "q025": 2.266647637323502,
+     "q975": 3.799171685736898,
+     "projected_width": 1.532524048413396,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.9905,
+      "dev_ci_lower": 1.0
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 0.0,
+     "se": 0.18734551058453072,
+     "projected_width": 0.7343944014913604,
+     "dev_self_se": 0.4980649863991412,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.9999999984868119,
+      "dev_ci_lower": 1.0
+     },
+     "calibration_factor_to_dev_bootstrap": 0.6988117981921893,
+     "calibrated_projected_width": 0.5132034722884542,
+     "calibrated_power": {
+      "dev_estimate": 1.0,
+      "half_dev": 1.0,
+      "dev_ci_lower": 1.0
+     }
+    }
+   }
+  },
+  "353_eb_rho_G": {
+   "effects": {
+    "dev_estimate": 3.0966442097039546,
+    "half_dev": 1.5483221048519773,
+    "dev_ci_lower": 2.4179352241700043
+   },
+   "dev_self_check": {
+    "n_events": 147,
+    "customers_out_sum": 29952997.25,
+    "expected_count_outage_-6_72": 651.8923880485123,
+    "events_per_dev_N_quartile": [
+     37,
+     36,
+     37,
+     37
+    ],
+    "stratified_resampling": {
+     "median": 3.1030853562541574,
+     "q025": 2.4947636538234783,
+     "q975": 3.9599540257517867,
+     "projected_width": 1.4651903719283084,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 1.0,
+      "dev_ci_lower": 1.0
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 3.237142459821674e-10,
+     "se": 0.37575150000865587,
+     "projected_width": 1.472945880033931,
+     "dev_self_se": 0.37575150000865587,
+     "power": {
+      "dev_estimate": 0.9999999998320179,
+      "half_dev": 0.9846369236399989,
+      "dev_ci_lower": 0.9999961782121869
+     },
+     "calibration_factor_to_dev_bootstrap": 1.05890699313798,
+     "calibrated_projected_width": 1.5597126928817058,
+     "calibrated_power": {
+      "dev_estimate": 0.9999999971055481,
+      "half_dev": 0.9732814836844556,
+      "dev_ci_lower": 0.9999808045693074
+     }
+    }
+   },
+   "dev_bootstrap_width": 1.5597126928817056,
+   "block_2020_2021": {
+    "n_events": 90,
+    "customers_out_sum": 17833864.5,
+    "expected_count_outage_-6_72": 252.8247882782052,
+    "events_per_dev_N_quartile": [
+     30,
+     30,
+     10,
+     20
+    ],
+    "stratified_resampling": {
+     "median": 3.0731458399340132,
+     "q025": 2.2726571105209277,
+     "q975": 4.329037260692386,
+     "projected_width": 2.0563801501714587,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.953,
+      "dev_ci_lower": 1.0
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 3.237142459821674e-10,
+     "se": 0.531313533664447,
+     "projected_width": 2.0827490519646323,
+     "dev_self_se": 0.37575150000865587,
+     "power": {
+      "dev_estimate": 0.9999451971892208,
+      "half_dev": 0.8299941958832142,
+      "dev_ci_lower": 0.995213223480804
+     },
+     "calibration_factor_to_dev_bootstrap": 1.05890699313798,
+     "calibrated_projected_width": 2.2054375360768472,
+     "calibrated_power": {
+      "dev_estimate": 0.999802987058873,
+      "half_dev": 0.7858286282267352,
+      "dev_ci_lower": 0.9902985589161255
+     }
+    }
+   },
+   "block_2025": {
+    "n_events": 46,
+    "customers_out_sum": 6126894.75,
+    "expected_count_outage_-6_72": 76.0669450334048,
+    "events_per_dev_N_quartile": [
+     17,
+     14,
+     8,
+     7
+    ],
+    "stratified_resampling": {
+     "median": 3.1531025531590564,
+     "q025": 2.045939583462868,
+     "q975": 5.188953595781898,
+     "projected_width": 3.14301401231903,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.756,
+      "dev_ci_lower": 0.997
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 3.237142459821674e-10,
+     "se": 0.6107133422067021,
+     "projected_width": 2.3939963014502723,
+     "dev_self_se": 0.37575150000865587,
+     "power": {
+      "dev_estimate": 0.9990662604999929,
+      "half_dev": 0.7174485057167347,
+      "dev_ci_lower": 0.9772065502120336
+     },
+     "calibration_factor_to_dev_bootstrap": 1.05890699313798,
+     "calibrated_projected_width": 2.535019425152153,
+     "calibrated_power": {
+      "dev_estimate": 0.9976613905485596,
+      "half_dev": 0.6679464046611615,
+      "dev_ci_lower": 0.9623758709294808
+     }
+    }
+   },
+   "combined_2020_2021_2025": {
+    "n_events": 136,
+    "customers_out_sum": 23960759.25,
+    "expected_count_outage_-6_72": 328.89173331161,
+    "events_per_dev_N_quartile": [
+     47,
+     44,
+     18,
+     27
+    ],
+    "stratified_resampling": {
+     "median": 3.0940462894203242,
+     "q025": 2.3941471285196285,
+     "q975": 4.157086527422001,
+     "projected_width": 1.7629393989023723,
+     "power": {
+      "dev_estimate": 1.0,
+      "half_dev": 0.994,
+      "dev_ci_lower": 1.0
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 3.237142459821674e-10,
+     "se": 0.42517114125331673,
+     "projected_width": 1.6666708737130016,
+     "dev_self_se": 0.37575150000865587,
+     "power": {
+      "dev_estimate": 0.9999999490461203,
+      "half_dev": 0.9536811027128438,
+      "dev_ci_lower": 0.9999031019703666
+     },
+     "calibration_factor_to_dev_bootstrap": 1.05890699313798,
+     "calibrated_projected_width": 1.7648494434340845,
+     "calibrated_power": {
+      "dev_estimate": 0.9999995631020783,
+      "half_dev": 0.9304378576731576,
+      "dev_ci_lower": 0.9996759032634048
+     }
+    }
+   }
+  },
+  "321_event_rho_Gm": {
+   "effects": {
+    "dev_estimate": 23.01912421899394,
+    "half_dev": 11.50956210949697,
+    "dev_ci_lower": 1.9199858653094206
+   },
+   "dev_bootstrap_width": 38.50218018031646,
+   "dev_self_check": {
+    "n_events": 129,
+    "customers_out_sum": 24591606.25,
+    "expected_count_outage_-6_72": 104319.50593478011,
+    "events_per_dev_N_quartile": [
+     32,
+     32,
+     32,
+     33
+    ],
+    "stratified_resampling": {
+     "median": 23.03734210157338,
+     "q025": 0.6474388163029206,
+     "q975": 40.07045170476335,
+     "projected_width": 39.42301288846043,
+     "power": {
+      "dev_estimate": 0.5265,
+      "half_dev": 0.119,
+      "dev_ci_lower": 0.0645
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 1.599593042303276e-07,
+     "se": 9.704915466227096,
+     "projected_width": 38.04326862761022,
+     "dev_self_se": 9.704915466227096,
+     "power": {
+      "dev_estimate": 0.6598023611022423,
+      "half_dev": 0.22027888486260205,
+      "dev_ci_lower": 0.054491108484111206
+     },
+     "calibration_factor_to_dev_bootstrap": 1.012062884427685,
+     "calibrated_projected_width": 38.50218018031646,
+     "calibrated_power": {
+      "dev_estimate": 0.6493830360338175,
+      "half_dev": 0.21616328235293641,
+      "dev_ci_lower": 0.054384309579429226
+     }
+    }
+   },
+   "block_2020_2021": {
+    "n_events": 90,
+    "customers_out_sum": 17833864.5,
+    "expected_count_outage_-6_72": 58013.526795864804,
+    "events_per_dev_N_quartile": [
+     23,
+     26,
+     21,
+     20
+    ],
+    "stratified_resampling": {
+     "median": 21.26079801628032,
+     "q025": -7.6040908312197075,
+     "q975": 43.14619635392258,
+     "projected_width": 50.75028718514229,
+     "power": {
+      "dev_estimate": 0.252,
+      "half_dev": 0.057499999999999996,
+      "dev_ci_lower": 0.056999999999999995
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 1.599593042303276e-07,
+     "se": 11.986052991811476,
+     "projected_width": 46.98532772790099,
+     "dev_self_se": 9.704915466227096,
+     "power": {
+      "dev_estimate": 0.4842949877873905,
+      "half_dev": 0.16046361457522512,
+      "dev_ci_lower": 0.05294015066971605
+     },
+     "calibration_factor_to_dev_bootstrap": 1.012062884427685,
+     "calibrated_projected_width": 47.552106306079565,
+     "calibrated_power": {
+      "dev_estimate": 0.4751801536506092,
+      "half_dev": 0.15777467328915307,
+      "dev_ci_lower": 0.05287026043384057
+     }
+    }
+   },
+   "block_2025": {
+    "n_events": 46,
+    "customers_out_sum": 6126894.75,
+    "expected_count_outage_-6_72": 13380.537949715825,
+    "events_per_dev_N_quartile": [
+     13,
+     14,
+     12,
+     7
+    ],
+    "stratified_resampling": {
+     "median": 19.474088048739972,
+     "q025": -23.64460153926669,
+     "q975": 53.97156690063016,
+     "projected_width": 77.61616843989685,
+     "power": {
+      "dev_estimate": 0.11349999999999999,
+      "half_dev": 0.0505,
+      "dev_ci_lower": 0.068
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 1.599593042303276e-07,
+     "se": 13.842303182125072,
+     "projected_width": 54.26182847393028,
+     "dev_self_se": 9.704915466227096,
+     "power": {
+      "dev_estimate": 0.3833616205949452,
+      "half_dev": 0.13217303780360043,
+      "dev_ci_lower": 0.05220244501547891
+     },
+     "calibration_factor_to_dev_bootstrap": 1.012062884427685,
+     "calibrated_projected_width": 54.91638263964617,
+     "calibrated_power": {
+      "dev_estimate": 0.3758297836559605,
+      "half_dev": 0.13017470304735368,
+      "dev_ci_lower": 0.052150087908165776
+     }
+    }
+   },
+   "combined_2020_2021_2025": {
+    "n_events": 136,
+    "customers_out_sum": 23960759.25,
+    "expected_count_outage_-6_72": 71394.06474558063,
+    "events_per_dev_N_quartile": [
+     36,
+     40,
+     33,
+     27
+    ],
+    "stratified_resampling": {
+     "median": 21.811876893650826,
+     "q025": -0.5428154330478993,
+     "q975": 39.48081113649029,
+     "projected_width": 40.02362656953819,
+     "power": {
+      "dev_estimate": 0.4825,
+      "half_dev": 0.11000000000000001,
+      "dev_ci_lower": 0.061
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 1.599593042303276e-07,
+     "se": 9.597678246409243,
+     "projected_width": 37.62289872592423,
+     "dev_self_se": 9.704915466227096,
+     "power": {
+      "dev_estimate": 0.6694603677758932,
+      "half_dev": 0.22418009441258493,
+      "dev_ci_lower": 0.05459239939495776
+     },
+     "calibration_factor_to_dev_bootstrap": 1.012062884427685,
+     "calibrated_projected_width": 38.076739405089555,
+     "calibrated_power": {
+      "dev_estimate": 0.6590379672471551,
+      "half_dev": 0.21997373135425266,
+      "dev_ci_lower": 0.05448318786399686
+     }
+    }
+   }
+  },
+  "321_eb_rho_Gm": {
+   "effects": {
+    "dev_estimate": 21.63197230436121,
+    "half_dev": 10.815986152180605,
+    "dev_ci_lower": 4.4842081794310955
+   },
+   "dev_bootstrap_width": 31.411206375988666,
+   "dev_self_check": {
+    "n_events": 129,
+    "customers_out_sum": 24591606.25,
+    "expected_count_outage_-6_72": 104319.50593478011,
+    "events_per_dev_N_quartile": [
+     32,
+     32,
+     32,
+     33
+    ],
+    "stratified_resampling": {
+     "median": 21.55620338381283,
+     "q025": 6.073275893487674,
+     "q975": 35.100434263611774,
+     "projected_width": 29.0271583701241,
+     "power": {
+      "dev_estimate": 0.789,
+      "half_dev": 0.246,
+      "dev_ci_lower": 0.062
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 8.984386139925347e-08,
+     "se": 7.136602252313153,
+     "projected_width": 27.97548082906756,
+     "dev_self_se": 7.136602252313153,
+     "power": {
+      "dev_estimate": 0.8579449080172775,
+      "half_dev": 0.328619024734309,
+      "dev_ci_lower": 0.09630786201675193
+     },
+     "calibration_factor_to_dev_bootstrap": 1.122812028429955,
+     "calibrated_projected_width": 31.411206375988666,
+     "calibrated_power": {
+      "dev_estimate": 0.770226722666493,
+      "half_dev": 0.2713295831381749,
+      "dev_ci_lower": 0.08657282766760435
+     }
+    }
+   },
+   "block_2020_2021": {
+    "n_events": 90,
+    "customers_out_sum": 17833864.5,
+    "expected_count_outage_-6_72": 58013.526795864804,
+    "events_per_dev_N_quartile": [
+     23,
+     26,
+     21,
+     20
+    ],
+    "stratified_resampling": {
+     "median": 20.89111775672957,
+     "q025": 1.687110874429913,
+     "q975": 37.48749814449825,
+     "projected_width": 35.800387270068335,
+     "power": {
+      "dev_estimate": 0.575,
+      "half_dev": 0.1385,
+      "dev_ci_lower": 0.05500000000000001
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 8.984386139925347e-08,
+     "se": 9.1119328231121,
+     "projected_width": 35.71877666659943,
+     "dev_self_se": 7.136602252313153,
+     "power": {
+      "dev_estimate": 0.6605800636320046,
+      "half_dev": 0.22058988581898148,
+      "dev_ci_lower": 0.07816983356492267
+     },
+     "calibration_factor_to_dev_bootstrap": 1.122812028429955,
+     "calibrated_projected_width": 40.105472082061056,
+     "calibrated_power": {
+      "dev_estimate": 0.5613593927463741,
+      "half_dev": 0.18458616597986083,
+      "dev_ci_lower": 0.072277478766289
+     }
+    }
+   },
+   "block_2025": {
+    "n_events": 46,
+    "customers_out_sum": 6126894.75,
+    "expected_count_outage_-6_72": 13380.537949715825,
+    "events_per_dev_N_quartile": [
+     13,
+     14,
+     12,
+     7
+    ],
+    "stratified_resampling": {
+     "median": 19.478654539606154,
+     "q025": -10.627894418947372,
+     "q975": 46.56383250721901,
+     "projected_width": 57.19172692616638,
+     "power": {
+      "dev_estimate": 0.2155,
+      "half_dev": 0.06949999999999999,
+      "dev_ci_lower": 0.0505
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 8.984386139925347e-08,
+     "se": 10.129325523279517,
+     "projected_width": 39.70695605125571,
+     "dev_self_se": 7.136602252313153,
+     "power": {
+      "dev_estimate": 0.5697086053819734,
+      "half_dev": 0.1873717722949354,
+      "dev_ci_lower": 0.07273229154797448
+     },
+     "calibration_factor_to_dev_bootstrap": 1.122812028429955,
+     "calibrated_projected_width": 44.5834478666895,
+     "calibrated_power": {
+      "dev_estimate": 0.4769270956806669,
+      "half_dev": 0.15828767301183094,
+      "dev_ci_lower": 0.06798585461801203
+     }
+    }
+   },
+   "combined_2020_2021_2025": {
+    "n_events": 136,
+    "customers_out_sum": 23960759.25,
+    "expected_count_outage_-6_72": 71394.06474558063,
+    "events_per_dev_N_quartile": [
+     36,
+     40,
+     33,
+     27
+    ],
+    "stratified_resampling": {
+     "median": 20.775340008760374,
+     "q025": 5.17477478472821,
+     "q975": 35.13949519487048,
+     "projected_width": 29.964720410142267,
+     "power": {
+      "dev_estimate": 0.731,
+      "half_dev": 0.222,
+      "dev_ci_lower": 0.0615
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 8.984386139925347e-08,
+     "se": 7.259735161773719,
+     "projected_width": 28.45816183415298,
+     "dev_self_se": 7.136602252313153,
+     "power": {
+      "dev_estimate": 0.8460695664418368,
+      "half_dev": 0.31940779646008643,
+      "dev_ci_lower": 0.09471973815261292
+     },
+     "calibration_factor_to_dev_bootstrap": 1.122812028429955,
+     "calibrated_projected_width": 31.953166414393234,
+     "calibrated_power": {
+      "dev_estimate": 0.7560983361570501,
+      "half_dev": 0.26384074863527224,
+      "dev_ci_lower": 0.08532214896537713
+     }
+    }
+   }
+  },
+  "321_311_event_rho_Gm": {
+   "effects": {
+    "dev_estimate": 27.990943741881235,
+    "half_dev": 13.995471870940618,
+    "dev_ci_lower": 5.316606289234697
+   },
+   "dev_bootstrap_width": 40.29764375761829,
+   "dev_self_check": {
+    "n_events": 129,
+    "customers_out_sum": 24893842.5,
+    "expected_count_outage_-6_72": 116443.83058197591,
+    "events_per_dev_N_quartile": [
+     32,
+     32,
+     32,
+     33
+    ],
+    "stratified_resampling": {
+     "median": 28.080503325659258,
+     "q025": 5.933344964851194,
+     "q975": 45.39978113590414,
+     "projected_width": 39.46643617105295,
+     "power": {
+      "dev_estimate": 0.712,
+      "half_dev": 0.1955,
+      "dev_ci_lower": 0.053000000000000005
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 1.636815532118132e-07,
+     "se": 9.877196100217281,
+     "projected_width": 38.71860871285174,
+     "dev_self_se": 9.877196100217281,
+     "power": {
+      "dev_estimate": 0.8089132946585256,
+      "half_dev": 0.2939134263445527,
+      "dev_ci_lower": 0.08379248134491116
+     },
+     "calibration_factor_to_dev_bootstrap": 1.0407823291502316,
+     "calibrated_projected_width": 40.29764375761828,
+     "calibrated_power": {
+      "dev_estimate": 0.7772254307429557,
+      "half_dev": 0.2751762087058811,
+      "dev_ci_lower": 0.08115672910464236
+     }
+    }
+   },
+   "block_2020_2021": {
+    "n_events": 90,
+    "customers_out_sum": 17833864.5,
+    "expected_count_outage_-6_72": 58013.526795864804,
+    "events_per_dev_N_quartile": [
+     23,
+     26,
+     21,
+     20
+    ],
+    "stratified_resampling": {
+     "median": 26.82865241945572,
+     "q025": -1.4659225343984539,
+     "q975": 49.58916469585647,
+     "projected_width": 51.05508723025492,
+     "power": {
+      "dev_estimate": 0.451,
+      "half_dev": 0.0995,
+      "dev_ci_lower": 0.0435
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 1.636815532118132e-07,
+     "se": 12.112945635291798,
+     "projected_width": 47.48274689034385,
+     "dev_self_se": 9.877196100217281,
+     "power": {
+      "dev_estimate": 0.637151346191512,
+      "half_dev": 0.2114478619101436,
+      "dev_ci_lower": 0.07234156835266199
+     },
+     "calibration_factor_to_dev_bootstrap": 1.0407823291502316,
+     "calibrated_projected_width": 49.419203902982986,
+     "calibrated_power": {
+      "dev_estimate": 0.6026908877302135,
+      "half_dev": 0.19877133728725194,
+      "dev_ci_lower": 0.07060614093593924
+     }
+    }
+   },
+   "block_2025": {
+    "n_events": 46,
+    "customers_out_sum": 6126894.75,
+    "expected_count_outage_-6_72": 13380.537949715825,
+    "events_per_dev_N_quartile": [
+     13,
+     14,
+     12,
+     7
+    ],
+    "stratified_resampling": {
+     "median": 25.55660181512821,
+     "q025": -16.784920440587833,
+     "q975": 61.29700130186172,
+     "projected_width": 78.08192174244955,
+     "power": {
+      "dev_estimate": 0.187,
+      "half_dev": 0.064,
+      "dev_ci_lower": 0.053
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 1.636815532118132e-07,
+     "se": 13.985883567855556,
+     "projected_width": 54.824663585993775,
+     "dev_self_se": 9.877196100217281,
+     "power": {
+      "dev_estimate": 0.5165372503305902,
+      "half_dev": 0.170234959764928,
+      "dev_ci_lower": 0.0667078012576114
+     },
+     "calibration_factor_to_dev_bootstrap": 1.0407823291502316,
+     "calibrated_projected_width": 57.06054106190849,
+     "calibrated_power": {
+      "dev_estimate": 0.4852736932063152,
+      "half_dev": 0.1607541741456422,
+      "dev_ci_lower": 0.06541297731931932
+     }
+    }
+   },
+   "combined_2020_2021_2025": {
+    "n_events": 136,
+    "customers_out_sum": 23960759.25,
+    "expected_count_outage_-6_72": 71394.06474558063,
+    "events_per_dev_N_quartile": [
+     36,
+     40,
+     33,
+     27
+    ],
+    "stratified_resampling": {
+     "median": 26.960116820711757,
+     "q025": 4.659127452739831,
+     "q975": 45.4155979987026,
+     "projected_width": 40.75647054596277,
+     "power": {
+      "dev_estimate": 0.6655,
+      "half_dev": 0.184,
+      "dev_ci_lower": 0.0515
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 1.636815532118132e-07,
+     "se": 9.699006435814818,
+     "projected_width": 38.02010522839409,
+     "dev_self_se": 9.877196100217281,
+     "power": {
+      "dev_estimate": 0.8227672226032607,
+      "half_dev": 0.30290435891694617,
+      "dev_ci_lower": 0.0850666093808938
+     },
+     "calibration_factor_to_dev_bootstrap": 1.0407823291502316,
+     "calibrated_projected_width": 39.57065367414489,
+     "calibrated_power": {
+      "dev_estimate": 0.7918564099441535,
+      "half_dev": 0.28354133129904674,
+      "dev_ci_lower": 0.08233034866987436
+     }
+    }
+   }
+  },
+  "321_311_eb_rho_Gm": {
+   "effects": {
+    "dev_estimate": 26.20209109528242,
+    "half_dev": 13.10104554764121,
+    "dev_ci_lower": 9.126325990492443
+   },
+   "dev_bootstrap_width": 31.82347934131663,
+   "dev_self_check": {
+    "n_events": 129,
+    "customers_out_sum": 24893842.5,
+    "expected_count_outage_-6_72": 116443.83058197591,
+    "events_per_dev_N_quartile": [
+     32,
+     32,
+     32,
+     33
+    ],
+    "stratified_resampling": {
+     "median": 26.1266985783926,
+     "q025": 10.21154492802542,
+     "q975": 40.03274253217952,
+     "projected_width": 29.8211976041541,
+     "power": {
+      "dev_estimate": 0.9,
+      "half_dev": 0.351,
+      "dev_ci_lower": 0.1615
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 9.676975230985945e-08,
+     "se": 7.3823999202808155,
+     "projected_width": 28.939007687500798,
+     "dev_self_se": 7.3823999202808155,
+     "power": {
+      "dev_estimate": 0.9439996903958353,
+      "half_dev": 0.4265643258222141,
+      "dev_ci_lower": 0.2352989018371553
+     },
+     "calibration_factor_to_dev_bootstrap": 1.099674172831492,
+     "calibrated_projected_width": 31.82347934131663,
+     "calibrated_power": {
+      "dev_estimate": 0.8975225900324661,
+      "half_dev": 0.3647646727399224,
+      "dev_ci_lower": 0.2026475992544088
+     }
+    }
+   },
+   "block_2020_2021": {
+    "n_events": 90,
+    "customers_out_sum": 17833864.5,
+    "expected_count_outage_-6_72": 58013.526795864804,
+    "events_per_dev_N_quartile": [
+     23,
+     26,
+     21,
+     20
+    ],
+    "stratified_resampling": {
+     "median": 25.647867255586807,
+     "q025": 5.665384586484063,
+     "q975": 43.15315353093573,
+     "projected_width": 37.48776894445167,
+     "power": {
+      "dev_estimate": 0.7295,
+      "half_dev": 0.1935,
+      "dev_ci_lower": 0.1075
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 9.676975230985945e-08,
+     "se": 9.406776342697807,
+     "projected_width": 36.8745632633754,
+     "dev_self_se": 7.3823999202808155,
+     "power": {
+      "dev_estimate": 0.7954425367282026,
+      "half_dev": 0.2856635276659198,
+      "dev_ci_lower": 0.16282639940637275
+     },
+     "calibration_factor_to_dev_bootstrap": 1.099674172831492,
+     "calibrated_projected_width": 40.55000485517487,
+     "calibrated_power": {
+      "dev_estimate": 0.7166731063991146,
+      "half_dev": 0.24462077701751347,
+      "dev_ci_lower": 0.1428122526220792
+     }
+    }
+   },
+   "block_2025": {
+    "n_events": 46,
+    "customers_out_sum": 6126894.75,
+    "expected_count_outage_-6_72": 13380.537949715825,
+    "events_per_dev_N_quartile": [
+     13,
+     14,
+     12,
+     7
+    ],
+    "stratified_resampling": {
+     "median": 24.515275464275845,
+     "q025": -5.802321597307272,
+     "q975": 53.38015531229859,
+     "projected_width": 59.18247690960586,
+     "power": {
+      "dev_estimate": 0.3435,
+      "half_dev": 0.10200000000000001,
+      "dev_ci_lower": 0.065
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 9.676975230985945e-08,
+     "se": 10.486957747004995,
+     "projected_width": 41.10887436825958,
+     "dev_self_se": 7.3823999202808155,
+     "power": {
+      "dev_estimate": 0.7049022300733977,
+      "half_dev": 0.23929125779356464,
+      "dev_ci_lower": 0.14023826075589507
+     },
+     "calibration_factor_to_dev_bootstrap": 1.099674172831492,
+     "calibrated_projected_width": 45.206367416949575,
+     "calibrated_power": {
+      "dev_estimate": 0.6225193089365018,
+      "half_dev": 0.2059608738732008,
+      "dev_ci_lower": 0.12424469657865854
+     }
+    }
+   },
+   "combined_2020_2021_2025": {
+    "n_events": 136,
+    "customers_out_sum": 23960759.25,
+    "expected_count_outage_-6_72": 71394.06474558063,
+    "events_per_dev_N_quartile": [
+     36,
+     40,
+     33,
+     27
+    ],
+    "stratified_resampling": {
+     "median": 25.585235061627202,
+     "q025": 9.264603473689892,
+     "q975": 40.642351375779995,
+     "projected_width": 31.377747902090103,
+     "power": {
+      "dev_estimate": 0.8735,
+      "half_dev": 0.299,
+      "dev_ci_lower": 0.156
+     }
+    },
+    "design_based": {
+     "variance_model": "Var(tau_e - R N_e) = V_e + sigma2 N_e^2, V_e Poisson (phi = 1), sigma2 by moments on development residuals",
+     "sigma2_rate_heterogeneity": 9.676975230985945e-08,
+     "se": 7.497373610850644,
+     "projected_width": 29.389704554534525,
+     "dev_self_se": 7.3823999202808155,
+     "power": {
+      "dev_estimate": 0.9375879640626553,
+      "half_dev": 0.41593119508445914,
+      "dev_ci_lower": 0.2295658448195075
+     },
+     "calibration_factor_to_dev_bootstrap": 1.099674172831492,
+     "calibrated_projected_width": 32.31909904576969,
+     "calibrated_power": {
+      "dev_estimate": 0.8884004998664755,
+      "half_dev": 0.3555241915527479,
+      "dev_ci_lower": 0.19789343306168178
+     }
+    }
+   }
+  }
+ },
+ "medical_expected_count_note": {
+  "counties_with_dev_rate": 475,
+  "block_2020_2021": {
+   "windows_rate_imputed_from_population": 128
+  },
+  "block_2025": {
+   "windows_rate_imputed_from_population": 61
+  },
+  "method": "window hours x county mean hourly 321 over non-outage covered 2022-2024 hours; counties without a development rate from a log-log regression on population; assumes 2020-2021 and 2025 321 reporting like 2022-2024 (not checked for 2020-2021: sealed)"
+ },
+ "power_note": "power = probability that the block's 95% interval excludes 0 when the true pooled rate equals the development estimate, half of it, or the development lower bound. Stratified resampling replaces each block event by a development event of the same customers-out quartile (keeps the development heterogeneity; ignores block-specific expected counts; primary). The design-based model uses Var(tau_e - R N_e) = V_e + sigma2 N_e^2 (V_e = Poisson outage expected count + placebo-ratio term, sigma2 by moments on development residuals) with the block's expected counts and customers out, calibrated so the development self-check reproduces the development bootstrap width; a calibration factor far from 1 (event_rho: 0.70) marks it as unreliable.",
+ "secs": 8.2
+}

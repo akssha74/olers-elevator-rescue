@@ -1,0 +1,171 @@
+{
+ "label": "REHEARSAL on SYNTHETIC outcomes (code-path test of the sealed steps). Not data; no sealed outcome read.",
+ "block": "MOCK_B1",
+ "interval_method": "bca",
+ "coverage_below_0.90_disclosed": true,
+ "calibration_A2_3": {
+  "arm": "main",
+  "sizes": [
+   90
+  ],
+  "false_positive_rate_percentile": {
+   "90": 0.1205
+  },
+  "false_positive_rate_bca": {
+   "90": 0.1245
+  },
+  "switch_to_bca": true,
+  "interval": "bca",
+  "false_positive_rate_used_interval": {
+   "90": 0.1245
+  },
+  "coverage_used_interval": {
+   "90": 0.8965
+  },
+  "power_lower_gt_0_used_interval": {
+   "90": 0.99
+  },
+  "null_mean_estimate": {
+   "90": 0.18902493627259276
+  },
+  "coverage_below_0.90_disclose": true
+ },
+ "seeds": {
+  "353": 20261229,
+  "321": 20261529,
+  "hazard": 20261232
+ },
+ "primary_event_rho_L_per_100k_customers_out": {
+  "est": -0.18244739563982992,
+  "ci95_percentile": [
+   -0.5416386757844999,
+   0.22240616094028712
+  ],
+  "ci95_bca": [
+   -0.5699563220615569,
+   0.1893211334789726
+  ],
+  "bca_z0": -0.03384594262165133,
+  "bca_acceleration": -0.020673859689630966,
+  "p_two_sided_percentile_inversion": 0.3248375812093953,
+  "p_two_sided_bca_inversion": 0.2825963129585556,
+  "interval_method": "bca",
+  "offset_shift": 0.189,
+  "est_shifted": -0.3714473956398299,
+  "ci95_percentile_shifted": [
+   -0.7306386757844998,
+   0.033406160940287116
+  ],
+  "ci95_bca_shifted": [
+   -0.7589563220615569,
+   0.00032113347897258504
+  ],
+  "p_two_sided_percentile_inversion_shifted": 0.07096451774112944,
+  "p_two_sided_bca_inversion_shifted": 0.05161073391490412,
+  "ci95_unshifted": [
+   -0.5699563220615569,
+   0.1893211334789726
+  ],
+  "p_two_sided_unshifted": 0.2825963129585556,
+  "ci95": [
+   -0.7589563220615569,
+   0.00032113347897258504
+  ],
+  "p_two_sided": 0.05161073391490412,
+  "n_bootstrap": 2000,
+  "n_events": 90
+ },
+ "p_value_method": "two-sided P value by inversion of the interval the block's decision rule reads (Amendments A1.11, A2.2): the smallest alpha at which the (1 - alpha) event-bootstrap interval excludes 0 - for B1 and pooled the BCa interval shifted down by the A1.8 main-arm null mean at the block's event count (offset-shift.json), i.e. H0: rate = shift; for B2 the unshifted percentile interval (interval-config.json). Resample correction (k + 1) / (B + 1), k = min(#{b <= shift}, #{b >= shift}) of the B = 2,000 resamples (BCa: tail level (#{b <= shift} + 1) / (B + 2) mapped through the BCa bias and acceleration). The unshifted P value is reported beside it.",
+ "A1_3_bounds": {
+  "observed_minus_expected_no_placebo_adjustment_L_per_100k": {
+   "est": -0.11439531594418458,
+   "ci95": [
+    -0.2760319512457829,
+    0.033775853047585964
+   ]
+  },
+  "eb_rho_L_per_100k": {
+   "est": -0.06124388435433707,
+   "ci95": [
+    -0.21651521393703216,
+    0.09048860015730603
+   ]
+  },
+  "role": "reported beside the primary; robustness report, not a claim (A1.3, A1.5)"
+ },
+ "A1_6_two_clock": {
+  "share_353_excess_k_-6_23_event_rho_L": {
+   "est": -0.015799926283808347,
+   "ci95": [
+    -5.011798399483081,
+    4.778274506302383
+   ]
+  },
+  "share_321_excess_k_24_72_eb_rho_Gm": {
+   "est": 0.4416667275258715,
+   "ci95": [
+    -3.105948009107512,
+    3.674641885971742
+   ]
+  },
+  "definition": "A1.6: share of the total excess over k = -6..+72 that falls in k = -6..+23 (lead and first-day segments) for 353 (primary: event_rho, L) and in k = +24..+72 for 321 (eb_rho, Gm); event-bootstrap percentile intervals of the ratio; S4 claim criterion: both lower bounds > 0.5"
+ },
+ "A1_4_hazard_matched_placebo": {
+  "definition": "Amendment A1.4: placebo windows restricted to those whose NWS warning status (any VTEC W within +/- 12 h of the window's onset) equals the event's (warned if any outage-county window is warned); events left without a placebo window use the pooled placebo rho (event_rho fallback). Reported, not a claim rule.",
+  "seed": 20261232,
+  "n_events": 90,
+  "events_warned": 72,
+  "events_not_warned": 18,
+  "placebo_windows_total": 819,
+  "placebo_windows_kept": 483,
+  "placebo_windows_warned": 373,
+  "events_without_placebo_after_matching": 16,
+  "event_rho": {
+   "T": {
+    "est": -0.05056414620783375,
+    "ci95": [
+     -0.3362834621342565,
+     0.2938883232320521
+    ]
+   },
+   "G": {
+    "est": -0.05056414417889182,
+    "ci95": [
+     -0.33628345895952405,
+     0.2938883231474714
+    ]
+   },
+   "L": {
+    "est": -0.05056414388669866,
+    "ci95": [
+     -0.3362834583217947,
+     0.29388832459385833
+    ]
+   }
+  },
+  "eb_rho": {
+   "T": {
+    "est": -0.04579886596172046,
+    "ci95": [
+     -0.2253146511307263,
+     0.0998418698593542
+    ]
+   },
+   "G": {
+    "est": -0.04579886570601524,
+    "ci95": [
+     -0.22531465250685562,
+     0.09984187122386075
+    ]
+   },
+   "L": {
+    "est": -0.045798867741550904,
+    "ci95": [
+     -0.22531465471308115,
+     0.09984187013780667
+    ]
+   }
+  }
+ },
+ "reproduces_item3": true
+}

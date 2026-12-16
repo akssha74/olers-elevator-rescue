@@ -1,0 +1,242 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_predict check2024",
+ "method": "the C1 prediction path (this file: exposure_panel + run_path) on 2024 hours; reference confirm.prep_a12 / derived/confirm/a1_2-prediction-path.json",
+ "window_local_hours": [
+  "2024-09-01",
+  "2024-12-28"
+ ],
+ "counties_compared": 632,
+ "counties_with_L_training_mean": 602,
+ "eaglei_gap_hours": 8,
+ "path": {
+  "counties": 632,
+  "hours_per_county": 5136,
+  "local_hours": [
+   "2024-06-01 00:00:00",
+   "2024-12-31 23:00:00"
+  ],
+  "ai_layer_years": [
+   2024
+  ],
+  "predictions": "experiments/scratch/confirm-v2/C1/check2024/predictions.parquet",
+  "exposure": "experiments/scratch/confirm-v2/C1/check2024/exposure.parquet",
+  "pred_G": "experiments/scratch/confirm-v2/C1/check2024/pred_G.parquet",
+  "y_panel_file": "not written (symlink to /dev/null during build_b2_panel)",
+  "build_b2_panel_secs": 42.5,
+  "secs": 49.9
+ },
+ "check_window": {
+  "muL": {
+   "rows": 1789824,
+   "rows_finite_frozen": 1704864,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0,
+   "pass": true
+  },
+  "muG": {
+   "rows": 1789824,
+   "rows_finite_frozen": 1704864,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 1.1916241215992329e-07,
+   "share_bitwise_equal": 0.9983611595998273,
+   "pass": true
+  },
+  "muT": {
+   "rows": 1789824,
+   "rows_finite_frozen": 1748254,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0,
+   "pass": true
+  }
+ },
+ "by_month_2024_informative": {
+  "2024-06": {
+   "muL": {
+    "rows": 455040,
+    "rows_finite_frozen": 433440,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 4.022117402855881,
+    "share_bitwise_equal": 0.46321059431524547,
+    "pass": false
+   },
+   "muG": {
+    "rows": 455040,
+    "rows_finite_frozen": 433440,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1919216791334009e-07,
+    "share_bitwise_equal": 0.9983550203026947,
+    "pass": true
+   },
+   "muT": {
+    "rows": 455040,
+    "rows_finite_frozen": 444316,
+    "finite_pattern_mismatches": 237002,
+    "max_relative_difference": 3.0,
+    "share_bitwise_equal": 0.9598049335790154,
+    "pass": false
+   }
+  },
+  "2024-07": {
+   "muL": {
+    "rows": 470208,
+    "rows_finite_frozen": 447888,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 3.843300884210139,
+    "share_bitwise_equal": 0.9187765691422856,
+    "pass": false
+   },
+   "muG": {
+    "rows": 470208,
+    "rows_finite_frozen": 447888,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1916610409556938e-07,
+    "share_bitwise_equal": 0.9983433358339585,
+    "pass": true
+   },
+   "muT": {
+    "rows": 470208,
+    "rows_finite_frozen": 456355,
+    "finite_pattern_mismatches": 37572,
+    "max_relative_difference": 7.0,
+    "share_bitwise_equal": 0.9965710164930286,
+    "pass": false
+   }
+  },
+  "2024-08": {
+   "muL": {
+    "rows": 470208,
+    "rows_finite_frozen": 447888,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 3.020597666829393,
+    "share_bitwise_equal": 0.9846859036187618,
+    "pass": false
+   },
+   "muG": {
+    "rows": 470208,
+    "rows_finite_frozen": 447888,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.191896392693792e-07,
+    "share_bitwise_equal": 0.9982540277926625,
+    "pass": true
+   },
+   "muT": {
+    "rows": 470208,
+    "rows_finite_frozen": 452973,
+    "finite_pattern_mismatches": 6908,
+    "max_relative_difference": 3.999999925494195,
+    "share_bitwise_equal": 0.997621422886799,
+    "pass": false
+   }
+  },
+  "2024-09": {
+   "muL": {
+    "rows": 455040,
+    "rows_finite_frozen": 433440,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muG": {
+    "rows": 455040,
+    "rows_finite_frozen": 433440,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1872215077701753e-07,
+    "share_bitwise_equal": 0.9983019564414913,
+    "pass": true
+   },
+   "muT": {
+    "rows": 455040,
+    "rows_finite_frozen": 439499,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   }
+  },
+  "2024-10": {
+   "muL": {
+    "rows": 470208,
+    "rows_finite_frozen": 447888,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muG": {
+    "rows": 470208,
+    "rows_finite_frozen": 447888,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.190600920075724e-07,
+    "share_bitwise_equal": 0.998501857607259,
+    "pass": true
+   },
+   "muT": {
+    "rows": 470208,
+    "rows_finite_frozen": 458557,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   }
+  },
+  "2024-11": {
+   "muL": {
+    "rows": 455040,
+    "rows_finite_frozen": 433440,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muG": {
+    "rows": 455040,
+    "rows_finite_frozen": 433440,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1912059461050006e-07,
+    "share_bitwise_equal": 0.9983342561830933,
+    "pass": true
+   },
+   "muT": {
+    "rows": 455040,
+    "rows_finite_frozen": 447182,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   }
+  },
+  "2024-12": {
+   "muL": {
+    "rows": 470208,
+    "rows_finite_frozen": 447888,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muG": {
+    "rows": 470208,
+    "rows_finite_frozen": 447888,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1916241215992329e-07,
+    "share_bitwise_equal": 0.9982875183081484,
+    "pass": true
+   },
+   "muT": {
+    "rows": 470208,
+    "rows_finite_frozen": 462770,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   }
+  }
+ },
+ "criterion": "muL, muG and muT: identical finite pattern and max relative difference <= 1e-6 in the window",
+ "pass": true,
+ "secs": 85.3
+}

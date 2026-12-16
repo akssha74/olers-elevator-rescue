@@ -1,0 +1,21 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_windows s2check",
+ "method": "Path check: this block configuration with the audit's S2 eligibility (2021 flags) must reproduce the audit's\n    S2 windows (/tmp/post_unseal_audit/block2019/S2_flag2021/windows3.parquet) and its task-2 counts.",
+ "counts": {
+  "eligible_counties_2019": 415,
+  "events_with_outage_window_any_dq": 29,
+  "outage_windows_before_dq": 71,
+  "outage_windows_dq_pass": 66,
+  "events_with_dq_pass_outage_window": 27,
+  "outage_counties": 56,
+  "placebo_windows_primary": 298,
+  "events_with_placebo_window": 27,
+  "customers_out_peak_sum_outage_windows": 3030012.5
+ },
+ "count_mismatches_vs_audit": {},
+ "windows3_frame_equal_to_audit_parquet": true,
+ "audit_parquet": "/tmp/post_unseal_audit/block2019/S2_flag2021/windows3.parquet",
+ "pass": true,
+ "secs": 18.2
+}

@@ -1,0 +1,27 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_b2",
+ "counties": 539,
+ "hours_per_county": 13896,
+ "local_hours": [
+  "2024-06-01 00:00:00",
+  "2025-12-31 23:00:00"
+ ],
+ "block_hours_2025": 8760,
+ "eaglei_gap_hours_2024_2025": 10,
+ "counties_in_frozen_G_levels": 488,
+ "counties_in_development_panel": 505,
+ "nonout_share_2025": 0.5725682178226209,
+ "weather_missing_share_2025": {
+  "tmin": 0.011131725417439703,
+  "tmax": 0.011131725417439703,
+  "precip": 0.0,
+  "wind": 0.0
+ },
+ "muG_finite_share_2025": 0.9053803339517625,
+ "files": {
+  "exposure": "experiments/scratch/confirm/B2/exposure.parquet",
+  "frozen_G": "experiments/scratch/confirm/B2/pred_G.parquet"
+ },
+ "secs": 14.8
+}

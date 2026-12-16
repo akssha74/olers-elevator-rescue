@@ -1,0 +1,80 @@
+{
+ "counties": 3234,
+ "missing_tz": [
+  [
+   60030,
+   "AS"
+  ],
+  [
+   78010,
+   "VI"
+  ],
+  [
+   78020,
+   "VI"
+  ],
+  [
+   78030,
+   "VI"
+  ],
+  [
+   69110,
+   "MP"
+  ],
+  [
+   69085,
+   "MP"
+  ],
+  [
+   60050,
+   "AS"
+  ],
+  [
+   66010,
+   "GU"
+  ],
+  [
+   69100,
+   "MP"
+  ],
+  [
+   60020,
+   "AS"
+  ],
+  [
+   69120,
+   "MP"
+  ],
+  [
+   60040,
+   "AS"
+  ],
+  [
+   60010,
+   "AS"
+  ]
+ ],
+ "missing_acs": 13,
+ "tz_counts": {
+  "America/Chicago": 1483,
+  "America/New_York": 993,
+  "America/Denver": 257,
+  "America/Los_Angeles": 159,
+  "America/Detroit": 79,
+  "America/Puerto_Rico": 78,
+  "America/Indiana/Indianapolis": 67,
+  "America/Boise": 35,
+  "America/Anchorage": 17,
+  "America/Phoenix": 13,
+  "Pacific/Honolulu": 5,
+  "America/Sitka": 5,
+  "America/Indiana/Vincennes": 4,
+  "America/Kentucky/Louisville": 4,
+  "America/Menominee": 4,
+  "America/Juneau": 4,
+  "America/Nome": 2,
+  "America/Yakutat": 1,
+  "America/Indiana/Petersburg": 1,
+  "America/Indiana/Tell_City": 1
+ }
+}

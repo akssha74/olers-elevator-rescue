@@ -1,0 +1,5 @@
+# Post hoc C1 sensitivity: before running
+
+The published results are known. Reconstruct 2019 exposures from raw quarter-hour records, verify the frozen windows' peaks, outcomes, SR, excess and event-bootstrap intervals against C1. Keep onsets, forecasts and candidate set fixed. Reapply the <1% control rule over local −24…+72 and recalculate outage dose (0…+72). Retain all outage events for pooled estimates; show a common-support restriction when control events disappear.
+
+Vary absent county rows (one-hour bounded carry, within-hour reported-only averages with zero for empty county-hours, and explicit numeric report requirements in the four endpoint hours). Separately vary national gaps (zero or carry individual missing quarters, or exclude controls touching incomplete hours). Distinguish explicit nulls. Count affected windows and report non-estimability; use original 2,000 event draws/seed for percentile intervals. These are selection and denominator checks, not new confirmatory tests, event rediscovery, or evidence for actual unobserved outages.

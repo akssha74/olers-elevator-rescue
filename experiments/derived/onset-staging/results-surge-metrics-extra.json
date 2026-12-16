@@ -1,0 +1,216 @@
+{
+  "label": "POST HOC, EXPLORATORY: development block only (2022-2024); research/onset-staging-model-plan.md Amendment 5",
+  "target": "NFIRS 353 rescues in the county in local hours 0 to 5 after the recorded onset",
+  "check": "every forecast's mean Poisson deviance equals results-surge-learn.json (rel_tol 1e-9)",
+  "primary_train_2022_2023_test_2024": {
+    "n_onsets": 201,
+    "onsets_with_rescue": 50,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 2.083180558319107,
+        "brier_any_rescue": 0.22345071763763855,
+        "average_precision_any_rescue": 0.4524996207074885,
+        "mae": 1.1074508210914382,
+        "rmse": 2.3291250435108752,
+        "calibration_slope": 0.8611464885335824
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.4676884973282571,
+        "brier_any_rescue": 0.158027987925005,
+        "average_precision_any_rescue": 0.6138404116232887,
+        "mae": 0.7348997421033521,
+        "rmse": 1.6522218487785905,
+        "calibration_slope": 0.9651011100845724
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.4656295071142993,
+        "brier_any_rescue": 0.1559813159558451,
+        "average_precision_any_rescue": 0.6194143623925018,
+        "mae": 0.7687096845979231,
+        "rmse": 1.7432388299318535,
+        "calibration_slope": 0.8905241317378588
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 1.5202678439725723,
+        "brier_any_rescue": 0.1675528809593083,
+        "average_precision_any_rescue": 0.6195162852729612,
+        "mae": 0.8229113897398576,
+        "rmse": 1.7856790305414503,
+        "calibration_slope": 1.2992906748541422
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 2.1456182004579736,
+        "brier_any_rescue": 0.18900436812697385,
+        "average_precision_any_rescue": 0.46286808116027794,
+        "mae": 0.8797919773176206,
+        "rmse": 2.072587292910808,
+        "calibration_slope": 0.7785334816659475
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 1.5347748309607132,
+        "brier_any_rescue": 0.15950723759903052,
+        "average_precision_any_rescue": 0.6242600656447935,
+        "mae": 0.7961285708409788,
+        "rmse": 1.8025410597342768,
+        "calibration_slope": 1.0930614515849841
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.5162221674348904,
+        "brier_any_rescue": 0.16435385345606976,
+        "average_precision_any_rescue": 0.6059524251009007,
+        "mae": 0.7992837340473583,
+        "rmse": 1.772824841145484,
+        "calibration_slope": 1.11689597255141
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 1.5065583494333352,
+        "brier_any_rescue": 0.16186297155491755,
+        "average_precision_any_rescue": 0.6131157244255411,
+        "mae": 0.8021768208373478,
+        "rmse": 1.7732414508805165,
+        "calibration_slope": 1.0735850185768858
+      }
+    }
+  },
+  "secondary_train_2022_test_2023": {
+    "n_onsets": 187,
+    "onsets_with_rescue": 74,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 1.395486411827081,
+        "brier_any_rescue": 0.21257196473515363,
+        "average_precision_any_rescue": 0.6083275083041201,
+        "mae": 0.7605894557275479,
+        "rmse": 1.2035981463289922,
+        "calibration_slope": 0.6265450425303644
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.097333367805111,
+        "brier_any_rescue": 0.16573804494506228,
+        "average_precision_any_rescue": 0.7912892275735893,
+        "mae": 0.6212463638462495,
+        "rmse": 1.0092919404383525,
+        "calibration_slope": 0.6771242109838747
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.0670520108833699,
+        "brier_any_rescue": 0.16492797708934864,
+        "average_precision_any_rescue": 0.79581806892619,
+        "mae": 0.6161360125404709,
+        "rmse": 1.0320836990741287,
+        "calibration_slope": 0.6724172389116816
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 0.9672444065494332,
+        "brier_any_rescue": 0.16359915695679605,
+        "average_precision_any_rescue": 0.7938770293677513,
+        "mae": 0.615789288827189,
+        "rmse": 0.9061462224599411,
+        "calibration_slope": 0.9878682966722464
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 1.794119857223224,
+        "brier_any_rescue": 0.22832577291754433,
+        "average_precision_any_rescue": 0.6386480290123029,
+        "mae": 0.6708512296515571,
+        "rmse": 1.120919289845875,
+        "calibration_slope": 0.35382758641617634
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 0.9976203122865496,
+        "brier_any_rescue": 0.1637752601609006,
+        "average_precision_any_rescue": 0.7893016548291479,
+        "mae": 0.6069305588470786,
+        "rmse": 0.9425400159802624,
+        "calibration_slope": 0.8052722713075277
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.0828348240967505,
+        "brier_any_rescue": 0.1789966420517751,
+        "average_precision_any_rescue": 0.7612796371009493,
+        "mae": 0.6386378469628502,
+        "rmse": 0.980254855253716,
+        "calibration_slope": 0.7622833699976834
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 0.9934020516085542,
+        "brier_any_rescue": 0.16596552574983373,
+        "average_precision_any_rescue": 0.7832480939643418,
+        "mae": 0.619811628323402,
+        "rmse": 0.9529725014164564,
+        "calibration_slope": 0.8587508353667044
+      }
+    }
+  },
+  "secondary_leave_one_year_out": {
+    "n_onsets": 508,
+    "onsets_with_rescue": 165,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 1.7435557300200315,
+        "brier_any_rescue": 0.20885707761292358,
+        "average_precision_any_rescue": 0.5196483362063032,
+        "mae": 0.9040618999371071,
+        "rmse": 1.756414920832817,
+        "calibration_slope": 0.7550947907293601
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.2911033846636182,
+        "brier_any_rescue": 0.16550629778431752,
+        "average_precision_any_rescue": 0.6984864167939356,
+        "mae": 0.701702283006018,
+        "rmse": 1.3609505520092497,
+        "calibration_slope": 0.8154649514455347
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.3014209698417893,
+        "brier_any_rescue": 0.16640473913344936,
+        "average_precision_any_rescue": 0.6932787025802332,
+        "mae": 0.7032320713153605,
+        "rmse": 1.390143778020143,
+        "calibration_slope": 0.7814958814376749
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 1.268138347363086,
+        "brier_any_rescue": 0.16806944482482658,
+        "average_precision_any_rescue": 0.6923546778246494,
+        "mae": 0.722708718014994,
+        "rmse": 1.3788464856414906,
+        "calibration_slope": 1.0249676616674142
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 1.7483930574856936,
+        "brier_any_rescue": 0.1946401810464387,
+        "average_precision_any_rescue": 0.5854793006193746,
+        "mae": 0.787542166608555,
+        "rmse": 1.642624122225738,
+        "calibration_slope": 0.6180992861696478
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 1.3145830232240818,
+        "brier_any_rescue": 0.1671706400278053,
+        "average_precision_any_rescue": 0.689730429629907,
+        "mae": 0.720907390633773,
+        "rmse": 1.4134164231213229,
+        "calibration_slope": 0.8674849884774029
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.3432568528746367,
+        "brier_any_rescue": 0.17393553618780752,
+        "average_precision_any_rescue": 0.6637785157728336,
+        "mae": 0.749486629356389,
+        "rmse": 1.444918687599552,
+        "calibration_slope": 0.875677361932812
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 1.2976647265056422,
+        "brier_any_rescue": 0.1687353680673799,
+        "average_precision_any_rescue": 0.6789031933992462,
+        "mae": 0.7287865169855143,
+        "rmse": 1.4026167182943643,
+        "calibration_slope": 0.9049675098953398
+      }
+    }
+  },
+  "runtime_secs": 61.9
+}

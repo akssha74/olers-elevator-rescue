@@ -1,0 +1,19 @@
+{
+ "label": "REHEARSAL on SYNTHETIC outcomes (code-path test of the sealed steps). Not data; no sealed outcome read.",
+ "rule": "Amendment A1.1 (B2 only). Window counts exclude INC_TYPE 321 and 353. (a) the county's count over local days -35..-8 before its onset date is >= 70% of the same calendar days one year earlier; (b) the layer's national count for the onset month is >= 70% of the same 2024 month. Outage-county windows need (a) and (b), placebo windows (a).",
+ "where": "(INC_TYPE IS NULL OR INC_TYPE NOT IN ('321','353'))",
+ "windows": 988,
+ "windows_kept": 876,
+ "primary_outage_windows": 97,
+ "primary_outage_windows_kept": 81,
+ "primary_placebo_windows": 389,
+ "primary_placebo_windows_kept": 334,
+ "events_without_rule": 47,
+ "events_with_rule": 44,
+ "minimum_events": 8,
+ "B2_uninformative": false,
+ "national_months_failing_b": [
+  "2025-11"
+ ],
+ "consequence": "B2 result (R2, pooled estimands) uses the windows kept by the rule"
+}

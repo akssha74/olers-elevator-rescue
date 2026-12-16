@@ -1,0 +1,73 @@
+{
+ "block": "MOCK_B2",
+ "label": "REHEARSAL on SYNTHETIC outcomes (code-path test of the sealed steps). Not data; no sealed outcome read.",
+ "started_utc": "2026-09-30T02:15:40Z",
+ "steps_secs": {
+  "windows": 1.7,
+  "did": 1.2,
+  "ruh": 0.9,
+  "med": 3.5
+ },
+ "pooled_inputs": {
+  "sets": {
+   "primary": {
+    "windows": 486,
+    "events": 47
+   },
+   "no_dq_rule": {
+    "windows": 498,
+    "events": 47
+   },
+   "placebo_radius_150km": {
+    "windows": 220,
+    "events": 47
+   },
+   "321": {
+    "windows": 301,
+    "events": 32
+   }
+  },
+  "reproduce_block_results": {
+   "353_event_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "353_eb_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "353_pooled_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_event_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_eb_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_pooled_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   }
+  },
+  "pass": true
+ },
+ "no_active_warning_events": 8,
+ "a1_reproduces_item3": true,
+ "completed_utc": "2026-09-30T02:15:51Z"
+}

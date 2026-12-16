@@ -1,0 +1,40 @@
+{
+ "fit_secs": 35.3,
+ "inputs": [
+  "log_cmean",
+  "doy_sin",
+  "doy_cos",
+  "holiday",
+  "trend",
+  "tmin",
+  "tmax",
+  "precip",
+  "wind",
+  "log1p_T",
+  "log1p_ai_lag7",
+  "log1p_ai_lag7_7d",
+  "log1p_ai_lag7_28d",
+  "miss_tmin",
+  "miss_tmax",
+  "miss_log1p_T",
+  "hour_of_week_embedding_8"
+ ],
+ "epochs_run": 6,
+ "best_epoch": 3,
+ "inner_deviance_by_epoch": [
+  0.113693,
+  0.113603,
+  0.113447,
+  0.113673,
+  0.113458,
+  0.11364
+ ],
+ "hidden": [
+  64,
+  64
+ ],
+ "optimizer": "Adam lr 2e-3 batch 8192",
+ "early_stopping": "patience 3 on withheld 10% of training weeks",
+ "threads": 6,
+ "n_params": 7169
+}

@@ -1,0 +1,126 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_flags",
+ "method": "CONFIRM-v2 C1 prep (exposure/eligibility; no 353/321): per-window flags for the revised preregistration (research/confirmatory-preregistration-v2.md: null-record rule, secondary measures 1, 2, 3 and 9). Exposure, warnings and model predictions only; no outcome is read. null records raw EAGLE-I 2019 (raw/eaglei/eaglei_outages_2019.csv; 2018/2020 files only if a window reaches past 2019, which none does): a window is flagged if its county has >= 1 record with null customers_out in UTC hours -24..+24 around the window's onset (onset hour floored; records with run_start_time in [onset - 24 h, onset + 25 h)); also hours -6..+6 for context. An event survives if it keeps >= 1 outage and >= 1 placebo window. The rule is primary if >= 25 C1 events survive, else a C1 sensitivity. file hash sha256 of raw/nfirs/nfirs_353_2019.jsonl.gz against derived/pilot-result.json data_provenance. hazard match Amendment A1.4 as confirm.hazard_matched: confirm.window_warned (any VTEC W, not never-active, in the window's county overlapping onset +/- 12 h); an event is warned if any of its outage windows is; a placebo window is kept if its status equals its event's. Coverage checked with confirm.warn_coverage. (hazard_matched itself also fits the DiD on outcome arrays, so only its keep rule is run here.) clean onset >= 1% of MCC customers out at any local hour k = -24..-3 (panel frac; windows.csv pre_peakfrac). placebo in time the same county and window shifted 168 h earlier: muL finite at all k = -2..+1 (regenerated 2019 predictions), sum muL over k = -2..+1; overlap of the shifted k = -24..+72 with (a) any C1 candidate outage window of the county (windows3, before DQ) and (b) any 2019 EAGLE-I episode window of the county (frozen episodes, onset -24..+72); peak fraction out over the shifted k = -24..+72; touch of New York County 2019-07-13 / 07-06. day / night local onset hour 07:00-21:59 = day; window peak customers out (k = 0..72) from windows.csv. Output: derived/confirm-v2/C1/windows-flags.csv (one row per window, keyed as windows.csv), flags-summary.json.",
+ "nfirs_353_2019_hash": {
+  "file": "experiments/raw/nfirs/nfirs_353_2019.jsonl.gz",
+  "sha256_now": "38852f408f2b3562fdf5daed96067dbd7e877e37fe84a6e7c4a2b450d196a1cc",
+  "recorded": [
+   {
+    "where": "experiments/derived/pilot-result.json data_provenance[9]",
+    "sha256": "38852f408f2b3562fdf5daed96067dbd7e877e37fe84a6e7c4a2b450d196a1cc",
+    "bytes": 3297663
+   }
+  ],
+  "match": true
+ },
+ "null_record_rule": {
+  "raw": {
+   "file": "experiments/raw/eaglei/eaglei_outages_2019.csv",
+   "rows": 24074122,
+   "null_customers_out_rows": 1366771,
+   "counties_with_null_rows": 2991,
+   "first_record_utc": "2019-01-01 00:00:00",
+   "last_record_utc": "2019-12-31 00:00:00",
+   "windows_fully_inside_file_pm24": 284,
+   "secs": 10.4
+  },
+  "hours_pm24": {
+   "windows_excluded": 69,
+   "outage_windows_excluded": 18,
+   "placebo_windows_excluded": 51,
+   "events_surviving": 19,
+   "events_before": 26,
+   "events_lost": [
+    57,
+    65,
+    94,
+    99,
+    112,
+    121,
+    125
+   ],
+   "outage_windows_surviving": 43,
+   "placebo_windows_surviving": 148,
+   "customers_out_peak_sum_surviving_outage_windows": 1934584.25
+  },
+  "hours_pm6_context": {
+   "windows_excluded": 47,
+   "outage_windows_excluded": 14,
+   "placebo_windows_excluded": 33,
+   "events_surviving": 21,
+   "events_before": 26,
+   "events_lost": [
+    57,
+    65,
+    112,
+    121,
+    125
+   ],
+   "outage_windows_surviving": 47,
+   "placebo_windows_surviving": 172,
+   "customers_out_peak_sum_surviving_outage_windows": 2103137.75
+  },
+  "min_events_for_primary": 25,
+  "status": "C1 sensitivity analysis (fewer than 25 events survive)",
+  "events_with_any_flagged_window_pm24": 19
+ },
+ "hazard_matched_placebo": {
+  "coverage": {
+   "months_checked": 11,
+   "min_county_rows_in_a_month": 5651,
+   "threshold": 2105.5
+  },
+  "events_warned": 23,
+  "events_not_warned": 3,
+  "placebo_windows_total": 222,
+  "placebo_windows_warned": 139,
+  "placebo_windows_kept": 149,
+  "events_with_placebo_after_matching": 24,
+  "events_without_placebo_after_matching": 2
+ },
+ "clean_onset": {
+  "outage_windows_violating": 30,
+  "outage_windows": 62,
+  "events_keeping_an_outage_window": 19,
+  "placebo_windows_violating": 0
+ },
+ "day_night": {
+  "outage_day": 27,
+  "outage_night": 35,
+  "placebo_day": 170,
+  "placebo_night": 52,
+  "peak_customers_out_present_all_windows": true
+ },
+ "placebo_in_time": {
+  "windows_with_muL_all_k-2_+1": {
+   "outage": 62,
+   "placebo": 222,
+   "total": 284,
+   "of": 284
+  },
+  "sum_muL_k-2_+1": {
+   "outage": 3.3531697950238595,
+   "placebo": 76.4671543727527
+  },
+  "overlap_c1_outage_window_same_county": {
+   "outage": 0,
+   "placebo": 1
+  },
+  "overlap_2019_episode_window_same_county": {
+   "outage": 0,
+   "placebo": 1
+  },
+  "shifted_peakfrac_ge_1pct": {
+   "outage": 13,
+   "placebo": 48
+  },
+  "touches_nyc_pilot_days": 0,
+  "overlap_rule": "shifted k = -24..+72 overlaps another window's k = -24..+72 (|t0 difference| <= 96 h)"
+ },
+ "file": {
+  "path": "experiments/derived/confirm-v2/C1/windows-flags.csv",
+  "sha256": "ea3b93d82196f012c4073e9ab91545903161af004949ec4a86ffbe41499b08b2"
+ },
+ "secs": 15.3
+}

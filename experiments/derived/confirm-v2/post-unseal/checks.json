@@ -1,0 +1,1962 @@
+{
+ "label": "POST-UNSEAL EXECUTION CHECKS (exploratory; the confirmatory estimates and verdict are fixed and are not re-estimated)",
+ "written_utc": "2026-09-30T09:43:53Z",
+ "C1": {
+  "reproduction": {
+   "SR": 13.204835541885933,
+   "SR_results": 13.204835541885931,
+   "A": 2.6920258129038093,
+   "A_results": 2.6920258129038093,
+   "equal": true
+  },
+  "null_record_protocol_text_count": {
+   "note": "Protocol text counted events keeping both an outage and a comparison window (19 events, 43 outage windows); the frozen runner keeps every event with an outage window (20 events, 44 outage windows). Point estimates for the protocol-text set.",
+   "events": 19,
+   "outage_windows": 43,
+   "placebo_windows": 148,
+   "SR": 13.94688736517951,
+   "A": 3.6468174207161486
+  },
+  "per_event": {
+   "events": 26,
+   "events_with_any_outage_rescue": 15,
+   "top1_share_outage_O": 0.43529411764705883,
+   "top3_share_outage_O": 0.6941176470588235,
+   "top1_share_excess": 0.446084183748768,
+   "top3_share_excess": 0.6995534437662775,
+   "table": [
+    {
+     "event_id": 24,
+     "outage_O": 37.0,
+     "outage_E": 1.1138,
+     "placebo_O": 1.0,
+     "placebo_E": 0.0978,
+     "customers_out": 104068.75,
+     "excess": 35.0457,
+     "outage_windows": 2
+    },
+    {
+     "event_id": 84,
+     "outage_O": 13.0,
+     "outage_E": 0.5488,
+     "placebo_O": 3.0,
+     "placebo_E": 1.0177,
+     "customers_out": 348843.75,
+     "excess": 12.0371,
+     "outage_windows": 4
+    },
+    {
+     "event_id": 61,
+     "outage_O": 9.0,
+     "outage_E": 0.6405,
+     "placebo_O": 1.0,
+     "placebo_E": 0.1575,
+     "customers_out": 312701.0,
+     "excess": 7.8762,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 54,
+     "outage_O": 7.0,
+     "outage_E": 0.181,
+     "placebo_O": 9.0,
+     "placebo_E": 2.4838,
+     "customers_out": 34416.5,
+     "excess": 6.6825,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 86,
+     "outage_O": 5.0,
+     "outage_E": 0.1337,
+     "placebo_O": 26.0,
+     "placebo_E": 15.8628,
+     "customers_out": 168587.0,
+     "excess": 4.7653,
+     "outage_windows": 2
+    },
+    {
+     "event_id": 103,
+     "outage_O": 3.0,
+     "outage_E": 0.1347,
+     "placebo_O": 0.0,
+     "placebo_E": 0.0354,
+     "customers_out": 294126.5,
+     "excess": 2.7636,
+     "outage_windows": 7
+    },
+    {
+     "event_id": 119,
+     "outage_O": 2.0,
+     "outage_E": 0.024,
+     "placebo_O": 0.0,
+     "placebo_E": 0.0599,
+     "customers_out": 66685.25,
+     "excess": 1.9578,
+     "outage_windows": 2
+    },
+    {
+     "event_id": 7,
+     "outage_O": 2.0,
+     "outage_E": 0.0187,
+     "placebo_O": 3.0,
+     "placebo_E": 2.503,
+     "customers_out": 95194.75,
+     "excess": 1.9672,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 65,
+     "outage_O": 1.0,
+     "outage_E": 0.0285,
+     "placebo_O": 0.0,
+     "placebo_E": 0.02,
+     "customers_out": 35649.5,
+     "excess": 0.95,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 94,
+     "outage_O": 1.0,
+     "outage_E": 0.0255,
+     "placebo_O": 0.0,
+     "placebo_E": 0.9057,
+     "customers_out": 47292.5,
+     "excess": 0.9553,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 99,
+     "outage_O": 1.0,
+     "outage_E": 0.053,
+     "placebo_O": 0.0,
+     "placebo_E": 0.0364,
+     "customers_out": 79191.75,
+     "excess": 0.907,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 114,
+     "outage_O": 1.0,
+     "outage_E": 0.0812,
+     "placebo_O": 0.0,
+     "placebo_E": 0.1605,
+     "customers_out": 198256.75,
+     "excess": 0.8574,
+     "outage_windows": 6
+    },
+    {
+     "event_id": 121,
+     "outage_O": 1.0,
+     "outage_E": 0.1413,
+     "placebo_O": 1.0,
+     "placebo_E": 0.2887,
+     "customers_out": 379234.5,
+     "excess": 0.7521,
+     "outage_windows": 6
+    },
+    {
+     "event_id": 124,
+     "outage_O": 1.0,
+     "outage_E": 0.1098,
+     "placebo_O": 16.0,
+     "placebo_E": 7.276,
+     "customers_out": 192890.75,
+     "excess": 0.8074,
+     "outage_windows": 8
+    },
+    {
+     "event_id": 19,
+     "outage_O": 1.0,
+     "outage_E": 0.1041,
+     "placebo_O": 0.0,
+     "placebo_E": 0.0143,
+     "customers_out": 67480.75,
+     "excess": 0.8174,
+     "outage_windows": 4
+    },
+    {
+     "event_id": 113,
+     "outage_O": 0.0,
+     "outage_E": 0.01,
+     "placebo_O": 0.0,
+     "placebo_E": 0.01,
+     "customers_out": 31938.75,
+     "excess": -0.0175,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 112,
+     "outage_O": 0.0,
+     "outage_E": 0.03,
+     "placebo_O": 2.0,
+     "placebo_E": 0.1288,
+     "customers_out": 123362.75,
+     "excess": -0.0526,
+     "outage_windows": 3
+    },
+    {
+     "event_id": 1,
+     "outage_O": 0.0,
+     "outage_E": 0.1038,
+     "placebo_O": 0.0,
+     "placebo_E": 0.0429,
+     "customers_out": 63892.75,
+     "excess": -0.182,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 76,
+     "outage_O": 0.0,
+     "outage_E": 0.032,
+     "placebo_O": 4.0,
+     "placebo_E": 3.0786,
+     "customers_out": 38909.5,
+     "excess": -0.0561,
+     "outage_windows": 2
+    },
+    {
+     "event_id": 75,
+     "outage_O": 0.0,
+     "outage_E": 0.0291,
+     "placebo_O": 48.0,
+     "placebo_E": 25.9428,
+     "customers_out": 24870.0,
+     "excess": -0.0511,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 72,
+     "outage_O": 0.0,
+     "outage_E": 0.0319,
+     "placebo_O": 1.0,
+     "placebo_E": 0.2204,
+     "customers_out": 21712.0,
+     "excess": -0.056,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 58,
+     "outage_O": 0.0,
+     "outage_E": 0.0305,
+     "placebo_O": 22.0,
+     "placebo_E": 16.8242,
+     "customers_out": 19062.25,
+     "excess": -0.0535,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 57,
+     "outage_O": 0.0,
+     "outage_E": 0.0226,
+     "placebo_O": 0.0,
+     "placebo_E": 0.2592,
+     "customers_out": 55205.5,
+     "excess": -0.0397,
+     "outage_windows": 2
+    },
+    {
+     "event_id": 46,
+     "outage_O": 0.0,
+     "outage_E": 0.01,
+     "placebo_O": 1.0,
+     "placebo_E": 0.2543,
+     "customers_out": 39520.5,
+     "excess": -0.0175,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 44,
+     "outage_O": 0.0,
+     "outage_E": 0.0202,
+     "placebo_O": 0.0,
+     "placebo_E": 0.925,
+     "customers_out": 38711.0,
+     "excess": -0.0354,
+     "outage_windows": 1
+    },
+    {
+     "event_id": 125,
+     "outage_O": 0.0,
+     "outage_E": 0.01,
+     "placebo_O": 0.0,
+     "placebo_E": 0.0421,
+     "customers_out": 36553.5,
+     "excess": -0.0175,
+     "outage_windows": 1
+    }
+   ]
+  },
+  "leave_one_event_out": {
+   "SR_min": 10.7725056985866,
+   "SR_min_event": "24",
+   "SR_max": 14.37951693428628,
+   "A_min": 1.547254050530514,
+   "A_min_event": "24",
+   "A_max": 3.0653522064514833,
+   "all": [
+    {
+     "event_id": "1",
+     "SR": 13.58174016551922,
+     "A": 2.7585406218352078
+    },
+    {
+     "event_id": "7",
+     "SR": 12.82652875243601,
+     "A": 2.7107544311711305
+    },
+    {
+     "event_id": "19",
+     "SR": 13.428048475545571,
+     "A": 2.7270351118612948
+    },
+    {
+     "event_id": "24",
+     "SR": 10.7725056985866,
+     "A": 1.547254050530514
+    },
+    {
+     "event_id": "44",
+     "SR": 13.12161792329161,
+     "A": 2.7267969532985887
+    },
+    {
+     "event_id": "46",
+     "SR": 13.294444346618011,
+     "A": 2.730488892134367
+    },
+    {
+     "event_id": "54",
+     "SR": 13.204733481948546,
+     "A": 2.4998085021920082
+    },
+    {
+     "event_id": "57",
+     "SR": 13.24292146436549,
+     "A": 2.7445783267056214
+    },
+    {
+     "event_id": "58",
+     "SR": 12.452109831814719,
+     "A": 2.696304234274093
+    },
+    {
+     "event_id": "61",
+     "SR": 14.37951693428628,
+     "A": 2.7138909941888887
+    },
+    {
+     "event_id": "65",
+     "SR": 13.148341513040036,
+     "A": 2.6923064922941333
+    },
+    {
+     "event_id": "72",
+     "SR": 13.38039888003463,
+     "A": 2.7151198483995262
+    },
+    {
+     "event_id": "75",
+     "SR": 13.677165158191489,
+     "A": 2.7228468976724955
+    },
+    {
+     "event_id": "76",
+     "SR": 13.181571548984524,
+     "A": 2.728008153224299
+    },
+    {
+     "event_id": "84",
+     "SR": 13.271024284044966,
+     "A": 2.590942369679519
+    },
+    {
+     "event_id": "86",
+     "SR": 12.687104371645367,
+     "A": 2.680018490836272
+    },
+    {
+     "event_id": "94",
+     "SR": 12.989382870877725,
+     "A": 2.7005014887202052
+    },
+    {
+     "event_id": "99",
+     "SR": 13.234742835585637,
+     "A": 2.7350654542668527
+    },
+    {
+     "event_id": "103",
+     "SR": 13.218515567236667,
+     "A": 2.8883338169228074
+    },
+    {
+     "event_id": "112",
+     "SR": 13.487374521845299,
+     "A": 2.815668315973138
+    },
+    {
+     "event_id": "113",
+     "SR": 13.239245103603341,
+     "A": 2.722393177936258
+    },
+    {
+     "event_id": "114",
+     "SR": 13.31779666835674,
+     "A": 2.8562405932657993
+    },
+    {
+     "event_id": "119",
+     "SR": 12.969282038742454,
+     "A": 2.686151456768178
+    },
+    {
+     "event_id": "121",
+     "SR": 13.621092000886884,
+     "A": 3.0653522064514833
+    },
+    {
+     "event_id": "124",
+     "SR": 13.808493564172519,
+     "A": 2.8588409291391703
+    },
+    {
+     "event_id": "125",
+     "SR": 13.233839154453221,
+     "A": 2.7266616478811643
+    }
+   ]
+  },
+  "hourly_alignment": {
+   "peak_hour_outage_OE": -1,
+   "pre_onset_-24_-3": {
+    "outage_O": 28.0,
+    "outage_E": 17.27790661517065,
+    "outage_OE": 1.6205666938502232,
+    "placebo_OE": 1.329995446684239
+   },
+   "profile": [
+    {
+     "k": -24,
+     "outage_O": 1.0,
+     "outage_E": 0.8829584337654524,
+     "outage_OE": 1.1325561450672301,
+     "placebo_O": 28.0,
+     "placebo_E": 19.430636290187977,
+     "placebo_OE": 1.4410233191457222
+    },
+    {
+     "k": -23,
+     "outage_O": 4.0,
+     "outage_E": 0.8408858660259284,
+     "outage_OE": 4.756888136203566,
+     "placebo_O": 34.0,
+     "placebo_E": 17.713571510153997,
+     "placebo_OE": 1.9194322263305337
+    },
+    {
+     "k": -22,
+     "outage_O": 2.0,
+     "outage_E": 0.7433918104507029,
+     "outage_OE": 2.6903713114453627,
+     "placebo_O": 22.0,
+     "placebo_E": 16.05659906216897,
+     "placebo_OE": 1.3701531634948962
+    },
+    {
+     "k": -21,
+     "outage_O": 3.0,
+     "outage_E": 0.7036656701820903,
+     "outage_OE": 4.2633883207968335,
+     "placebo_O": 30.0,
+     "placebo_E": 15.518929570043838,
+     "placebo_OE": 1.9331230201539769
+    },
+    {
+     "k": -20,
+     "outage_O": 0.0,
+     "outage_E": 0.836540871678153,
+     "outage_OE": 0.0,
+     "placebo_O": 24.0,
+     "placebo_E": 11.834326072807016,
+     "placebo_OE": 2.027998878207973
+    },
+    {
+     "k": -19,
+     "outage_O": 0.0,
+     "outage_E": 1.0056760286679491,
+     "outage_OE": 0.0,
+     "placebo_O": 9.0,
+     "placebo_E": 11.354090345026634,
+     "placebo_OE": 0.792665878684171
+    },
+    {
+     "k": -18,
+     "outage_O": 3.0,
+     "outage_E": 1.0049348837928846,
+     "outage_OE": 2.9852680490871433,
+     "placebo_O": 15.0,
+     "placebo_E": 9.33433600382159,
+     "placebo_OE": 1.606970221969599
+    },
+    {
+     "k": -17,
+     "outage_O": 1.0,
+     "outage_E": 1.0033613111590967,
+     "outage_OE": 0.9966499494033574,
+     "placebo_O": 9.0,
+     "placebo_E": 10.00082066203322,
+     "placebo_OE": 0.8999261464778884
+    },
+    {
+     "k": -16,
+     "outage_O": 1.0,
+     "outage_E": 0.8434100073645823,
+     "outage_OE": 1.1856629530929057,
+     "placebo_O": 10.0,
+     "placebo_E": 10.368114705182961,
+     "placebo_OE": 0.9644955022537566
+    },
+    {
+     "k": -15,
+     "outage_O": 1.0,
+     "outage_E": 0.7651283165323548,
+     "outage_OE": 1.3069703190859663,
+     "placebo_O": 15.0,
+     "placebo_E": 9.776158984717767,
+     "placebo_OE": 1.5343449327540823
+    },
+    {
+     "k": -14,
+     "outage_O": 0.0,
+     "outage_E": 0.7218971133988816,
+     "outage_OE": 0.0,
+     "placebo_O": 12.0,
+     "placebo_E": 10.41868140083534,
+     "placebo_OE": 1.1517772296058382
+    },
+    {
+     "k": -13,
+     "outage_O": 0.0,
+     "outage_E": 0.6837973385117948,
+     "outage_OE": 0.0,
+     "placebo_O": 12.0,
+     "placebo_E": 10.26580179733537,
+     "placebo_OE": 1.1689296400710527
+    },
+    {
+     "k": -12,
+     "outage_O": 1.0,
+     "outage_E": 0.6824422932695597,
+     "outage_OE": 1.4653253613708952,
+     "placebo_O": 12.0,
+     "placebo_E": 11.000166367404745,
+     "placebo_OE": 1.0908925919118753
+    },
+    {
+     "k": -11,
+     "outage_O": 0.0,
+     "outage_E": 0.6463244431070052,
+     "outage_OE": 0.0,
+     "placebo_O": 23.0,
+     "placebo_E": 13.559596147519187,
+     "placebo_OE": 1.6962157095075427
+    },
+    {
+     "k": -10,
+     "outage_O": 0.0,
+     "outage_E": 0.6254468649276532,
+     "outage_OE": 0.0,
+     "placebo_O": 12.0,
+     "placebo_E": 16.04471177782034,
+     "placebo_OE": 0.7479099759578349
+    },
+    {
+     "k": -9,
+     "outage_O": 1.0,
+     "outage_E": 0.7118321895832196,
+     "outage_OE": 1.4048254836375182,
+     "placebo_O": 22.0,
+     "placebo_E": 19.21648294183069,
+     "placebo_OE": 1.1448504945777624
+    },
+    {
+     "k": -8,
+     "outage_O": 2.0,
+     "outage_E": 0.6965673236991279,
+     "outage_OE": 2.8712228265015067,
+     "placebo_O": 20.0,
+     "placebo_E": 20.88529019876296,
+     "placebo_OE": 0.9576117836842222
+    },
+    {
+     "k": -7,
+     "outage_O": 0.0,
+     "outage_E": 0.662380727706477,
+     "outage_OE": 0.0,
+     "placebo_O": 21.0,
+     "placebo_E": 21.50130176869061,
+     "placebo_OE": 0.9766850503246931
+    },
+    {
+     "k": -6,
+     "outage_O": 2.0,
+     "outage_E": 0.8395271970657632,
+     "outage_OE": 2.3822932800631267,
+     "placebo_O": 30.0,
+     "placebo_E": 22.9210507431344,
+     "placebo_OE": 1.3088405211521978
+    },
+    {
+     "k": -5,
+     "outage_O": 2.0,
+     "outage_E": 0.8672865336411633,
+     "outage_OE": 2.3060429539973613,
+     "placebo_O": 34.0,
+     "placebo_E": 22.2775322495836,
+     "placebo_OE": 1.5262013592477466
+    },
+    {
+     "k": -4,
+     "outage_O": 4.0,
+     "outage_E": 0.7835929958091583,
+     "outage_OE": 5.104690855320238,
+     "placebo_O": 34.0,
+     "placebo_E": 23.87933383694326,
+     "placebo_OE": 1.4238253140629598
+    },
+    {
+     "k": -3,
+     "outage_O": 0.0,
+     "outage_E": 0.7268583948316518,
+     "outage_OE": 0.0,
+     "placebo_O": 31.0,
+     "placebo_E": 21.756431032303226,
+     "placebo_OE": 1.42486605243168
+    },
+    {
+     "k": -2,
+     "outage_O": 7.0,
+     "outage_E": 0.9119311815738911,
+     "outage_OE": 7.676017819588957,
+     "placebo_O": 41.0,
+     "placebo_E": 23.32854907802357,
+     "placebo_OE": 1.757503214746589
+    },
+    {
+     "k": -1,
+     "outage_O": 36.0,
+     "outage_E": 0.8600415681139566,
+     "outage_OE": 41.85844188781112,
+     "placebo_O": 36.0,
+     "placebo_E": 20.546834772441798,
+     "placebo_OE": 1.752094685079406
+    },
+    {
+     "k": 0,
+     "outage_O": 34.0,
+     "outage_E": 0.8192836230737157,
+     "outage_OE": 41.49967000736792,
+     "placebo_O": 32.0,
+     "placebo_E": 17.616414101139526,
+     "placebo_OE": 1.8164877265192163
+    },
+    {
+     "k": 1,
+     "outage_O": 8.0,
+     "outage_E": 0.9517247200710699,
+     "outage_OE": 8.40579195988794,
+     "placebo_O": 29.0,
+     "placebo_E": 16.935189427222213,
+     "placebo_OE": 1.7124107246999194
+    },
+    {
+     "k": 2,
+     "outage_O": 5.0,
+     "outage_E": 0.8185527352325153,
+     "outage_OE": 6.108341936674022,
+     "placebo_O": 22.0,
+     "placebo_E": 16.059303350972186,
+     "placebo_OE": 1.369922438053216
+    },
+    {
+     "k": 3,
+     "outage_O": 3.0,
+     "outage_E": 0.7883536745212041,
+     "outage_OE": 3.8053986389065915,
+     "placebo_O": 17.0,
+     "placebo_E": 14.714048195637588,
+     "placebo_OE": 1.1553584556723246
+    },
+    {
+     "k": 4,
+     "outage_O": 5.0,
+     "outage_E": 0.8042352690827101,
+     "outage_OE": 6.217086208744451,
+     "placebo_O": 16.0,
+     "placebo_E": 12.898447063740605,
+     "placebo_OE": 1.240459407317204
+    },
+    {
+     "k": 5,
+     "outage_O": 3.0,
+     "outage_E": 0.778755123494193,
+     "outage_OE": 3.852302103053028,
+     "placebo_O": 9.0,
+     "placebo_E": 12.451575122207942,
+     "placebo_OE": 0.7228001206006537
+    },
+    {
+     "k": 6,
+     "outage_O": 2.0,
+     "outage_E": 0.8262272492866032,
+     "outage_OE": 2.4206415386649107,
+     "placebo_O": 18.0,
+     "placebo_E": 10.872629532657811,
+     "placebo_OE": 1.6555332770176623
+    },
+    {
+     "k": 7,
+     "outage_O": 1.0,
+     "outage_E": 0.8981155282817781,
+     "outage_OE": 1.113442501003341,
+     "placebo_O": 18.0,
+     "placebo_E": 10.064918980464427,
+     "placebo_OE": 1.7883899547465034
+    },
+    {
+     "k": 8,
+     "outage_O": 2.0,
+     "outage_E": 0.8355122961802408,
+     "outage_OE": 2.393740952878269,
+     "placebo_O": 13.0,
+     "placebo_E": 9.971731933030242,
+     "placebo_OE": 1.3036852662413598
+    },
+    {
+     "k": 9,
+     "outage_O": 2.0,
+     "outage_E": 0.8608839339576662,
+     "outage_OE": 2.32319354689961,
+     "placebo_O": 10.0,
+     "placebo_E": 10.373950092725863,
+     "placebo_OE": 0.9639529697575783
+    },
+    {
+     "k": 10,
+     "outage_O": 1.0,
+     "outage_E": 0.6383996745571494,
+     "outage_OE": 1.5664168386265056,
+     "placebo_O": 14.0,
+     "placebo_E": 10.10551762873365,
+     "placebo_OE": 1.38538177996869
+    },
+    {
+     "k": 11,
+     "outage_O": 1.0,
+     "outage_E": 0.6096345823025331,
+     "outage_OE": 1.6403268925839034,
+     "placebo_O": 12.0,
+     "placebo_E": 11.962673233712849,
+     "placebo_OE": 1.0031202696552772
+    },
+    {
+     "k": 12,
+     "outage_O": 1.0,
+     "outage_E": 0.6605770106543787,
+     "outage_OE": 1.5138280380199474,
+     "placebo_O": 14.0,
+     "placebo_E": 13.445936422018349,
+     "placebo_OE": 1.0412067676502132
+    },
+    {
+     "k": 13,
+     "outage_O": 0.0,
+     "outage_E": 0.6562718318891712,
+     "outage_OE": 0.0,
+     "placebo_O": 13.0,
+     "placebo_E": 13.312572489208833,
+     "placebo_OE": 0.9765205042479803
+    },
+    {
+     "k": 14,
+     "outage_O": 5.0,
+     "outage_E": 0.6672462844289839,
+     "outage_OE": 7.493484964519361,
+     "placebo_O": 14.0,
+     "placebo_E": 16.243592283937687,
+     "placebo_OE": 0.8618783182488371
+    },
+    {
+     "k": 15,
+     "outage_O": 0.0,
+     "outage_E": 0.7184172130073421,
+     "outage_OE": 0.0,
+     "placebo_O": 12.0,
+     "placebo_E": 17.5707982369604,
+     "placebo_OE": 0.6829513285718486
+    },
+    {
+     "k": 16,
+     "outage_O": 1.0,
+     "outage_E": 0.77321527042659,
+     "outage_OE": 1.2933008933570218,
+     "placebo_O": 19.0,
+     "placebo_E": 19.450839372209884,
+     "placebo_OE": 0.9768215981026498
+    },
+    {
+     "k": 17,
+     "outage_O": 2.0,
+     "outage_E": 0.8478174024494365,
+     "outage_OE": 2.358998522820814,
+     "placebo_O": 20.0,
+     "placebo_E": 20.84579239447703,
+     "placebo_OE": 0.9594262295972439
+    },
+    {
+     "k": 18,
+     "outage_O": 0.0,
+     "outage_E": 0.807011547498405,
+     "outage_OE": 0.0,
+     "placebo_O": 29.0,
+     "placebo_E": 20.731932599956053,
+     "placebo_OE": 1.398808329140597
+    },
+    {
+     "k": 19,
+     "outage_O": 2.0,
+     "outage_E": 0.9255780265084468,
+     "outage_OE": 2.1608118848116886,
+     "placebo_O": 26.0,
+     "placebo_E": 21.691362448098516,
+     "placebo_OE": 1.1986337908561933
+    },
+    {
+     "k": 20,
+     "outage_O": 1.0,
+     "outage_E": 0.8559815043117851,
+     "outage_OE": 1.168249541564577,
+     "placebo_O": 21.0,
+     "placebo_E": 22.94028584865373,
+     "placebo_OE": 0.9154201538091298
+    },
+    {
+     "k": 21,
+     "outage_O": 1.0,
+     "outage_E": 0.8957194417598657,
+     "outage_OE": 1.1164210057060378,
+     "placebo_O": 24.0,
+     "placebo_E": 21.262629254844796,
+     "placebo_OE": 1.1287409337926295
+    },
+    {
+     "k": 22,
+     "outage_O": 2.0,
+     "outage_E": 0.9000208649085835,
+     "outage_OE": 2.2221707051237565,
+     "placebo_O": 20.0,
+     "placebo_E": 22.414418167303666,
+     "placebo_OE": 0.8922828088027008
+    },
+    {
+     "k": 23,
+     "outage_O": 1.0,
+     "outage_E": 0.7991663633438293,
+     "outage_OE": 1.2513039160155006,
+     "placebo_O": 21.0,
+     "placebo_E": 19.54266855114838,
+     "placebo_OE": 1.0745717732988918
+    },
+    {
+     "k": 24,
+     "outage_O": 0.0,
+     "outage_E": 0.8027314740756992,
+     "outage_OE": 0.0,
+     "placebo_O": 24.0,
+     "placebo_E": 18.21092461439548,
+     "placebo_OE": 1.317890250395542
+    }
+   ]
+  },
+  "incident_records": {
+   "outage_onset_windows": {
+    "rescues": 85,
+    "unique_objectid_layer": 85,
+    "same_dept_alarm_time_duplicates": 5,
+    "same_dept_alarm_zip_duplicates": 1,
+    "departments": 32,
+    "largest_department_share": 0.4235294117647059,
+    "counties": 20,
+    "property_use_major_class": {
+     "residential": 53,
+     "mercantile_business": 20,
+     "health_care_detention": 8,
+     "assembly": 2,
+     "educational": 1,
+     "other": 1
+    },
+    "multifamily_residential_share_42x_43x": 0.4
+   },
+   "placebo_onset_windows": {
+    "rescues": 138,
+    "unique_objectid_layer": 138,
+    "same_dept_alarm_time_duplicates": 3,
+    "same_dept_alarm_zip_duplicates": 0,
+    "departments": 27,
+    "largest_department_share": 0.6159420289855072,
+    "counties": 26,
+    "property_use_major_class": {
+     "residential": 103,
+     "mercantile_business": 16,
+     "outside_special": 5,
+     "health_care_detention": 5,
+     "assembly": 3,
+     "none": 2,
+     "educational": 1,
+     "unknown": 1,
+     "other": 1,
+     "storage": 1
+    },
+    "multifamily_residential_share_42x_43x": 0.6376811594202898
+   },
+   "outage_rescues_equal_primary_O": true
+  },
+  "largest_contributors": {
+   "department": {
+    "STATE": "CO",
+    "FDID": "01601",
+    "rescues": 36,
+    "events": [
+     "24"
+    ],
+    "counties": [
+     8031
+    ],
+    "distinct_alarm_minutes": 33,
+    "alarm_first": "2019-03-13 10:53:00",
+    "alarm_last": "2019-03-13 13:33:00",
+    "max_rescues_same_alarm_minute": 2,
+    "property_use": {
+     "429": 11,
+     "599": 9,
+     "449": 5,
+     "500": 2,
+     "331": 2,
+     "419": 1,
+     "439": 1,
+     "241": 1,
+     "000": 1,
+     "400": 1,
+     "340": 1,
+     "592": 1
+    }
+   },
+   "event": {
+    "event_id": "24",
+    "outage_windows": 2,
+    "onset_utc": [
+     "2019-03-13 17:00:00",
+     "2019-03-13 18:00:00"
+    ],
+    "counties": [
+     8001,
+     8031
+    ],
+    "peak_customers_out": {
+     "8001": 45702.0,
+     "8031": 58366.75
+    },
+    "outage_O": 37.0,
+    "outage_E": 1.1137818098068237
+   }
+  }
+ },
+ "C2": {
+  "reproduction": {
+   "A_CAD": 15.907785671799225,
+   "A_CAD_results": 15.907785671799225,
+   "SR_CAD": 4.959556624797203,
+   "SR_CAD_results": 4.959556624797203,
+   "equal": true
+  },
+  "per_source": [
+   {
+    "source": "cincinnati",
+    "onsets": 13,
+    "O": 11.0,
+    "adjE": 4.0721,
+    "excess": 6.9279,
+    "D": 90199.8787,
+    "share_of_excess": 0.1085
+   },
+   {
+    "source": "montgomery",
+    "onsets": 2,
+    "O": 21.0,
+    "adjE": 3.3239,
+    "excess": 17.6761,
+    "D": 23102.5,
+    "share_of_excess": 0.2768
+   },
+   {
+    "source": "nyc",
+    "onsets": 3,
+    "O": 9.0,
+    "adjE": 2.0235,
+    "excess": 6.9765,
+    "D": 31957.75,
+    "share_of_excess": 0.1092
+   },
+   {
+    "source": "ramsey",
+    "onsets": 4,
+    "O": 8.0,
+    "adjE": 0.6749,
+    "excess": 7.3251,
+    "D": 57975.5627,
+    "share_of_excess": 0.1147
+   },
+   {
+    "source": "seattle",
+    "onsets": 19,
+    "O": 29.0,
+    "adjE": 5.444,
+    "excess": 23.556,
+    "D": 189498.5899,
+    "share_of_excess": 0.3688
+   },
+   {
+    "source": "sf",
+    "onsets": 1,
+    "O": 2.0,
+    "adjE": 0.5921,
+    "excess": 1.4079,
+    "D": 8764.25,
+    "share_of_excess": 0.022
+   }
+  ],
+  "largest_onset_share_of_outage_calls": 0.1875,
+  "onsets_with_any_call_-2_+1": 29,
+  "leave_one_source_out": [
+   {
+    "left_out": "cincinnati",
+    "A_CAD": 18.35678145712543,
+    "SR_CAD": 5.82004096338011,
+    "onsets": 29
+   },
+   {
+    "left_out": "montgomery",
+    "A_CAD": 12.20769236113341,
+    "SR_CAD": 4.607007936987071,
+    "onsets": 40
+   },
+   {
+    "left_out": "nyc",
+    "A_CAD": 15.395595863737523,
+    "SR_CAD": 5.032964229378578,
+    "onsets": 39
+   },
+   {
+    "left_out": "ramsey",
+    "A_CAD": 16.61920227703639,
+    "SR_CAD": 4.829225513218029,
+    "onsets": 38
+   },
+   {
+    "left_out": "seattle",
+    "A_CAD": 19.015795998631486,
+    "SR_CAD": 4.772365811636594,
+    "onsets": 23
+   },
+   {
+    "left_out": "sf",
+    "A_CAD": 15.692332593651962,
+    "SR_CAD": 4.764572000864151,
+    "onsets": 41
+   }
+  ],
+  "hourly_alignment": {
+   "peak_hour_outage_ratio": 0,
+   "pre_onset_-24_-3_outage_ratio": 1.3589864964423262,
+   "post_+2_+72_outage_ratio": 1.4361804287961883,
+   "pre_onset_-24_-3_control_OE": 0.9590903637099705,
+   "profile": [
+    {
+     "k": -24,
+     "outage_O": 4.0,
+     "outage_adjE": 3.9267,
+     "outage_ratio": 1.0187,
+     "control_O": 10.0,
+     "control_E": 12.093,
+     "control_OE": 0.8269
+    },
+    {
+     "k": -23,
+     "outage_O": 4.0,
+     "outage_adjE": 3.7007,
+     "outage_ratio": 1.0809,
+     "control_O": 13.0,
+     "control_E": 12.1444,
+     "control_OE": 1.0705
+    },
+    {
+     "k": -22,
+     "outage_O": 2.0,
+     "outage_adjE": 3.5242,
+     "outage_ratio": 0.5675,
+     "control_O": 12.0,
+     "control_E": 11.7398,
+     "control_OE": 1.0222
+    },
+    {
+     "k": -21,
+     "outage_O": 4.0,
+     "outage_adjE": 3.1193,
+     "outage_ratio": 1.2823,
+     "control_O": 12.0,
+     "control_E": 11.4187,
+     "control_OE": 1.0509
+    },
+    {
+     "k": -20,
+     "outage_O": 6.0,
+     "outage_adjE": 2.9231,
+     "outage_ratio": 2.0526,
+     "control_O": 11.0,
+     "control_E": 10.9881,
+     "control_OE": 1.0011
+    },
+    {
+     "k": -19,
+     "outage_O": 3.0,
+     "outage_adjE": 2.6427,
+     "outage_ratio": 1.1352,
+     "control_O": 15.0,
+     "control_E": 10.5468,
+     "control_OE": 1.4222
+    },
+    {
+     "k": -18,
+     "outage_O": 3.0,
+     "outage_adjE": 2.4794,
+     "outage_ratio": 1.21,
+     "control_O": 7.0,
+     "control_E": 10.1621,
+     "control_OE": 0.6888
+    },
+    {
+     "k": -17,
+     "outage_O": 5.0,
+     "outage_adjE": 2.3203,
+     "outage_ratio": 2.1549,
+     "control_O": 13.0,
+     "control_E": 9.7941,
+     "control_OE": 1.3273
+    },
+    {
+     "k": -16,
+     "outage_O": 1.0,
+     "outage_adjE": 2.2508,
+     "outage_ratio": 0.4443,
+     "control_O": 10.0,
+     "control_E": 9.2635,
+     "control_OE": 1.0795
+    },
+    {
+     "k": -15,
+     "outage_O": 2.0,
+     "outage_adjE": 2.2175,
+     "outage_ratio": 0.9019,
+     "control_O": 8.0,
+     "control_E": 8.8069,
+     "control_OE": 0.9084
+    },
+    {
+     "k": -14,
+     "outage_O": 6.0,
+     "outage_adjE": 2.2394,
+     "outage_ratio": 2.6793,
+     "control_O": 5.0,
+     "control_E": 8.6662,
+     "control_OE": 0.577
+    },
+    {
+     "k": -13,
+     "outage_O": 8.0,
+     "outage_adjE": 2.3651,
+     "outage_ratio": 3.3826,
+     "control_O": 4.0,
+     "control_E": 8.4661,
+     "control_OE": 0.4725
+    },
+    {
+     "k": -12,
+     "outage_O": 1.0,
+     "outage_adjE": 2.6557,
+     "outage_ratio": 0.3765,
+     "control_O": 6.0,
+     "control_E": 8.5291,
+     "control_OE": 0.7035
+    },
+    {
+     "k": -11,
+     "outage_O": 5.0,
+     "outage_adjE": 2.9492,
+     "outage_ratio": 1.6954,
+     "control_O": 10.0,
+     "control_E": 8.7595,
+     "control_OE": 1.1416
+    },
+    {
+     "k": -10,
+     "outage_O": 4.0,
+     "outage_adjE": 3.3228,
+     "outage_ratio": 1.2038,
+     "control_O": 9.0,
+     "control_E": 9.0883,
+     "control_OE": 0.9903
+    },
+    {
+     "k": -9,
+     "outage_O": 6.0,
+     "outage_adjE": 3.5522,
+     "outage_ratio": 1.6891,
+     "control_O": 3.0,
+     "control_E": 9.2895,
+     "control_OE": 0.3229
+    },
+    {
+     "k": -8,
+     "outage_O": 2.0,
+     "outage_adjE": 3.7387,
+     "outage_ratio": 0.5349,
+     "control_O": 7.0,
+     "control_E": 10.0178,
+     "control_OE": 0.6988
+    },
+    {
+     "k": -7,
+     "outage_O": 8.0,
+     "outage_adjE": 3.9168,
+     "outage_ratio": 2.0425,
+     "control_O": 14.0,
+     "control_E": 10.8316,
+     "control_OE": 1.2925
+    },
+    {
+     "k": -6,
+     "outage_O": 4.0,
+     "outage_adjE": 3.8342,
+     "outage_ratio": 1.0432,
+     "control_O": 13.0,
+     "control_E": 11.245,
+     "control_OE": 1.1561
+    },
+    {
+     "k": -5,
+     "outage_O": 5.0,
+     "outage_adjE": 4.0031,
+     "outage_ratio": 1.249,
+     "control_O": 14.0,
+     "control_E": 11.6535,
+     "control_OE": 1.2014
+    },
+    {
+     "k": -4,
+     "outage_O": 6.0,
+     "outage_adjE": 4.0515,
+     "outage_ratio": 1.4809,
+     "control_O": 9.0,
+     "control_E": 11.7289,
+     "control_OE": 0.7673
+    },
+    {
+     "k": -3,
+     "outage_O": 6.0,
+     "outage_adjE": 4.1717,
+     "outage_ratio": 1.4383,
+     "control_O": 13.0,
+     "control_E": 12.0657,
+     "control_OE": 1.0774
+    },
+    {
+     "k": -2,
+     "outage_O": 6.0,
+     "outage_adjE": 4.2571,
+     "outage_ratio": 1.4094,
+     "control_O": 16.0,
+     "control_E": 12.0524,
+     "control_OE": 1.3275
+    },
+    {
+     "k": -1,
+     "outage_O": 25.0,
+     "outage_adjE": 4.1412,
+     "outage_ratio": 6.0368,
+     "control_O": 11.0,
+     "control_E": 12.0092,
+     "control_OE": 0.916
+    },
+    {
+     "k": 0,
+     "outage_O": 30.0,
+     "outage_adjE": 3.9835,
+     "outage_ratio": 7.531,
+     "control_O": 11.0,
+     "control_E": 12.0729,
+     "control_OE": 0.9111
+    },
+    {
+     "k": 1,
+     "outage_O": 19.0,
+     "outage_adjE": 3.7486,
+     "outage_ratio": 5.0686,
+     "control_O": 10.0,
+     "control_E": 12.1098,
+     "control_OE": 0.8258
+    },
+    {
+     "k": 2,
+     "outage_O": 7.0,
+     "outage_adjE": 3.5628,
+     "outage_ratio": 1.9647,
+     "control_O": 17.0,
+     "control_E": 11.6881,
+     "control_OE": 1.4545
+    },
+    {
+     "k": 3,
+     "outage_O": 9.0,
+     "outage_adjE": 3.1654,
+     "outage_ratio": 2.8432,
+     "control_O": 17.0,
+     "control_E": 11.3242,
+     "control_OE": 1.5012
+    },
+    {
+     "k": 4,
+     "outage_O": 1.0,
+     "outage_adjE": 2.9359,
+     "outage_ratio": 0.3406,
+     "control_O": 11.0,
+     "control_E": 10.9264,
+     "control_OE": 1.0067
+    },
+    {
+     "k": 5,
+     "outage_O": 3.0,
+     "outage_adjE": 2.6453,
+     "outage_ratio": 1.1341,
+     "control_O": 10.0,
+     "control_E": 10.2531,
+     "control_OE": 0.9753
+    },
+    {
+     "k": 6,
+     "outage_O": 4.0,
+     "outage_adjE": 2.4428,
+     "outage_ratio": 1.6375,
+     "control_O": 9.0,
+     "control_E": 10.1085,
+     "control_OE": 0.8903
+    },
+    {
+     "k": 7,
+     "outage_O": 6.0,
+     "outage_adjE": 2.3067,
+     "outage_ratio": 2.6011,
+     "control_O": 10.0,
+     "control_E": 9.7225,
+     "control_OE": 1.0285
+    },
+    {
+     "k": 8,
+     "outage_O": 5.0,
+     "outage_adjE": 2.2389,
+     "outage_ratio": 2.2333,
+     "control_O": 7.0,
+     "control_E": 9.1797,
+     "control_OE": 0.7626
+    },
+    {
+     "k": 9,
+     "outage_O": 4.0,
+     "outage_adjE": 2.2138,
+     "outage_ratio": 1.8069,
+     "control_O": 6.0,
+     "control_E": 8.6927,
+     "control_OE": 0.6902
+    },
+    {
+     "k": 10,
+     "outage_O": 3.0,
+     "outage_adjE": 2.2013,
+     "outage_ratio": 1.3628,
+     "control_O": 7.0,
+     "control_E": 8.6102,
+     "control_OE": 0.813
+    },
+    {
+     "k": 11,
+     "outage_O": 5.0,
+     "outage_adjE": 2.345,
+     "outage_ratio": 2.1322,
+     "control_O": 3.0,
+     "control_E": 8.3703,
+     "control_OE": 0.3584
+    },
+    {
+     "k": 12,
+     "outage_O": 2.0,
+     "outage_adjE": 2.6277,
+     "outage_ratio": 0.7611,
+     "control_O": 8.0,
+     "control_E": 8.4193,
+     "control_OE": 0.9502
+    },
+    {
+     "k": 13,
+     "outage_O": 6.0,
+     "outage_adjE": 2.9233,
+     "outage_ratio": 2.0525,
+     "control_O": 7.0,
+     "control_E": 8.5372,
+     "control_OE": 0.8199
+    },
+    {
+     "k": 14,
+     "outage_O": 5.0,
+     "outage_adjE": 3.3183,
+     "outage_ratio": 1.5068,
+     "control_O": 5.0,
+     "control_E": 8.8191,
+     "control_OE": 0.567
+    },
+    {
+     "k": 15,
+     "outage_O": 4.0,
+     "outage_adjE": 3.5746,
+     "outage_ratio": 1.119,
+     "control_O": 10.0,
+     "control_E": 8.9971,
+     "control_OE": 1.1115
+    },
+    {
+     "k": 16,
+     "outage_O": 1.0,
+     "outage_adjE": 3.7717,
+     "outage_ratio": 0.2651,
+     "control_O": 6.0,
+     "control_E": 9.7408,
+     "control_OE": 0.616
+    },
+    {
+     "k": 17,
+     "outage_O": 5.0,
+     "outage_adjE": 3.9594,
+     "outage_ratio": 1.2628,
+     "control_O": 16.0,
+     "control_E": 10.5464,
+     "control_OE": 1.5171
+    },
+    {
+     "k": 18,
+     "outage_O": 10.0,
+     "outage_adjE": 3.8969,
+     "outage_ratio": 2.5661,
+     "control_O": 11.0,
+     "control_E": 10.9347,
+     "control_OE": 1.006
+    },
+    {
+     "k": 19,
+     "outage_O": 6.0,
+     "outage_adjE": 4.0566,
+     "outage_ratio": 1.4791,
+     "control_O": 11.0,
+     "control_E": 11.2825,
+     "control_OE": 0.975
+    },
+    {
+     "k": 20,
+     "outage_O": 7.0,
+     "outage_adjE": 4.1238,
+     "outage_ratio": 1.6975,
+     "control_O": 7.0,
+     "control_E": 11.3457,
+     "control_OE": 0.617
+    },
+    {
+     "k": 21,
+     "outage_O": 7.0,
+     "outage_adjE": 4.2304,
+     "outage_ratio": 1.6547,
+     "control_O": 16.0,
+     "control_E": 11.7259,
+     "control_OE": 1.3645
+    },
+    {
+     "k": 22,
+     "outage_O": 10.0,
+     "outage_adjE": 4.3331,
+     "outage_ratio": 2.3078,
+     "control_O": 13.0,
+     "control_E": 11.7435,
+     "control_OE": 1.107
+    },
+    {
+     "k": 23,
+     "outage_O": 8.0,
+     "outage_adjE": 4.1704,
+     "outage_ratio": 1.9183,
+     "control_O": 17.0,
+     "control_E": 11.6987,
+     "control_OE": 1.4531
+    },
+    {
+     "k": 24,
+     "outage_O": 3.0,
+     "outage_adjE": 4.0363,
+     "outage_ratio": 0.7433,
+     "control_O": 10.0,
+     "control_E": 11.7464,
+     "control_OE": 0.8513
+    },
+    {
+     "k": 25,
+     "outage_O": 4.0,
+     "outage_adjE": 3.7762,
+     "outage_ratio": 1.0593,
+     "control_O": 18.0,
+     "control_E": 11.7713,
+     "control_OE": 1.5291
+    },
+    {
+     "k": 26,
+     "outage_O": 3.0,
+     "outage_adjE": 3.6174,
+     "outage_ratio": 0.8293,
+     "control_O": 19.0,
+     "control_E": 11.3897,
+     "control_OE": 1.6682
+    },
+    {
+     "k": 27,
+     "outage_O": 8.0,
+     "outage_adjE": 3.1666,
+     "outage_ratio": 2.5264,
+     "control_O": 6.0,
+     "control_E": 11.0612,
+     "control_OE": 0.5424
+    },
+    {
+     "k": 28,
+     "outage_O": 3.0,
+     "outage_adjE": 2.9543,
+     "outage_ratio": 1.0155,
+     "control_O": 9.0,
+     "control_E": 10.646,
+     "control_OE": 0.8454
+    },
+    {
+     "k": 29,
+     "outage_O": 4.0,
+     "outage_adjE": 2.6145,
+     "outage_ratio": 1.5299,
+     "control_O": 9.0,
+     "control_E": 10.2195,
+     "control_OE": 0.8807
+    },
+    {
+     "k": 30,
+     "outage_O": 4.0,
+     "outage_adjE": 2.4317,
+     "outage_ratio": 1.645,
+     "control_O": 7.0,
+     "control_E": 9.8117,
+     "control_OE": 0.7134
+    },
+    {
+     "k": 31,
+     "outage_O": 4.0,
+     "outage_adjE": 2.26,
+     "outage_ratio": 1.7699,
+     "control_O": 22.0,
+     "control_E": 9.496,
+     "control_OE": 2.3168
+    },
+    {
+     "k": 32,
+     "outage_O": 3.0,
+     "outage_adjE": 2.2011,
+     "outage_ratio": 1.363,
+     "control_O": 6.0,
+     "control_E": 8.9992,
+     "control_OE": 0.6667
+    },
+    {
+     "k": 33,
+     "outage_O": 4.0,
+     "outage_adjE": 2.1658,
+     "outage_ratio": 1.8469,
+     "control_O": 3.0,
+     "control_E": 8.518,
+     "control_OE": 0.3522
+    },
+    {
+     "k": 34,
+     "outage_O": 3.0,
+     "outage_adjE": 2.1682,
+     "outage_ratio": 1.3836,
+     "control_O": 9.0,
+     "control_E": 8.4011,
+     "control_OE": 1.0713
+    },
+    {
+     "k": 35,
+     "outage_O": 4.0,
+     "outage_adjE": 2.3114,
+     "outage_ratio": 1.7306,
+     "control_O": 10.0,
+     "control_E": 8.1887,
+     "control_OE": 1.2212
+    },
+    {
+     "k": 36,
+     "outage_O": 0.0,
+     "outage_adjE": 2.573,
+     "outage_ratio": 0.0,
+     "control_O": 9.0,
+     "control_E": 8.2076,
+     "control_OE": 1.0965
+    },
+    {
+     "k": 37,
+     "outage_O": 3.0,
+     "outage_adjE": 2.8746,
+     "outage_ratio": 1.0436,
+     "control_O": 4.0,
+     "control_E": 8.3635,
+     "control_OE": 0.4783
+    },
+    {
+     "k": 38,
+     "outage_O": 2.0,
+     "outage_adjE": 3.2599,
+     "outage_ratio": 0.6135,
+     "control_O": 9.0,
+     "control_E": 8.6975,
+     "control_OE": 1.0348
+    },
+    {
+     "k": 39,
+     "outage_O": 9.0,
+     "outage_adjE": 3.4939,
+     "outage_ratio": 2.5759,
+     "control_O": 8.0,
+     "control_E": 8.9011,
+     "control_OE": 0.8988
+    },
+    {
+     "k": 40,
+     "outage_O": 3.0,
+     "outage_adjE": 3.6511,
+     "outage_ratio": 0.8217,
+     "control_O": 18.0,
+     "control_E": 9.6555,
+     "control_OE": 1.8642
+    },
+    {
+     "k": 41,
+     "outage_O": 4.0,
+     "outage_adjE": 3.8155,
+     "outage_ratio": 1.0483,
+     "control_O": 18.0,
+     "control_E": 10.4601,
+     "control_OE": 1.7208
+    },
+    {
+     "k": 42,
+     "outage_O": 1.0,
+     "outage_adjE": 3.756,
+     "outage_ratio": 0.2662,
+     "control_O": 12.0,
+     "control_E": 10.8437,
+     "control_OE": 1.1066
+    },
+    {
+     "k": 43,
+     "outage_O": 5.0,
+     "outage_adjE": 3.9274,
+     "outage_ratio": 1.2731,
+     "control_O": 13.0,
+     "control_E": 11.21,
+     "control_OE": 1.1597
+    },
+    {
+     "k": 44,
+     "outage_O": 4.0,
+     "outage_adjE": 3.9799,
+     "outage_ratio": 1.0051,
+     "control_O": 14.0,
+     "control_E": 11.2531,
+     "control_OE": 1.2441
+    },
+    {
+     "k": 45,
+     "outage_O": 2.0,
+     "outage_adjE": 4.0608,
+     "outage_ratio": 0.4925,
+     "control_O": 7.0,
+     "control_E": 11.5491,
+     "control_OE": 0.6061
+    },
+    {
+     "k": 46,
+     "outage_O": 9.0,
+     "outage_adjE": 4.1466,
+     "outage_ratio": 2.1704,
+     "control_O": 13.0,
+     "control_E": 11.5458,
+     "control_OE": 1.1259
+    },
+    {
+     "k": 47,
+     "outage_O": 6.0,
+     "outage_adjE": 4.0002,
+     "outage_ratio": 1.4999,
+     "control_O": 8.0,
+     "control_E": 11.5377,
+     "control_OE": 0.6934
+    },
+    {
+     "k": 48,
+     "outage_O": 9.0,
+     "outage_adjE": 3.867,
+     "outage_ratio": 2.3274,
+     "control_O": 12.0,
+     "control_E": 11.6362,
+     "control_OE": 1.0313
+    },
+    {
+     "k": 49,
+     "outage_O": 4.0,
+     "outage_adjE": 3.6339,
+     "outage_ratio": 1.1007,
+     "control_O": 7.0,
+     "control_E": 11.6567,
+     "control_OE": 0.6005
+    },
+    {
+     "k": 50,
+     "outage_O": 5.0,
+     "outage_adjE": 3.4833,
+     "outage_ratio": 1.4354,
+     "control_O": 14.0,
+     "control_E": 11.2606,
+     "control_OE": 1.2433
+    },
+    {
+     "k": 51,
+     "outage_O": 3.0,
+     "outage_adjE": 3.052,
+     "outage_ratio": 0.983,
+     "control_O": 11.0,
+     "control_E": 10.9394,
+     "control_OE": 1.0055
+    },
+    {
+     "k": 52,
+     "outage_O": 2.0,
+     "outage_adjE": 2.8339,
+     "outage_ratio": 0.7057,
+     "control_O": 14.0,
+     "control_E": 10.5102,
+     "control_OE": 1.332
+    },
+    {
+     "k": 53,
+     "outage_O": 8.0,
+     "outage_adjE": 2.5051,
+     "outage_ratio": 3.1935,
+     "control_O": 10.0,
+     "control_E": 10.1018,
+     "control_OE": 0.9899
+    },
+    {
+     "k": 54,
+     "outage_O": 3.0,
+     "outage_adjE": 2.3833,
+     "outage_ratio": 1.2587,
+     "control_O": 13.0,
+     "control_E": 9.7538,
+     "control_OE": 1.3328
+    },
+    {
+     "k": 55,
+     "outage_O": 4.0,
+     "outage_adjE": 2.2216,
+     "outage_ratio": 1.8005,
+     "control_O": 7.0,
+     "control_E": 9.3737,
+     "control_OE": 0.7468
+    },
+    {
+     "k": 56,
+     "outage_O": 6.0,
+     "outage_adjE": 2.1808,
+     "outage_ratio": 2.7513,
+     "control_O": 13.0,
+     "control_E": 8.8787,
+     "control_OE": 1.4642
+    },
+    {
+     "k": 57,
+     "outage_O": 4.0,
+     "outage_adjE": 2.1211,
+     "outage_ratio": 1.8858,
+     "control_O": 10.0,
+     "control_E": 8.4283,
+     "control_OE": 1.1865
+    },
+    {
+     "k": 58,
+     "outage_O": 2.0,
+     "outage_adjE": 2.1198,
+     "outage_ratio": 0.9435,
+     "control_O": 6.0,
+     "control_E": 8.3526,
+     "control_OE": 0.7183
+    },
+    {
+     "k": 59,
+     "outage_O": 5.0,
+     "outage_adjE": 2.265,
+     "outage_ratio": 2.2075,
+     "control_O": 6.0,
+     "control_E": 8.1759,
+     "control_OE": 0.7339
+    },
+    {
+     "k": 60,
+     "outage_O": 4.0,
+     "outage_adjE": 2.549,
+     "outage_ratio": 1.5692,
+     "control_O": 4.0,
+     "control_E": 8.2373,
+     "control_OE": 0.4856
+    },
+    {
+     "k": 61,
+     "outage_O": 3.0,
+     "outage_adjE": 2.8725,
+     "outage_ratio": 1.0444,
+     "control_O": 15.0,
+     "control_E": 8.4508,
+     "control_OE": 1.775
+    },
+    {
+     "k": 62,
+     "outage_O": 6.0,
+     "outage_adjE": 3.2744,
+     "outage_ratio": 1.8324,
+     "control_O": 12.0,
+     "control_E": 8.7763,
+     "control_OE": 1.3673
+    },
+    {
+     "k": 63,
+     "outage_O": 5.0,
+     "outage_adjE": 3.5245,
+     "outage_ratio": 1.4186,
+     "control_O": 11.0,
+     "control_E": 8.9519,
+     "control_OE": 1.2288
+    },
+    {
+     "k": 64,
+     "outage_O": 8.0,
+     "outage_adjE": 3.7172,
+     "outage_ratio": 2.1522,
+     "control_O": 8.0,
+     "control_E": 9.6949,
+     "control_OE": 0.8252
+    },
+    {
+     "k": 65,
+     "outage_O": 8.0,
+     "outage_adjE": 3.8832,
+     "outage_ratio": 2.0601,
+     "control_O": 8.0,
+     "control_E": 10.5107,
+     "control_OE": 0.7611
+    },
+    {
+     "k": 66,
+     "outage_O": 3.0,
+     "outage_adjE": 3.8301,
+     "outage_ratio": 0.7833,
+     "control_O": 12.0,
+     "control_E": 10.8818,
+     "control_OE": 1.1028
+    },
+    {
+     "k": 67,
+     "outage_O": 4.0,
+     "outage_adjE": 3.9942,
+     "outage_ratio": 1.0014,
+     "control_O": 8.0,
+     "control_E": 11.2103,
+     "control_OE": 0.7136
+    },
+    {
+     "k": 68,
+     "outage_O": 3.0,
+     "outage_adjE": 4.034,
+     "outage_ratio": 0.7437,
+     "control_O": 15.0,
+     "control_E": 11.22,
+     "control_OE": 1.3369
+    },
+    {
+     "k": 69,
+     "outage_O": 4.0,
+     "outage_adjE": 4.1398,
+     "outage_ratio": 0.9662,
+     "control_O": 6.0,
+     "control_E": 11.5375,
+     "control_OE": 0.52
+    },
+    {
+     "k": 70,
+     "outage_O": 5.0,
+     "outage_adjE": 4.2456,
+     "outage_ratio": 1.1777,
+     "control_O": 11.0,
+     "control_E": 11.5364,
+     "control_OE": 0.9535
+    },
+    {
+     "k": 71,
+     "outage_O": 7.0,
+     "outage_adjE": 4.1025,
+     "outage_ratio": 1.7063,
+     "control_O": 10.0,
+     "control_E": 11.4841,
+     "control_OE": 0.8708
+    },
+    {
+     "k": 72,
+     "outage_O": 1.0,
+     "outage_adjE": 3.9599,
+     "outage_ratio": 0.2525,
+     "control_O": 11.0,
+     "control_E": 11.5764,
+     "control_OE": 0.9502
+    }
+   ]
+  }
+ },
+ "secs": 4.5
+}

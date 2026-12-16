@@ -1,0 +1,34 @@
+{
+  "what": "OpenTimestamps stamp of experiments/derived/confirm-v2/freeze-manifest-v2.txt (v2 preregistration, locked contract v2, code, C1 and C2 inputs) before either v2 confirmation block was read",
+  "manifest_sha256": "6463e62e99ed49ec3e078676c122b2cbcfc903eefaf041c18797b1950d8b1be1",
+  "manifest_lines": 66,
+  "proof_file": "experiments/derived/confirm-v2/freeze-manifest-v2.txt.ots",
+  "stamped_utc": "2026-09-30T09:18:14Z",
+  "contract_locked_utc": "2026-09-30T09:16:33Z",
+  "client": "opentimestamps-client v0.7.2",
+  "calendars": [
+    "a.pool.opentimestamps.org",
+    "b.pool.opentimestamps.org",
+    "a.pool.eternitywall.com",
+    "ots.btc.catallaxy.com"
+  ],
+  "status": "complete: Bitcoin block header attestation (ots upgrade 2026-09-30); calendar pending attestations also retained in the proof",
+  "data_sent": "the 32-byte SHA-256 digest only (no file content)",
+  "upgraded_utc": "2026-09-30T11:17:20Z",
+  "calendars_in_proof": [
+    "alice.btc.calendar.opentimestamps.org",
+    "bob.btc.calendar.opentimestamps.org",
+    "finney.calendar.eternitywall.com"
+  ],
+  "calendars_note": "The client submitted the digest to the four servers listed under calendars; three calendar commitments came back (ots.btc.catallaxy.com did not answer).",
+  "bitcoin_attestations": [
+    {
+      "height": 969288,
+      "block_hash": "000000000000000000000c1968d48eddeb5dbc890b676f1abf938f6befc34a57",
+      "block_time_utc": "2026-09-30T09:31:14Z",
+      "merkle_root": "b8100af53f7ae4f30d4fb59da3c0a016ae2f1c8e29f27e3e2d011b9e0d37b8d9",
+      "merkle_root_in_proof": true
+    }
+  ],
+  "verification": "Merkle root in the proof (ots info) equals that of the attested block, whose header was read from https://blockstream.info/api (no local Bitcoin node); checked 2026-09-30T11:17:59Z at chain tip 969299 (12 confirmations). The attested block time is the trustless upper bound on when the manifest existed; the calendar submission time (stamped_utc) rests on the calendar operators and the local clock."
+}

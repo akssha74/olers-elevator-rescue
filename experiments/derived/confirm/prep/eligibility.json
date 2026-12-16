@@ -1,0 +1,63 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_elig",
+ "rule": "reporting-adequate in year Y: in Y-1 >= 95% of days with >= 1 NFIRS incident of any type and >= 12 AID-filtered type-353 incidents (panel.eligibility / exploratory.eligibility_from)",
+ "B1": {
+  "source": "scratch/eligibility.csv (pilot build from 2019 and 2020 aggregates)",
+  "eligible_counties": {
+   "2020": 471,
+   "2021": 415
+  },
+  "completeness": "candidates.csv holds every county with >= 12 type-353 in any of 2019-2023, so every county that can be eligible in 2020 or 2021 is a candidate",
+  "candidates": 650,
+  "candidates_with_allinc_2019": 650,
+  "candidates_with_allinc_2020": 650
+ },
+ "B2": {
+  "eligible_counties_2025_candidates_only": 509,
+  "item8_eligible_counties_2025_lower_bound": 509,
+  "counties_ge12_353_in_2024_without_pilot_pull": 35,
+  "item8_counties_without_pull": 35,
+  "pulled_2024_allinc": {
+   "5031": 365,
+   "5131": 366,
+   "8049": 338,
+   "9005": 366,
+   "13073": 364,
+   "15001": 366,
+   "16065": 293,
+   "17093": 366,
+   "17179": 366,
+   "18005": 346,
+   "18167": 340,
+   "26103": 366,
+   "28089": 366,
+   "29099": 366,
+   "34019": 366,
+   "36037": 352,
+   "36077": 353,
+   "37179": 366,
+   "38105": 364,
+   "39025": 366,
+   "39055": 366,
+   "39145": 366,
+   "47011": 366,
+   "47141": 366,
+   "47165": 366,
+   "48037": 339,
+   "49005": 366,
+   "49021": 351,
+   "51177": 361,
+   "51179": 361,
+   "51730": 354,
+   "55073": 366,
+   "55097": 366,
+   "55111": 366,
+   "56001": 365
+  },
+  "extra_counties_eligible": 30,
+  "eligible_counties_2025": 539,
+  "table": "experiments/scratch/confirm/B2/eligibility_2025.csv"
+ },
+ "secs": 11.8
+}

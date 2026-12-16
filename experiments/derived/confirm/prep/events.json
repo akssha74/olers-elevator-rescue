@@ -1,0 +1,24 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_events",
+ "definition": "pilot events: episodes >= max(5,000; 10% of customers) for >= 4 h linked within 250 km and 24 h; a block event starts in the block's years and has a county >= 20,000 customers out",
+ "B1": {
+  "source": "scratch/events (EAGLE-I 2019-2024 build)",
+  "events_pilot_definition": 122,
+  "by_year": {
+   "2020": 62,
+   "2021": 60
+  },
+  "item8_events_pilot_definition": 122
+ },
+ "B2": {
+  "source": "EAGLE-I 2024 + 2025 hourly (exploratory build25), events.episodes/link",
+  "gap_hours": 10,
+  "event_id_offset": 20250000,
+  "events_all_2025": 231,
+  "events_pilot_definition": 66,
+  "item8_events_pilot_definition": 66,
+  "pilot_definition_2024_events_in_rebuild": 92
+ },
+ "secs": 4.8
+}

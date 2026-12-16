@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "dataset_id": "",
+      "artifact_pattern": "",
+      "version": "",
+      "authoritative_source": "",
+      "feature_axis": null,
+      "fields": [],
+      "transforms": [],
+      "central_semantics_path": "",
+      "hard_coded_semantic_positions_absent": false,
+      "bindings": [],
+      "sentinel_test": {
+        "command": "",
+        "exit_code": null,
+        "evidence": []
+      },
+      "status": "unverified"
+    }
+  ]
+}

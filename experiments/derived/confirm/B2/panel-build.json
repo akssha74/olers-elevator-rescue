@@ -1,0 +1,15 @@
+{
+ "label": "CONFIRMATORY block B2 (2025 events; final out-of-time confirmation), research/confirmatory-preregistration.md. Frozen development code (confirm.py -> strengthen.py).",
+ "panel": "experiments/scratch/confirm/B2/panel.parquet",
+ "predictions": "experiments/scratch/confirm/B2/predictions.parquet",
+ "counties": 539,
+ "hours_per_county": 13896,
+ "y_total_2025": 82791.0,
+ "finite_share_2025": {
+  "muT": 0.9833559949509069,
+  "muG": 0.9053803339517625,
+  "muL": 0.9053803339517625
+ },
+ "all_three_finite_share_2025": 0.889782151964148,
+ "secs": 20.6
+}

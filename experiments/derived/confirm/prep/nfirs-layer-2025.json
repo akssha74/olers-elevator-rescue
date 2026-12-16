@@ -1,0 +1,551 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_layer_2025",
+ "method": "Item 10: resolve the 2025 NFIRS layer (existence, URL, field schema) from metadata only: the ArcGIS service     catalog and the layer definition (?f=json). No query that returns records, counts or statistics. The 2024 layer     definition (development year) is read the same way for a schema comparison.",
+ "nfirs_services_in_catalog": [
+  "NFIRS_PDR_Light_2021",
+  "NFIRS_PDR_Light_Service_2019",
+  "NFIRS_PDR_Light_Service_2020",
+  "NFIRS_PDR_Light_Service_2022",
+  "NFIRS_PDR_Light_Service_2023",
+  "NFIRS_PDR_Light_Service_2024",
+  "NFIRS_PDR_Light_Service_2025"
+ ],
+ "exists": true,
+ "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/NFIRS_PDR_Light_Service_2025/FeatureServer/0/query",
+ "service": "NFIRS_PDR_Light_Service_2025",
+ "layer_name": "NFIRS_PDR",
+ "geometry_type": "esriGeometryPoint",
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "length": null
+  },
+  {
+   "name": "INCIDENT_KEY",
+   "type": "esriFieldTypeString",
+   "alias": "Incident Key",
+   "length": 30
+  },
+  {
+   "name": "STATE",
+   "type": "esriFieldTypeString",
+   "alias": "Fire Dept. State",
+   "length": 2
+  },
+  {
+   "name": "FDID",
+   "type": "esriFieldTypeString",
+   "alias": "Fire Dept. ID",
+   "length": 5
+  },
+  {
+   "name": "FD_NAME",
+   "type": "esriFieldTypeString",
+   "alias": "Fire Department Name",
+   "length": 50
+  },
+  {
+   "name": "INC_DATE",
+   "type": "esriFieldTypeDateOnly",
+   "alias": "Incident Date",
+   "length": null
+  },
+  {
+   "name": "INC_NO",
+   "type": "esriFieldTypeString",
+   "alias": "Incident Number",
+   "length": 7
+  },
+  {
+   "name": "EXP_NO",
+   "type": "esriFieldTypeInteger",
+   "alias": "Exposure Number",
+   "length": null
+  },
+  {
+   "name": "NUM_MILE",
+   "type": "esriFieldTypeString",
+   "alias": "Number or Milepost",
+   "length": 8
+  },
+  {
+   "name": "STREET_PRE",
+   "type": "esriFieldTypeString",
+   "alias": "Street Prefix",
+   "length": 2
+  },
+  {
+   "name": "STREETNAME",
+   "type": "esriFieldTypeString",
+   "alias": "Street or Highway Name",
+   "length": 30
+  },
+  {
+   "name": "STREETTYPE",
+   "type": "esriFieldTypeString",
+   "alias": "Street Type",
+   "length": 4
+  },
+  {
+   "name": "STREETSUF",
+   "type": "esriFieldTypeString",
+   "alias": "Street Suffix",
+   "length": 2
+  },
+  {
+   "name": "APT_NO",
+   "type": "esriFieldTypeString",
+   "alias": "Apartment Number",
+   "length": 15
+  },
+  {
+   "name": "CITY",
+   "type": "esriFieldTypeString",
+   "alias": "City",
+   "length": 20
+  },
+  {
+   "name": "STATE_ID",
+   "type": "esriFieldTypeString",
+   "alias": "State",
+   "length": 2
+  },
+  {
+   "name": "ZIP5",
+   "type": "esriFieldTypeString",
+   "alias": "Zip 5",
+   "length": 5
+  },
+  {
+   "name": "INC_TYPE",
+   "type": "esriFieldTypeString",
+   "alias": "Incident Type",
+   "length": 3
+  },
+  {
+   "name": "AID",
+   "type": "esriFieldTypeString",
+   "alias": "Aid Given or Received",
+   "length": 1
+  },
+  {
+   "name": "ALARM",
+   "type": "esriFieldTypeDate",
+   "alias": "Alarm Date and Time",
+   "length": 8
+  },
+  {
+   "name": "ARRIVAL",
+   "type": "esriFieldTypeDate",
+   "alias": "Arrival Date and Time",
+   "length": 8
+  },
+  {
+   "name": "LU_CLEAR",
+   "type": "esriFieldTypeDate",
+   "alias": "Last Unit Cleared Date and Time",
+   "length": 8
+  },
+  {
+   "name": "SHIFT",
+   "type": "esriFieldTypeString",
+   "alias": "Shift",
+   "length": 1
+  },
+  {
+   "name": "ACT_TAK1",
+   "type": "esriFieldTypeString",
+   "alias": "Actions Taken #1",
+   "length": 2
+  },
+  {
+   "name": "ACT_TAK2",
+   "type": "esriFieldTypeString",
+   "alias": "Actions Taken #2",
+   "length": 2
+  },
+  {
+   "name": "ACT_TAK3",
+   "type": "esriFieldTypeString",
+   "alias": "Actions Taken #3",
+   "length": 2
+  },
+  {
+   "name": "SUP_APP",
+   "type": "esriFieldTypeInteger",
+   "alias": "Suppression Apparatus",
+   "length": null
+  },
+  {
+   "name": "EMS_APP",
+   "type": "esriFieldTypeInteger",
+   "alias": "EMS Apparatus",
+   "length": null
+  },
+  {
+   "name": "OTH_APP",
+   "type": "esriFieldTypeInteger",
+   "alias": "Other Apparatus",
+   "length": null
+  },
+  {
+   "name": "SUP_PER",
+   "type": "esriFieldTypeInteger",
+   "alias": "Suppression Personnel",
+   "length": null
+  },
+  {
+   "name": "EMS_PER",
+   "type": "esriFieldTypeInteger",
+   "alias": "EMS Personnel",
+   "length": null
+  },
+  {
+   "name": "OTH_PER",
+   "type": "esriFieldTypeInteger",
+   "alias": "Other Personnel",
+   "length": null
+  },
+  {
+   "name": "PROP_LOSS",
+   "type": "esriFieldTypeInteger",
+   "alias": "Property Loss",
+   "length": null
+  },
+  {
+   "name": "CONT_LOSS",
+   "type": "esriFieldTypeInteger",
+   "alias": "Contents Loss",
+   "length": null
+  },
+  {
+   "name": "PROP_VAL",
+   "type": "esriFieldTypeInteger",
+   "alias": "Property Value",
+   "length": null
+  },
+  {
+   "name": "CONT_VAL",
+   "type": "esriFieldTypeInteger",
+   "alias": "Contents Value",
+   "length": null
+  },
+  {
+   "name": "FF_DEATH",
+   "type": "esriFieldTypeInteger",
+   "alias": "Fire Service Deaths",
+   "length": null
+  },
+  {
+   "name": "OTH_DEATH",
+   "type": "esriFieldTypeInteger",
+   "alias": "Other Fire Deaths",
+   "length": null
+  },
+  {
+   "name": "FF_INJ",
+   "type": "esriFieldTypeInteger",
+   "alias": "Fire Service Injuries",
+   "length": null
+  },
+  {
+   "name": "OTH_INJ",
+   "type": "esriFieldTypeInteger",
+   "alias": "Other Fire Injuries",
+   "length": null
+  },
+  {
+   "name": "HAZ_REL",
+   "type": "esriFieldTypeString",
+   "alias": "Hazardous Material Released",
+   "length": 2
+  },
+  {
+   "name": "MIXED_USE",
+   "type": "esriFieldTypeString",
+   "alias": "Mixed Use",
+   "length": 2
+  },
+  {
+   "name": "PROP_USE",
+   "type": "esriFieldTypeString",
+   "alias": "Property Use",
+   "length": 3
+  },
+  {
+   "name": "NUM_UNIT",
+   "type": "esriFieldTypeInteger",
+   "alias": "Number of Residential Units",
+   "length": null
+  },
+  {
+   "name": "BLDG_INVOL",
+   "type": "esriFieldTypeInteger",
+   "alias": "Number of Buildings Involved",
+   "length": null
+  },
+  {
+   "name": "ACRES_BURN",
+   "type": "esriFieldTypeInteger",
+   "alias": "Acres Burned",
+   "length": null
+  },
+  {
+   "name": "AREA_ORIG",
+   "type": "esriFieldTypeString",
+   "alias": "Area of Origin",
+   "length": 2
+  },
+  {
+   "name": "HEAT_SOURC",
+   "type": "esriFieldTypeString",
+   "alias": "Heat Source",
+   "length": 2
+  },
+  {
+   "name": "FIRST_IGN",
+   "type": "esriFieldTypeString",
+   "alias": "Item First Ignited",
+   "length": 2
+  },
+  {
+   "name": "CAUSE_IGN",
+   "type": "esriFieldTypeString",
+   "alias": "Cause of Ignition",
+   "length": 1
+  },
+  {
+   "name": "FACT_IGN_1",
+   "type": "esriFieldTypeString",
+   "alias": "Factors Contributing To Ignition #1",
+   "length": 2
+  },
+  {
+   "name": "FACT_IGN_2",
+   "type": "esriFieldTypeString",
+   "alias": "Factors Contributing To Ignition #2",
+   "length": 4
+  },
+  {
+   "name": "EQUIP_INV",
+   "type": "esriFieldTypeString",
+   "alias": "Equipment Involved",
+   "length": 3
+  },
+  {
+   "name": "CAUSE_CODE",
+   "type": "esriFieldTypeString",
+   "alias": "Priority Cause Code",
+   "length": 2
+  },
+  {
+   "name": "MOB_TYPE",
+   "type": "esriFieldTypeString",
+   "alias": "Mobile Property Type",
+   "length": 2
+  },
+  {
+   "name": "STRUC_TYPE",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "Structure Type",
+   "length": null
+  },
+  {
+   "name": "STRUC_STAT",
+   "type": "esriFieldTypeString",
+   "alias": "Structure Status",
+   "length": 1
+  },
+  {
+   "name": "BLDG_ABOVE",
+   "type": "esriFieldTypeInteger",
+   "alias": "Building Height: Stories Above Grade",
+   "length": null
+  },
+  {
+   "name": "TOT_SQ_FT",
+   "type": "esriFieldTypeInteger",
+   "alias": "Total Square Feet",
+   "length": null
+  },
+  {
+   "name": "FIRE_ORIG",
+   "type": "esriFieldTypeInteger",
+   "alias": "Fire Origin",
+   "length": null
+  },
+  {
+   "name": "FIRE_SPRD",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "Fire Spread",
+   "length": null
+  },
+  {
+   "name": "DETECTOR",
+   "type": "esriFieldTypeString",
+   "alias": "Detector Presence",
+   "length": 1
+  },
+  {
+   "name": "DET_TYPE",
+   "type": "esriFieldTypeString",
+   "alias": "Detector Type",
+   "length": 1
+  },
+  {
+   "name": "DET_OPERAT",
+   "type": "esriFieldTypeString",
+   "alias": "Detector Operation",
+   "length": 1
+  },
+  {
+   "name": "DET_EFFECT",
+   "type": "esriFieldTypeString",
+   "alias": "Detector Effectiveness",
+   "length": 1
+  },
+  {
+   "name": "DET_FAIL",
+   "type": "esriFieldTypeString",
+   "alias": "Detector Failure Reason",
+   "length": 1
+  },
+  {
+   "name": "AES_PRES",
+   "type": "esriFieldTypeString",
+   "alias": "AES Presence",
+   "length": 1
+  },
+  {
+   "name": "AES_TYPE",
+   "type": "esriFieldTypeString",
+   "alias": "AES Type",
+   "length": 1
+  },
+  {
+   "name": "AES_OPER",
+   "type": "esriFieldTypeString",
+   "alias": "AES Operation",
+   "length": 1
+  },
+  {
+   "name": "NO_SPR_OP",
+   "type": "esriFieldTypeInteger",
+   "alias": "Number of Sprinklers Operating",
+   "length": null
+  },
+  {
+   "name": "AES_FAIL",
+   "type": "esriFieldTypeString",
+   "alias": "AES Failure Reason",
+   "length": 1
+  },
+  {
+   "name": "FIRE_CAUSE",
+   "type": "esriFieldTypeString",
+   "alias": "Wildland Fire Cause",
+   "length": 1
+  },
+  {
+   "name": "HEAT_SOURCE_WF",
+   "type": "esriFieldTypeString",
+   "alias": "Heat Source (Wildfire)",
+   "length": 2
+  },
+  {
+   "name": "EQ_INV_IGN",
+   "type": "esriFieldTypeString",
+   "alias": "Equipment Involved In Ignition",
+   "length": 3
+  },
+  {
+   "name": "MOB_PROP",
+   "type": "esriFieldTypeString",
+   "alias": "Mobile Property Type",
+   "length": 2
+  },
+  {
+   "name": "ACRES_BURN_WF",
+   "type": "esriFieldTypeDouble",
+   "alias": "Total Acres Burned (Wildfire)",
+   "length": null
+  },
+  {
+   "name": "Status",
+   "type": "esriFieldTypeString",
+   "alias": "Status",
+   "length": 2
+  },
+  {
+   "name": "Score",
+   "type": "esriFieldTypeDouble",
+   "alias": "Score",
+   "length": null
+  },
+  {
+   "name": "Match_Addr",
+   "type": "esriFieldTypeString",
+   "alias": "Match Address",
+   "length": 150
+  },
+  {
+   "name": "Addr_type",
+   "type": "esriFieldTypeString",
+   "alias": "Address Type",
+   "length": 20
+  },
+  {
+   "name": "GlobalID",
+   "type": "esriFieldTypeGlobalID",
+   "alias": "GlobalID",
+   "length": 38
+  }
+ ],
+ "required_fields": [
+  "AID",
+  "ALARM",
+  "ARRIVAL",
+  "EMS_APP",
+  "EMS_PER",
+  "FDID",
+  "INCIDENT_KEY",
+  "INC_DATE",
+  "INC_TYPE",
+  "LU_CLEAR",
+  "OBJECTID",
+  "OTH_APP",
+  "OTH_PER",
+  "PROP_USE",
+  "STATE",
+  "SUP_APP",
+  "SUP_PER",
+  "Score",
+  "Status",
+  "ZIP5"
+ ],
+ "missing_required": [],
+ "schema_vs_2024": {
+  "only_2025": [],
+  "only_2024": [],
+  "type_changes": {}
+ },
+ "properties": {
+  "currentVersion": 12,
+  "type": "Feature Layer",
+  "maxRecordCount": 2000,
+  "supportsStatistics": true,
+  "supportsAdvancedQueries": true,
+  "standardMaxRecordCount": 16000,
+  "capabilities": "Query,Extract"
+ },
+ "editing_info": {
+  "lastEditDate": 1782481898683,
+  "schemaLastEditDate": 1782479214839,
+  "dataLastEditDate": 1781703383935
+ },
+ "requests": "3 metadata GETs (catalog, 2025 and 2024 layer ?f=json); logged as kind 'metadata'",
+ "secs": 11.6
+}

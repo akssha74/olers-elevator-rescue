@@ -1,0 +1,318 @@
+{
+ "label": "CODE FREEZE (safeguard 2): the runner refuses to unseal if any hash below changes.",
+ "frozen_utc": "2026-09-30T02:16:23Z",
+ "prereg_sha256": "e1764963c861a3cc292859a37c40c92c428e643a86972d9fffda2ef6fad6cdd8",
+ "staging_rule_sha256": "40db277bf9d1fd11b6c53d6a0beb447a2eb3ff915090ef41518e6ed4bcc5792c",
+ "dry_run": {
+  "status": "PASS",
+  "completed_utc": "2026-09-30T02:14:38Z",
+  "sha256": "cd68bcd59dfaeed93a8f855e6860d0bb7c3e858fe504acdad8e33c7ddd7c35d2"
+ },
+ "rehearsal": {
+  "status": "PASS",
+  "completed_utc": "2026-09-30T02:16:18Z",
+  "sha256": "08f6a2bdd18d9f5d2dc53dfd31c29aef5a26cded8eb5c621f9153990f02d96fb"
+ },
+ "scripts": {
+  "common.py": "ad52908d65c9af17626145c3fc6a42761c424a6720e18d304b57325a509a5ca8",
+  "confirm.py": "307b7f21362e59a9fa17de615386ffa7f0cb6898808641d18d045bc5030ca371",
+  "estimate.py": "32030bb16bdf18744d35a09a2034224671a5cb095238d91233856ed262e1d7ec",
+  "events.py": "a255d2995f72473a3ca6e2cac2f30d4dcd4b0b2dbf7a54138869e4dc8c84feb7",
+  "exploratory.py": "bfaf80d62b29273f4a1c11928c9724153db9196c7ea16a2dbd88f8eed68884af",
+  "instruments.py": "82d8137aa2c197b9c230f68f3c1d09cabd8a2da86ad6f2cc32ab5dc4cee99ea4",
+  "ledger.py": "f3a2160bf5c892f71db459314184fb5abc7f9d10624cbbac65b64d0573e0f189",
+  "nfirs.py": "0dbb5cdaf8fec82505ac919ace98a623ac9a3fbe13b7a4c301db278e286df543",
+  "nfirs_county.py": "fba36dd30373edc744b767d924a58fb2bd3ab759d6681c14ea690ea21a2c5ccf",
+  "poisson.py": "2e29d73c3d1007bb78e3e721f356d3481694770b286453f38269b47a0370081a",
+  "pull_allinc.py": "9e3dc9138a7d083d2ca440895ec7063d7c63f2677e584f916ec57e99fa9a2844",
+  "pull_nfirs_rows.py": "c8d4d4b04f7cda6b978af48807d1913809812ba340fdd2ba129c6189c06b0f6b",
+  "run_confirm.sh": "383ae2973931012cf23a32b4a02d4ad140e7e7939f7080a01747e043f5b9bef8",
+  "strengthen.py": "7d89c9d66074e3f90701407726c635c3c1d7833a3e59da7a4fbe2b31663a89f8",
+  "strengthen_pull.py": "44549576b4e4bdf29654d21d2751c953629c2a753ff78822ec4d66232d51dece",
+  "weather_om.py": "68e0d375395a61c32812df42f1f18f25bf8719f582e6b6ea802e52ec68526270"
+ },
+ "files": {
+  "confirmatory_preregistration": {
+   "path": "research/confirmatory-preregistration.md",
+   "sha256": "e1764963c861a3cc292859a37c40c92c428e643a86972d9fffda2ef6fad6cdd8",
+   "bytes": 13858
+  },
+  "staging_rule_frozen": {
+   "path": "experiments/derived/strengthen/staging-rule-frozen.json",
+   "sha256": "40db277bf9d1fd11b6c53d6a0beb447a2eb3ff915090ef41518e6ed4bcc5792c",
+   "bytes": 26597
+  },
+  "instrument_predictions_T_G_L_2019_2024": {
+   "path": "experiments/scratch/panel/predictions.parquet",
+   "sha256": "17ac5b1afdfb7e514045c83b5689c23ad36b457a0dc2dbbd5cc8c10805830749",
+   "bytes": 290741566
+  },
+  "panel_2019_2024 (B1 353 outcomes; instrument training data)": {
+   "path": "experiments/scratch/panel/panel.parquet",
+   "sha256": "2353053249729bf6537201c5a742fbd476ad6d5e1fd163cf1e825d54b18df185",
+   "bytes": 321594175
+  },
+  "instrument_G_frozen_coefficients": {
+   "path": "experiments/derived/confirm/instruments/instrument_G.npz",
+   "sha256": "e682c81f6fa38a212daab591aeee9f7259a7976515a76dd9c3a303c8c6172a1c",
+   "bytes": 14070
+  },
+  "instrument_G_frozen_recovery_report": {
+   "path": "experiments/derived/confirm/prep/instrument-G.json",
+   "sha256": "0d1309c18143b1887d2a6a17b284a057b3e3a8e854014a82ef823bb80d805c3c",
+   "bytes": 1793
+  },
+  "development_share20_cutpoints_windows3": {
+   "path": "experiments/derived/strengthen/windows3.json",
+   "sha256": "15e6f8472c710993e4c23a032e7c99905d8c967c4909c55ba85d6742e7778f5d",
+   "bytes": 4104
+  },
+  "eligibility_2020_2024": {
+   "path": "experiments/scratch/eligibility.csv",
+   "sha256": "233ec760cd0031678d798576deffebbfcace6a2d2d6f78c3ffdc63617acd1629",
+   "bytes": 108480
+  },
+  "events_2019_2024": {
+   "path": "experiments/scratch/events/events.parquet",
+   "sha256": "b30ec00f650ad894497e7bd7430eee344b66c9c50e2e782dbecc9cad1c481f56",
+   "bytes": 73687
+  },
+  "episodes_2019_2024": {
+   "path": "experiments/scratch/events/episodes.parquet",
+   "sha256": "e27a62bba48b52476b5c40aaf46311e3c8714b15b5ee835360be7ef61c571053",
+   "bytes": 209125
+  },
+  "eligibility_2025": {
+   "path": "experiments/scratch/confirm/B2/eligibility_2025.csv",
+   "sha256": "36f77c24c2c3673818b1f8a2ab9098b8841d22654a0549479617620c3bc1881f",
+   "bytes": 37763
+  },
+  "b2_events": {
+   "path": "experiments/scratch/confirm/B2/events/events.parquet",
+   "sha256": "7b392c00e1d61167eaf92d102bf647b99445a3bdb458694efb7c2c6fef2dcd7d",
+   "bytes": 33207
+  },
+  "b2_episodes": {
+   "path": "experiments/scratch/confirm/B2/events/episodes.parquet",
+   "sha256": "19651225b6d28fce435234cd7e17e20a8f35ae2b1714b73df006ca53d45d9caa",
+   "bytes": 87245
+  },
+  "b2_exposure_panel": {
+   "path": "experiments/scratch/confirm/B2/exposure.parquet",
+   "sha256": "cd0e75e6852664ec6bfd6bd96c065af39b213dd5d6fb2d06afdb3b74cdf89610",
+   "bytes": 37429325
+  },
+  "b2_frozen_G_predictions": {
+   "path": "experiments/scratch/confirm/B2/pred_G.parquet",
+   "sha256": "f61effdb974da527835b9f8489e953ed62b2283d52153d93ec0b6cfacfe5a843",
+   "bytes": 31722779
+  },
+  "weather_daily_2019_2024": {
+   "path": "experiments/scratch/weather_daily.parquet",
+   "sha256": "f889719faa167f9a2365619f3f15d744ca45761523457966a18b80f0abf08487",
+   "bytes": 7082780
+  },
+  "weather_daily_2025": {
+   "path": "experiments/scratch/confirm/weather_daily_2025.parquet",
+   "sha256": "b2beb048e15584dbaccfd717a5de3735714c8dcac9185ba0970bb47a3972263b",
+   "bytes": 1314624
+  },
+  "b1_windows3": {
+   "path": "experiments/scratch/confirm/prep/B1/windows3.parquet",
+   "sha256": "773b9fde79526805c425aee2201da9c89a0fd59e11dc7c621794d3365ee1113d",
+   "bytes": 176365
+  },
+  "b1_item6_intervals": {
+   "path": "experiments/scratch/confirm/prep/B1/med_intervals.parquet",
+   "sha256": "ead7e9e4963848e5d3b989b7b8fc810b0317cfbf80dbea10297d26e67d309ca9",
+   "bytes": 10219
+  },
+  "b2_windows3": {
+   "path": "experiments/scratch/confirm/prep/B2/windows3.parquet",
+   "sha256": "d64ab641f4ffaaacb8ad7b1635be98f840ce97dfc0635fcbe7946716d1364db5",
+   "bytes": 90051
+  },
+  "b2_item6_intervals": {
+   "path": "experiments/scratch/confirm/prep/B2/med_intervals.parquet",
+   "sha256": "054ee47cf035a7cc92a042df96582bb2baa72d78b044d4dd6dee1fa3a3d14fd3",
+   "bytes": 6376
+  },
+  "warnings_W_county_iem_vtec": {
+   "path": "experiments/scratch/warnings_full_W_county.parquet",
+   "sha256": "4e1e514c2c4df5722dcf6f4df91d617731baae24edf0e090c42bf4c804783353",
+   "bytes": 13040807
+  },
+  "eaglei_hourly_2024": {
+   "path": "experiments/scratch/eaglei_hourly/eaglei_hourly_2024.parquet",
+   "sha256": "1f482f1a0506c6ec531a1dab38024b54eabcc71636125c7ab4ab34fdcc326fea",
+   "bytes": 26735958
+  },
+  "eaglei_gaps_2024": {
+   "path": "experiments/scratch/eaglei_hourly/gaps_2024.json",
+   "sha256": "e154aa870d0de2859061f75a78c7c9fc08255163314a7217dae419d09a935c3e",
+   "bytes": 194
+  },
+  "eaglei_hourly_2025": {
+   "path": "experiments/scratch/exploratory/eaglei_hourly/eaglei_hourly_2025.parquet",
+   "sha256": "202b49335a63648501fe89d4adf160cb70ed825569638474f8d2c851be1a33fd",
+   "bytes": 28075204
+  },
+  "eaglei_gaps_2025": {
+   "path": "experiments/scratch/exploratory/eaglei_hourly/gaps_2025.json",
+   "sha256": "b899b4c083a5413838da047215f69315c8d129f5a40d90319a2ff47b37e8e2a8",
+   "bytes": 56
+  },
+  "counties": {
+   "path": "experiments/scratch/geo/counties.parquet",
+   "sha256": "1f37c32e11fb61e902d828dce42e82123cae50c19c12f886425b7421b77ba993",
+   "bytes": 193994
+  },
+  "counties_geom": {
+   "path": "experiments/scratch/geo/counties_geom.parquet",
+   "sha256": "f658c77dea9efed3caa59e9152b6650660fc5128d91dd380193ef7a28c1a2d84",
+   "bytes": 18116985
+  },
+  "zcta_county": {
+   "path": "experiments/scratch/geo/zcta_county.parquet",
+   "sha256": "4f59a132b5de573efda13c1e4375d7efa9bdb0ae04e4c215679dc9616dcaacaf",
+   "bytes": 313438
+  },
+  "eaglei_mcc": {
+   "path": "../disaster-power-telecom-restoration/experiments/raw/external/eaglei/MCC.csv",
+   "sha256": "d7fbe0d60ea71273f68bd744408059491fbc7f85b6254882d17783d7762bf65e",
+   "bytes": 40584
+  },
+  "acs_b25002_2023": {
+   "path": "experiments/scratch/strengthen/acsdt5y2023-b25002.dat",
+   "sha256": "273058283e13022cc765699a26bbc590d6abe94d0f67e04400f6e097bec9087f",
+   "bytes": 23390503
+  },
+  "acs_b25002_2021": {
+   "path": "experiments/scratch/strengthen/acsdt5y2021-b25002.dat",
+   "sha256": "418926a0abea9bef6378a502aa0b77de019638dfe7af697c32df9a99ac45fca4",
+   "bytes": 23594989
+  },
+  "nfirs_rows_353_2019_2024": {
+   "path": "experiments/scratch/nfirs/rows_353.parquet",
+   "sha256": "062f867a06727c3080052deb03218f6a8ca7c488d20833c522fe5500c3bf0e9b",
+   "bytes": 11374720
+  },
+  "instrument_L_model_saved": {
+   "path": "experiments/derived/confirm/instruments/instrument_L.pkl",
+   "sha256": "64c5e792ab46e7dae626c0b9c004bfccb8c3047e6451e00d7ec5afa651347c13",
+   "bytes": 889917
+  },
+  "instrument_L_cmean": {
+   "path": "experiments/derived/confirm/instruments/instrument_L_cmean.csv",
+   "sha256": "a5e2d6f811ff135afbb365bd1ac3dda0dcce57a487e1836ec54cc50aa377c52e",
+   "bytes": 10891
+  },
+  "instrument_L_refit_report": {
+   "path": "experiments/derived/confirm/instruments/instrument-L-refit.json",
+   "sha256": "a3c7d0c2f99df3a602479aad69baae34b6550816a573748ba5bd733d009990ce",
+   "bytes": 2659
+  },
+  "a1_2_prediction_path": {
+   "path": "experiments/derived/confirm/a1_2-prediction-path.json",
+   "sha256": "dc2bc7bd1be36b8d96323ad40f04707166725ba0c7276fdb8ed5efc18655eb1b",
+   "bytes": 6662
+  },
+  "a1_8_calibration": {
+   "path": "experiments/derived/confirm/a1_8-calibration.json",
+   "sha256": "f03bce1ffec0f8f9ab8fdfaecd92707ca1628fe3fb7540a816a71af25a1f8e7a",
+   "bytes": 27806
+  },
+  "interval_config_from_a1_8": {
+   "path": "experiments/derived/confirm/interval-config.json",
+   "sha256": "4b5024c3bfd4bae7178bea24b864a1c6e5f1794443a036ee27ae8b5682788d19",
+   "bytes": 2831
+  },
+  "offset_shift_A2_2": {
+   "path": "experiments/derived/confirm/offset-shift.json",
+   "sha256": "d5998b0d43bdec742107495b3294f703af9d5eab537a616e53fe2955acabd7d7",
+   "bytes": 1300
+  },
+  "staging_comparators_frozen": {
+   "path": "experiments/derived/confirm/staging-comparators-frozen.json",
+   "sha256": "0987afcba2c246b9e5c088a2e52994f34a0f7207c629d537b0befc9cd45402bb",
+   "bytes": 3950
+  },
+  "nfirs_layer_2025_metadata": {
+   "path": "experiments/derived/confirm/prep/nfirs-layer-2025.json",
+   "sha256": "f56fbe5712da65c9395f25a8656acaa3144c1fdf603190e17e593f726d664cdc",
+   "bytes": 11230
+  },
+  "completeness_reference": {
+   "path": "experiments/derived/confirm/prep/completeness-reference.json",
+   "sha256": "205bb98c1c53df9e2208e4e6522134b64fb7df51a5a4c6492bd4c3d88a4a3887",
+   "bytes": 4919
+  },
+  "dry_run": {
+   "path": "experiments/derived/confirm/dry-run.json",
+   "sha256": "cd68bcd59dfaeed93a8f855e6860d0bb7c3e858fe504acdad8e33c7ddd7c35d2",
+   "bytes": 46098
+  },
+  "rehearsal": {
+   "path": "experiments/derived/confirm/rehearsal.json",
+   "sha256": "08f6a2bdd18d9f5d2dc53dfd31c29aef5a26cded8eb5c621f9153990f02d96fb",
+   "bytes": 7822
+  }
+ },
+ "dirs": {
+  "allinc_daily_2019_2024": {
+   "path": "experiments/scratch/allinc",
+   "sha256_of_sorted_file_hashes": "0d00fce2be24e74dc550a1ed23b5c68d4742f1678d210c5ec38056cd604446d9",
+   "files": 3900
+  },
+  "allinc_daily_2024_extra": {
+   "path": "experiments/scratch/confirm/allinc",
+   "sha256_of_sorted_file_hashes": "24b5ddce18dd94fd66daec913b18938c104a24d08c7428c8ad4e4f449835daae",
+   "files": 35
+  },
+  "development_drift_aggregates": {
+   "path": "experiments/scratch/strengthen/drift",
+   "sha256_of_sorted_file_hashes": "e2056d221d76afe75fec1a0ac1dac9db7f43dc98c9141e45faeaaa944006a679",
+   "files": 1928
+  },
+  "completeness_reference_county_2023_2024": {
+   "path": "experiments/scratch/confirm/completeness/county",
+   "sha256_of_sorted_file_hashes": "de403da7362c05da013ed4706a3c7217c44e6a863cd0a2e8ca4b08d508a71a31",
+   "files": 417
+  },
+  "completeness_reference_national_2024": {
+   "path": "experiments/scratch/confirm/completeness/national",
+   "sha256_of_sorted_file_hashes": "8a3a7415213bb5319e390cd0a42db23dc428edb1decf524c4e72e4944422a95c",
+   "files": 1
+  }
+ },
+ "instrument_L_note": "Amendment A1 item 1: L was refit before unsealing on its original training rows (instruments.fit_l, frozen hyper-parameters and seed) and reproduces predictions.parquet bit for bit on every row; the saved model (instrument_L_model_saved) is what B2 loads. B1 and B2 may be unsealed in either order.",
+ "interval_by_block": {
+  "B1": "bca",
+  "B2": "percentile",
+  "pooled": "bca"
+ },
+ "calibration_arm_by_block_A2_1": {
+  "B1": "main",
+  "B2": "sensitivity_validation_hours",
+  "pooled": "main"
+ },
+ "offset_shift_A2_2": {
+  "applies_to": [
+   "B1",
+   "pooled"
+  ],
+  "null_mean_by_events": {
+   "46": 0.187,
+   "47": 0.192,
+   "90": 0.189,
+   "136": 0.183,
+   "137": 0.187,
+   "147": 0.18
+  }
+ },
+ "unseal_commands": [
+  "cd experiments && tmux new-session -d -s c28b1 'zsh code/run_confirm.sh unseal_B1'",
+  "cd experiments && tmux new-session -d -s c28b2 'zsh code/run_confirm.sh unseal_B2'",
+  "cd experiments && tmux new-session -d -s c28pool 'zsh code/run_confirm.sh pooled'"
+ ]
+}

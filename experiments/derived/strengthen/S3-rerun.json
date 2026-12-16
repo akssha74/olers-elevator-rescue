@@ -1,0 +1,609 @@
+{
+ "definition": "non-weather = no episode county with an active NWS warning (VTEC significance W, any phenomenon, county or zone UGC mapped to counties) overlapping onset +/- 12 h; population = 2022-2024 pilot events with >= 1 reporting-adequate outage-county window (as in the pilot)",
+ "warnings_table": "scratch/warnings_full_W_county.parquet (IEM VTEC, warnings_full.py build)",
+ "coverage_assertion": {
+  "months_checked": 36,
+  "min_county_rows_in_a_month": 2732,
+  "threshold": 2105.5
+ },
+ "pilot_events_total": 226,
+ "pilot_events_with_rows_population": 152,
+ "non_weather_events": 19,
+ "non_weather_event_ids": [
+  539,
+  546,
+  618,
+  640,
+  677,
+  687,
+  698,
+  766,
+  788,
+  836,
+  844,
+  873,
+  887,
+  897,
+  941,
+  948,
+  972,
+  1128,
+  1231
+ ],
+ "non_weather_events_by_year": {
+  "2022": 7,
+  "2023": 10,
+  "2024": 2
+ },
+ "population_by_year": {
+  "2022": 35,
+  "2023": 59,
+  "2024": 58
+ },
+ "non_weather_among_all_226_pilot_events": 60,
+ "sensitivity_non_weather_if_red_flag_FW_ignored": 19,
+ "old_pilot_list_reproduced_n": 124,
+ "old_pilot_nonweather_now_weather": 105,
+ "now_nonweather_not_in_old_list": [],
+ "weather_events_flagging_phenomena_event_counts": {
+  "SV": 79,
+  "FL": 48,
+  "TO": 46,
+  "FF": 43,
+  "FA": 35,
+  "WS": 25,
+  "HW": 25,
+  "EH": 12,
+  "CF": 11,
+  "HU": 9,
+  "SS": 9,
+  "TR": 9,
+  "IS": 6,
+  "BZ": 5,
+  "EW": 4,
+  "FZ": 2,
+  "SU": 2,
+  "LS": 2,
+  "WC": 1,
+  "FW": 1
+ },
+ "events_flagged_only_by_non_hydromet_TS_or_AF": [],
+ "events_flagged_only_by_red_flag_FW": [],
+ "non_weather_event_table": [
+  {
+   "event_id": "539",
+   "start": "2022-03-16 17:00:00",
+   "n_counties": "1",
+   "max_peak": "26211.0",
+   "states": "UT",
+   "year": "2022"
+  },
+  {
+   "event_id": "546",
+   "start": "2022-03-24 16:00:00",
+   "n_counties": "1",
+   "max_peak": "119719.0",
+   "states": "UT",
+   "year": "2022"
+  },
+  {
+   "event_id": "618",
+   "start": "2022-07-21 13:00:00",
+   "n_counties": "1",
+   "max_peak": "25089.25",
+   "states": "CA",
+   "year": "2022"
+  },
+  {
+   "event_id": "640",
+   "start": "2022-08-11 00:00:00",
+   "n_counties": "2",
+   "max_peak": "32880.5",
+   "states": "TX",
+   "year": "2022"
+  },
+  {
+   "event_id": "677",
+   "start": "2022-10-25 06:00:00",
+   "n_counties": "4",
+   "max_peak": "22599.25",
+   "states": "TX",
+   "year": "2022"
+  },
+  {
+   "event_id": "687",
+   "start": "2022-11-05 09:00:00",
+   "n_counties": "1",
+   "max_peak": "50079.0",
+   "states": "CA",
+   "year": "2022"
+  },
+  {
+   "event_id": "698",
+   "start": "2022-11-27 23:00:00",
+   "n_counties": "1",
+   "max_peak": "117403.0",
+   "states": "MD",
+   "year": "2022"
+  },
+  {
+   "event_id": "766",
+   "start": "2023-02-27 15:00:00",
+   "n_counties": "4",
+   "max_peak": "50254.0",
+   "states": "MI",
+   "year": "2023"
+  },
+  {
+   "event_id": "788",
+   "start": "2023-03-29 09:00:00",
+   "n_counties": "1",
+   "max_peak": "53771.0",
+   "states": "SC",
+   "year": "2023"
+  },
+  {
+   "event_id": "836",
+   "start": "2023-06-01 20:00:00",
+   "n_counties": "1",
+   "max_peak": "42135.75",
+   "states": "MD",
+   "year": "2023"
+  },
+  {
+   "event_id": "844",
+   "start": "2023-06-09 15:00:00",
+   "n_counties": "1",
+   "max_peak": "20146.25",
+   "states": "MA",
+   "year": "2023"
+  },
+  {
+   "event_id": "873",
+   "start": "2023-07-07 16:00:00",
+   "n_counties": "1",
+   "max_peak": "24375.5",
+   "states": "NJ",
+   "year": "2023"
+  },
+  {
+   "event_id": "887",
+   "start": "2023-07-20 00:00:00",
+   "n_counties": "2",
+   "max_peak": "54433.75",
+   "states": "MN",
+   "year": "2023"
+  },
+  {
+   "event_id": "897",
+   "start": "2023-07-28 12:00:00",
+   "n_counties": "1",
+   "max_peak": "20254.0",
+   "states": "MI",
+   "year": "2023"
+  },
+  {
+   "event_id": "941",
+   "start": "2023-09-02 00:00:00",
+   "n_counties": "2",
+   "max_peak": "30777.5",
+   "states": "AK",
+   "year": "2023"
+  },
+  {
+   "event_id": "948",
+   "start": "2023-09-09 15:00:00",
+   "n_counties": "2",
+   "max_peak": "37050.0",
+   "states": "CA",
+   "year": "2023"
+  },
+  {
+   "event_id": "972",
+   "start": "2023-10-31 19:00:00",
+   "n_counties": "1",
+   "max_peak": "34975.25",
+   "states": "MI",
+   "year": "2023"
+  },
+  {
+   "event_id": "1128",
+   "start": "2024-06-03 11:00:00",
+   "n_counties": "1",
+   "max_peak": "27846.25",
+   "states": "WA",
+   "year": "2024"
+  },
+  {
+   "event_id": "1231",
+   "start": "2024-10-11 12:00:00",
+   "n_counties": "1",
+   "max_peak": "33246.0",
+   "states": "NC",
+   "year": "2024"
+  }
+ ],
+ "known_storm_pilot_events": [
+  {
+   "storm": "Ian 2022",
+   "event_id": 660,
+   "start_utc": "2022-09-28 13:00:00",
+   "states": "FL",
+   "has_rows": true,
+   "old_label": "weather",
+   "new_label": "weather",
+   "phenomena": [
+    "CF",
+    "EW",
+    "FA",
+    "FF",
+    "FL",
+    "HU",
+    "SS",
+    "TO",
+    "TR"
+   ]
+  },
+  {
+   "storm": "Ian 2022",
+   "event_id": 662,
+   "start_utc": "2022-09-30 16:00:00",
+   "states": "NC,SC,VA",
+   "has_rows": true,
+   "old_label": "weather",
+   "new_label": "weather",
+   "phenomena": [
+    "CF",
+    "FA",
+    "FF",
+    "HU",
+    "HW",
+    "SS",
+    "TR"
+   ]
+  },
+  {
+   "storm": "Dec 2022 winter storm (Elliott)",
+   "event_id": 719,
+   "start_utc": "2022-12-23 10:00:00",
+   "states": "CT,MA,ME,NH,VT",
+   "has_rows": true,
+   "old_label": "weather",
+   "new_label": "weather",
+   "phenomena": [
+    "CF",
+    "FA",
+    "FF",
+    "FL",
+    "HW",
+    "SV"
+   ]
+  },
+  {
+   "storm": "Dec 2022 winter storm (Elliott)",
+   "event_id": 720,
+   "start_utc": "2022-12-23 12:00:00",
+   "states": "AL,KY,NC,SC,TN,VA",
+   "has_rows": true,
+   "old_label": "weather",
+   "new_label": "weather",
+   "phenomena": [
+    "WC",
+    "WS"
+   ]
+  },
+  {
+   "storm": "Dec 2022 winter storm (Elliott)",
+   "event_id": 726,
+   "start_utc": "2022-12-26 15:00:00",
+   "states": "OR,WA",
+   "has_rows": true,
+   "old_label": "weather",
+   "new_label": "weather",
+   "phenomena": [
+    "CF",
+    "FL",
+    "HW",
+    "SU"
+   ]
+  },
+  {
+   "storm": "Beryl 2024",
+   "event_id": 1154,
+   "start_utc": "2024-07-08 08:00:00",
+   "states": "LA,TX",
+   "has_rows": true,
+   "old_label": "non-weather",
+   "new_label": "weather",
+   "phenomena": [
+    "CF",
+    "FA",
+    "FF",
+    "FL",
+    "HU",
+    "SS",
+    "SV",
+    "TO",
+    "TR"
+   ]
+  },
+  {
+   "storm": "Helene 2024",
+   "event_id": 1216,
+   "start_utc": "2024-09-26 21:00:00",
+   "states": "FL,GA,IN,KY,NC,OH,SC,TN,VA,WV",
+   "has_rows": true,
+   "old_label": "non-weather",
+   "new_label": "weather",
+   "phenomena": [
+    "CF",
+    "EW",
+    "FA",
+    "FF",
+    "FL",
+    "HU",
+    "HW",
+    "SS",
+    "SV",
+    "TO",
+    "TR"
+   ]
+  },
+  {
+   "storm": "Milton 2024",
+   "event_id": 1227,
+   "start_utc": "2024-10-09 20:00:00",
+   "states": "FL",
+   "has_rows": true,
+   "old_label": "non-weather",
+   "new_label": "weather",
+   "phenomena": [
+    "EW",
+    "FA",
+    "FF",
+    "FL",
+    "HU",
+    "SS",
+    "TO",
+    "TR"
+   ]
+  }
+ ],
+ "known_storm_events_all_weather_now": true,
+ "non_weather_events_with_rows": 18,
+ "non_weather_rows": 1503,
+ "E1": {
+  "n_rows": 1503,
+  "n_events": 18,
+  "T": {
+   "beta_on": 0.02246562113368268,
+   "beta_on_ci95": [
+    0.0024980221247499464,
+    0.059739018416726276
+   ],
+   "beta_st": -0.00642089110882832,
+   "beta_st_ci95": [
+    -0.01185686094186876,
+    -0.0019653126999164042
+   ],
+   "intercept": 0.008273866278400129,
+   "S1_ratio": -0.2858096409006687,
+   "S1_ratio_ci95": [
+    -0.966523535976379,
+    -0.06963712989358385
+   ]
+  },
+  "G": {
+   "beta_on": 0.02093854571727892,
+   "beta_on_ci95": [
+    0.002695951055063761,
+    0.0563622008668002
+   ],
+   "beta_st": -0.004897920339610117,
+   "beta_st_ci95": [
+    -0.013226927454300543,
+    0.00385009691207856
+   ],
+   "intercept": 0.009549826700389324,
+   "S1_ratio": -0.2339188406751789,
+   "S1_ratio_ci95": [
+    -0.751092186121515,
+    0.48221360420550147
+   ]
+  },
+  "L": {
+   "beta_on": 0.02058635812974938,
+   "beta_on_ci95": [
+    0.0025849617887116418,
+    0.05632506301052998
+   ],
+   "beta_st": -0.004261957324307339,
+   "beta_st_ci95": [
+    -0.012921299627923648,
+    0.004992591048577383
+   ],
+   "intercept": 0.009464083986095693,
+   "S1_ratio": -0.20702823187304692,
+   "S1_ratio_ci95": [
+    -0.7488876409162466,
+    0.5812700455879862
+   ]
+  }
+ },
+ "E1_primary_instrument": "G (pilot primary)",
+ "E1_G_beta_on": 0.02093854571727892,
+ "E1_G_beta_on_ci95": [
+  0.002695951055063761,
+  0.0563622008668002
+ ],
+ "E1_observed_353_in_rows": 36.0,
+ "old_list_point_estimate_G_beta_on_reproduced": 0.012819375180002255,
+ "S3_diagnostics_not_decision_inputs": {
+  "events_with_any_353_in_rows": 12,
+  "loo_G_beta_on_min_max": [
+   0.014604955349165673,
+   0.03223970141442727
+  ],
+  "loo_G_beta_on_by_dropped_event": {
+   "539": 0.021397589089968826,
+   "546": 0.03223970141442727,
+   "618": 0.020919109255184858,
+   "677": 0.02092978557366617,
+   "687": 0.021607955389639045,
+   "698": 0.019647895830230147,
+   "766": 0.020831570675271086,
+   "788": 0.022560498620984352,
+   "836": 0.014604955349165673,
+   "844": 0.020901753644854002,
+   "873": 0.020191111312007865,
+   "887": 0.014743640478205061,
+   "897": 0.021018046175728642,
+   "941": 0.02396708261526051,
+   "948": 0.02084373496178521,
+   "972": 0.020932040337268427,
+   "1128": 0.02126799450575817,
+   "1231": 0.021699839212915868
+  },
+  "loo_events_whose_removal_moves_beta_on_most": [
+   546,
+   836,
+   887
+  ],
+  "per_event_observed_excess_G_onset3": [
+   {
+    "ev": 539.0,
+    "y": 1.0,
+    "ex": 0.618,
+    "on": 98236.5
+   },
+   {
+    "ev": 546.0,
+    "y": 1.0,
+    "ex": 0.577,
+    "on": 360257.25
+   },
+   {
+    "ev": 618.0,
+    "y": 1.0,
+    "ex": 0.716,
+    "on": 84314.25
+   },
+   {
+    "ev": 677.0,
+    "y": 0.0,
+    "ex": -0.009,
+    "on": 56.25
+   },
+   {
+    "ev": 687.0,
+    "y": 0.0,
+    "ex": -0.114,
+    "on": 152064.75
+   },
+   {
+    "ev": 698.0,
+    "y": 11.0,
+    "ex": 6.226,
+    "on": 382286.0
+   },
+   {
+    "ev": 766.0,
+    "y": 6.0,
+    "ex": 0.798,
+    "on": 82842.25
+   },
+   {
+    "ev": 788.0,
+    "y": 1.0,
+    "ex": -0.062,
+    "on": 162666.0
+   },
+   {
+    "ev": 836.0,
+    "y": 5.0,
+    "ex": 3.715,
+    "on": 138115.5
+   },
+   {
+    "ev": 844.0,
+    "y": 0.0,
+    "ex": -2.132,
+    "on": 60760.5
+   },
+   {
+    "ev": 873.0,
+    "y": 1.0,
+    "ex": 0.868,
+    "on": 82449.5
+   },
+   {
+    "ev": 887.0,
+    "y": 5.0,
+    "ex": 2.67,
+    "on": 302685.25
+   },
+   {
+    "ev": 897.0,
+    "y": 2.0,
+    "ex": 0.934,
+    "on": 6577.5
+   },
+   {
+    "ev": 941.0,
+    "y": 0.0,
+    "ex": -0.365,
+    "on": 266255.5
+   },
+   {
+    "ev": 948.0,
+    "y": 0.0,
+    "ex": -0.155,
+    "on": 20182.5
+   },
+   {
+    "ev": 972.0,
+    "y": 1.0,
+    "ex": 0.85,
+    "on": 114744.0
+   },
+   {
+    "ev": 1128.0,
+    "y": 1.0,
+    "ex": 0.105,
+    "on": 98454.0
+   },
+   {
+    "ev": 1231.0,
+    "y": 0.0,
+    "ex": -0.316,
+    "on": 213866.25
+   }
+  ],
+  "non_weather_if_advisories_Y_also_count": {
+   "n": 13,
+   "event_ids": [
+    539,
+    546,
+    618,
+    640,
+    677,
+    698,
+    788,
+    836,
+    844,
+    887,
+    897,
+    948,
+    1231
+   ],
+   "advisory_phenomena_flagging_the_warning_free_events": {
+    "WI": 2,
+    "WW": 2,
+    "CF": 1,
+    "FA": 1
+   }
+  }
+ },
+ "verdict": "CLAIM",
+ "secs": 4.6
+}

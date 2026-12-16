@@ -1,0 +1,40 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_lcheck",
+ "method": "L refit determinism across OpenMP thread counts on development rows only (training rows 2022-2023, the     instruments.py training filter otherwise unchanged); also the stand-in L model for the synthetic rehearsal.",
+ "training_rows": 4197350,
+ "check_rows_2024_06": 388800,
+ "cpu_count": 16,
+ "sklearn_default_n_threads": 4,
+ "fits": [
+  {
+   "n_threads": 16,
+   "n_iter": 81,
+   "secs": 28.1,
+   "bitwise_equal_train": true,
+   "bitwise_equal_2024_06": true,
+   "max_abs_diff_train": 0.0,
+   "max_abs_diff_2024_06": 0.0
+  },
+  {
+   "n_threads": 4,
+   "n_iter": 81,
+   "secs": 18.3,
+   "bitwise_equal_train": true,
+   "bitwise_equal_2024_06": true,
+   "max_abs_diff_train": 0.0,
+   "max_abs_diff_2024_06": 0.0
+  },
+  {
+   "n_threads": 16,
+   "n_iter": 81,
+   "secs": 46.0,
+   "bitwise_equal_train": true,
+   "bitwise_equal_2024_06": true,
+   "max_abs_diff_train": 0.0,
+   "max_abs_diff_2024_06": 0.0
+  }
+ ],
+ "thread_invariant": true,
+ "secs": 111.7
+}

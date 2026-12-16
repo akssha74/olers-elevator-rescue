@@ -1,0 +1,141 @@
+{
+ "label": "FROZEN before any unseal (Amendment A1.7). Thresholds set on the development block (2022-2024) in sample; scored once on B2 (2025) with the frozen staging rule.",
+ "definitions": {
+  "population": "county onsets of the frozen rule's scoring (outage windows of the primary selection, confirm.staging_table)",
+  "frozen_rule_E6": "staging-rule-frozen.json primary rule, E6 >= 1",
+  "a_customers_out_threshold": "stage if OUT0 >= tau (EAGLE-I customers out in the onset hour)",
+  "b_baseline_only": "stage if B6_c >= tau_b (frozen baseline rescues in k = 0..5 at the onset hour of week; 0 for counties without a frozen cmean)",
+  "c_stage_always": "stage at every county onset",
+  "metric": "onsets with >= 1 observed rescue in k = 0..5 captured by triggers; triggers per captured onset",
+  "adds_value_rule": "the frozen rule adds value beyond outage size only if captured(frozen) - captured(a) has an event-bootstrap lower 95% bound > 0; otherwise the operational rule reported is the customers-out threshold",
+  "threshold_rule": "tau = the n-th largest development value, n = the frozen rule's development trigger count"
+ },
+ "staging_rule_file": "experiments/derived/strengthen/staging-rule-frozen.json",
+ "staging_rule_sha256": "40db277bf9d1fd11b6c53d6a0beb447a2eb3ff915090ef41518e6ed4bcc5792c",
+ "development_onsets": 508,
+ "development_events": 147,
+ "development_trigger_count_frozen_rule": 96,
+ "seed": 20261431,
+ "thresholds": {
+  "a_customers_out_threshold": {
+   "tau": 44272.5,
+   "unit": "customers out in the onset hour",
+   "development_triggers": 96
+  },
+  "b_baseline_only": {
+   "tau": 0.1264020083065366,
+   "unit": "expected baseline rescues in k = 0..5",
+   "development_triggers": 96
+  },
+  "c_stage_always": {
+   "tau": null,
+   "development_triggers": 508
+  }
+ },
+ "development_performance_in_sample_EXPLORATORY_dev": {
+  "n_county_onsets": 508,
+  "n_events": 147,
+  "onsets_with_rescue_0_5h": 165,
+  "seed": 20261431,
+  "by_rule": {
+   "frozen_rule_E6": {
+    "triggers": 96,
+    "captured_onsets": 66,
+    "captured_share_of_onsets_with_rescue": {
+     "est": 0.4,
+     "ci95": [
+      0.32,
+      0.4848701298701298
+     ]
+    },
+    "triggers_per_captured_onset": {
+     "est": 1.4545454545454546,
+     "ci95": [
+      1.282325367647059,
+      1.701763717805151
+     ]
+    }
+   },
+   "a_customers_out_threshold": {
+    "triggers": 96,
+    "captured_onsets": 56,
+    "captured_share_of_onsets_with_rescue": {
+     "est": 0.3393939393939394,
+     "ci95": [
+      0.2648997673169859,
+      0.41614996589236347
+     ]
+    },
+    "triggers_per_captured_onset": {
+     "est": 1.7142857142857142,
+     "ci95": [
+      1.4477611940298507,
+      2.1778787878787873
+     ]
+    }
+   },
+   "b_baseline_only": {
+    "triggers": 96,
+    "captured_onsets": 72,
+    "captured_share_of_onsets_with_rescue": {
+     "est": 0.43636363636363634,
+     "ci95": [
+      0.3666428571428571,
+      0.5138140730509515
+     ]
+    },
+    "triggers_per_captured_onset": {
+     "est": 1.3333333333333333,
+     "ci95": [
+      1.1845833333333333,
+      1.5538513513513514
+     ]
+    }
+   },
+   "c_stage_always": {
+    "triggers": 508,
+    "captured_onsets": 165,
+    "captured_share_of_onsets_with_rescue": {
+     "est": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "triggers_per_captured_onset": {
+     "est": 3.0787878787878786,
+     "ci95": [
+      2.7318332003192336,
+      3.5508618727955397
+     ]
+    }
+   }
+  },
+  "paired_captured_difference_frozen_minus_comparator": {
+   "a_customers_out_threshold": {
+    "est": 10.0,
+    "ci95": [
+     -1.0,
+     21.0
+    ]
+   },
+   "b_baseline_only": {
+    "est": -6.0,
+    "ci95": [
+     -15.0,
+     3.0
+    ]
+   },
+   "c_stage_always": {
+    "est": -99.0,
+    "ci95": [
+     -129.0,
+     -72.0
+    ]
+   }
+  },
+  "frozen_rule_adds_value_beyond_outage_size": false,
+  "operational_rule_reported": "customers-out threshold (comparator a)"
+ },
+ "frozen_utc": "2026-09-30T01:22:41Z"
+}

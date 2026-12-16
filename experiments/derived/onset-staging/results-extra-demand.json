@@ -1,0 +1,2649 @@
+{
+  "label": "POST HOC, EXPLORATORY: development block only (2022-2024); research/onset-staging-model-plan.md Amendment 1",
+  "a_rare_on_normal_days": {
+    "primary_all_training_onsets": {
+      "n_onsets_subset": 163,
+      "onsets_with_rescue_subset": 27,
+      "descriptive_only": false,
+      "n_onsets": 163,
+      "n_events": 47,
+      "onsets_with_rescue": 27,
+      "metrics": {
+        "S0_customers_out": {
+          "roc_auc": {
+            "est": 0.5789760348583878,
+            "ci95": [
+              0.4329965173392048,
+              0.6869622961956521
+            ]
+          },
+          "average_precision": {
+            "est": 0.22464065683788403,
+            "ci95": [
+              0.10454756774281077,
+              0.3847104274227052
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 4,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.14814814814814814,
+                "ci95": [
+                  0.0,
+                  0.2222222222222222
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.0,
+                "ci95": [
+                  1.8,
+                  15.0
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 6,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.2222222222222222,
+                "ci95": [
+                  0.0625,
+                  0.38461538461538464
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.5,
+                "ci95": [
+                  3.0833333333333335,
+                  22.0
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 12,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.4444444444444444,
+                "ci95": [
+                  0.18735795454545456,
+                  0.6071428571428571
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.083333333333333,
+                "ci95": [
+                  2.592047930283224,
+                  13.708333333333332
+                ]
+              }
+            }
+          }
+        },
+        "S1_baseline_only": {
+          "roc_auc": {
+            "est": 0.6134259259259258,
+            "ci95": [
+              0.5222242025737162,
+              0.7275003306878307
+            ]
+          },
+          "average_precision": {
+            "est": 0.2749001321601172,
+            "ci95": [
+              0.14026893640296903,
+              0.3909462567052389
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 5,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.18518518518518517,
+                "ci95": [
+                  0.05263157894736842,
+                  0.3125
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.2,
+                "ci95": [
+                  1.8770833333333334,
+                  10.0
+                ]
+              },
+              "captured_minus_S0": 1
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 9,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.3333333333333333,
+                "ci95": [
+                  0.16666666666666666,
+                  0.5
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.6666666666666665,
+                "ci95": [
+                  2.5,
+                  8.5
+                ]
+              },
+              "captured_minus_S0": 3
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 11,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.4074074074074074,
+                "ci95": [
+                  0.266578947368421,
+                  0.6111559139784944
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.454545454545454,
+                "ci95": [
+                  3.1051315789473684,
+                  9.0
+                ]
+              },
+              "captured_minus_S0": -1
+            }
+          },
+          "auc_minus_S0": {
+            "est": 0.03444989106753804,
+            "ci95": [
+              -0.045938487787356284,
+              0.17566295923433353
+            ]
+          },
+          "adds_value_beyond_outage_size": null
+        },
+        "M1_logistic": {
+          "roc_auc": {
+            "est": 0.5743464052287581,
+            "ci95": [
+              0.47557939026776036,
+              0.6733391090252611
+            ]
+          },
+          "average_precision": {
+            "est": 0.20616005990366765,
+            "ci95": [
+              0.11559947196183992,
+              0.3280347346244594
+            ]
+          },
+          "brier": {
+            "est": 0.16003060380424547,
+            "ci95": [
+              0.12362299822382707,
+              0.19184661902097833
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.07325251118547482,
+            "ci95": [
+              0.008308626045299632,
+              0.1575093207251342
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 4,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.14814814814814814,
+                "ci95": [
+                  0.0,
+                  0.2400344827586205
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.0,
+                "ci95": [
+                  2.25,
+                  14.0
+                ]
+              },
+              "captured_minus_S0": 0
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 6,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.2222222222222222,
+                "ci95": [
+                  0.09090909090909091,
+                  0.375
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.5,
+                "ci95": [
+                  3.21984126984127,
+                  16.5
+                ]
+              },
+              "captured_minus_S0": 0
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 9,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.3333333333333333,
+                "ci95": [
+                  0.16,
+                  0.4666666666666667
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.444444444444445,
+                "ci95": [
+                  3.466666666666667,
+                  16.0
+                ]
+              },
+              "captured_minus_S0": -3
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.00462962962962965,
+            "ci95": [
+              -0.07811963877691999,
+              0.11167207139265951
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M2_gradient_boosting": {
+          "roc_auc": {
+            "est": 0.5078976034858387,
+            "ci95": [
+              0.37217193328944476,
+              0.6328321345899472
+            ]
+          },
+          "average_precision": {
+            "est": 0.17993565459205818,
+            "ci95": [
+              0.09420634159249225,
+              0.29833176746319523
+            ]
+          },
+          "brier": {
+            "est": 0.18536542058827638,
+            "ci95": [
+              0.1436186953474377,
+              0.2182432145874477
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.04727168389127112,
+            "ci95": [
+              -0.02342406286390557,
+              0.1354494360401259
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 4,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.14814814814814814,
+                "ci95": [
+                  0.047619047619047616,
+                  0.2857142857142857
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.0,
+                "ci95": [
+                  2.0500000000000007,
+                  14.0
+                ]
+              },
+              "captured_minus_S0": 0
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 6,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.2222222222222222,
+                "ci95": [
+                  0.09090909090909091,
+                  0.37048611111111046
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.5,
+                "ci95": [
+                  3.297142857142857,
+                  18.0
+                ]
+              },
+              "captured_minus_S0": 0
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 10,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.37037037037037035,
+                "ci95": [
+                  0.1764066496163683,
+                  0.5882352941176471
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.9,
+                "ci95": [
+                  2.8947368421052633,
+                  14.258333333333326
+                ]
+              },
+              "captured_minus_S0": -2
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.0710784313725491,
+            "ci95": [
+              -0.15760338598501086,
+              0.03826783666990037
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M3_random_forest": {
+          "roc_auc": {
+            "est": 0.5778867102396514,
+            "ci95": [
+              0.4520053744075053,
+              0.6896855322338828
+            ]
+          },
+          "average_precision": {
+            "est": 0.22067222380774165,
+            "ci95": [
+              0.11207436173230831,
+              0.36250568813081213
+            ]
+          },
+          "brier": {
+            "est": 0.1604042833414954,
+            "ci95": [
+              0.12873714831314248,
+              0.187370592400495
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.09818524563396175,
+            "ci95": [
+              0.035364871162261995,
+              0.17944892657752265
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 4,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.14814814814814814,
+                "ci95": [
+                  0.0,
+                  0.2400344827586205
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.0,
+                "ci95": [
+                  2.0,
+                  16.0
+                ]
+              },
+              "captured_minus_S0": 0
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 7,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.25925925925925924,
+                "ci95": [
+                  0.10526315789473684,
+                  0.39285714285714285
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.714285714285714,
+                "ci95": [
+                  2.923076923076923,
+                  15.637499999999932
+                ]
+              },
+              "captured_minus_S0": 1
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 10,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.37037037037037035,
+                "ci95": [
+                  0.14261904761904762,
+                  0.5429220779220775
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.9,
+                "ci95": [
+                  3.1175555555555556,
+                  16.54583333333331
+                ]
+              },
+              "captured_minus_S0": -2
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.0010893246187363426,
+            "ci95": [
+              -0.06238315879115469,
+              0.08372638800361198
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M4_neural_network": {
+          "roc_auc": {
+            "est": 0.551470588235294,
+            "ci95": [
+              0.4392400065235491,
+              0.6368057094218221
+            ]
+          },
+          "average_precision": {
+            "est": 0.20367977561969813,
+            "ci95": [
+              0.11436745246474758,
+              0.33651517927553715
+            ]
+          },
+          "brier": {
+            "est": 0.25065391353241784,
+            "ci95": [
+              0.19963169098726039,
+              0.3122617088865747
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.0761076814234325,
+            "ci95": [
+              -0.0055590821545526276,
+              0.1896923730504746
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 3,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.1111111111111111,
+                "ci95": [
+                  0.0,
+                  0.3125
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.333333333333333,
+                "ci95": [
+                  2.6,
+                  17.0
+                ]
+              },
+              "captured_minus_S0": -1
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 6,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.2222222222222222,
+                "ci95": [
+                  0.047619047619047616,
+                  0.3793513957307058
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.5,
+                "ci95": [
+                  2.888888888888889,
+                  24.0
+                ]
+              },
+              "captured_minus_S0": 0
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 10,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.37037037037037035,
+                "ci95": [
+                  0.1764066496163683,
+                  0.5
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.9,
+                "ci95": [
+                  3.092261904761905,
+                  14.5
+                ]
+              },
+              "captured_minus_S0": -2
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.027505446623093732,
+            "ci95": [
+              -0.11988596491228067,
+              0.0695800714964478
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        }
+      }
+    },
+    "primary_refit_on_subset": {
+      "n_training_onsets_subset": 238,
+      "training_onsets_with_rescue_subset": 59,
+      "n_onsets": 163,
+      "n_events": 47,
+      "onsets_with_rescue": 27,
+      "metrics": {
+        "S0_customers_out": {
+          "roc_auc": {
+            "est": 0.5789760348583878,
+            "ci95": [
+              0.45025853543171657,
+              0.6793749247486606
+            ]
+          },
+          "average_precision": {
+            "est": 0.22464065683788403,
+            "ci95": [
+              0.11165177778194066,
+              0.377697629786714
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 4,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.14814814814814814,
+                "ci95": [
+                  0.0,
+                  0.2222222222222222
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.0,
+                "ci95": [
+                  1.8888888888888888,
+                  16.0
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 6,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.2222222222222222,
+                "ci95": [
+                  0.062408088235294125,
+                  0.3889492753623185
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.5,
+                "ci95": [
+                  3.1875,
+                  19.0
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 12,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.4444444444444444,
+                "ci95": [
+                  0.21428571428571427,
+                  0.6
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.083333333333333,
+                "ci95": [
+                  2.625,
+                  11.67291666666667
+                ]
+              }
+            }
+          }
+        },
+        "S1_baseline_only": {
+          "roc_auc": {
+            "est": 0.6134259259259258,
+            "ci95": [
+              0.5225819613435343,
+              0.7315977580880737
+            ]
+          },
+          "average_precision": {
+            "est": 0.2749001321601172,
+            "ci95": [
+              0.14492593384029642,
+              0.3887957398320922
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 5,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.18518518518518517,
+                "ci95": [
+                  0.05555555555555555,
+                  0.3
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.2,
+                "ci95": [
+                  1.8333333333333333,
+                  11.0
+                ]
+              },
+              "captured_minus_S0": 1
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 9,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.3333333333333333,
+                "ci95": [
+                  0.18181818181818182,
+                  0.5185555555555553
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.6666666666666665,
+                "ci95": [
+                  2.5,
+                  8.0
+                ]
+              },
+              "captured_minus_S0": 3
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 11,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.4074074074074074,
+                "ci95": [
+                  0.25806451612903225,
+                  0.6191964285714278
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.454545454545454,
+                "ci95": [
+                  3.0712053571428575,
+                  8.5
+                ]
+              },
+              "captured_minus_S0": -1
+            }
+          },
+          "auc_minus_S0": {
+            "est": 0.03444989106753804,
+            "ci95": [
+              -0.04271291852856389,
+              0.16479617452914336
+            ]
+          },
+          "adds_value_beyond_outage_size": null
+        },
+        "M1_logistic": {
+          "roc_auc": {
+            "est": 0.5476579520697168,
+            "ci95": [
+              0.4570439419402848,
+              0.6410144932935916
+            ]
+          },
+          "average_precision": {
+            "est": 0.18123460899572508,
+            "ci95": [
+              0.10832350686597703,
+              0.2734613140487622
+            ]
+          },
+          "brier": {
+            "est": 0.16831159177117516,
+            "ci95": [
+              0.12937377368603295,
+              0.2027708743209515
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.0728720757516689,
+            "ci95": [
+              0.007025504391626216,
+              0.15279696203888152
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 2,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.07407407407407407,
+                "ci95": [
+                  0.0,
+                  0.2
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 8.0,
+                "ci95": [
+                  3.5125,
+                  19.0
+                ]
+              },
+              "captured_minus_S0": -2
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 6,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.2222222222222222,
+                "ci95": [
+                  0.058823529411764705,
+                  0.34615384615384615
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.5,
+                "ci95": [
+                  3.1836647727272727,
+                  23.0
+                ]
+              },
+              "captured_minus_S0": 0
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 9,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.3333333333333333,
+                "ci95": [
+                  0.1362878787878788,
+                  0.4666666666666667
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.444444444444445,
+                "ci95": [
+                  3.28,
+                  17.0
+                ]
+              },
+              "captured_minus_S0": -3
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.03131808278867099,
+            "ci95": [
+              -0.11860301635991832,
+              0.0769555770159341
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M2_gradient_boosting": {
+          "roc_auc": {
+            "est": 0.48284313725490197,
+            "ci95": [
+              0.3672232531619324,
+              0.5889955878176283
+            ]
+          },
+          "average_precision": {
+            "est": 0.20300437846250122,
+            "ci95": [
+              0.10216370308951828,
+              0.3077594054626344
+            ]
+          },
+          "brier": {
+            "est": 0.19071404581393242,
+            "ci95": [
+              0.1507459027482407,
+              0.22673940497867265
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.044481763500638205,
+            "ci95": [
+              -0.031862218095149226,
+              0.13307568060566474
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 2,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.07407407407407407,
+                "ci95": [
+                  0.0,
+                  0.17397698209718634
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 8.0,
+                "ci95": [
+                  2.8,
+                  22.0
+                ]
+              },
+              "captured_minus_S0": -2
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 4,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.14814814814814814,
+                "ci95": [
+                  0.041666666666666664,
+                  0.32142857142857145
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 8.25,
+                "ci95": [
+                  4.285714285714286,
+                  28.674999999999955
+                ]
+              },
+              "captured_minus_S0": -2
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 5,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.18518518518518517,
+                "ci95": [
+                  0.07692307692307693,
+                  0.3333333333333333
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 9.8,
+                "ci95": [
+                  5.333333333333333,
+                  26.112499999999955
+                ]
+              },
+              "captured_minus_S0": -7
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.09613289760348581,
+            "ci95": [
+              -0.18345356337364915,
+              0.022764579881480066
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M3_random_forest": {
+          "roc_auc": {
+            "est": 0.5522875816993464,
+            "ci95": [
+              0.4353727810650888,
+              0.6632731686861524
+            ]
+          },
+          "average_precision": {
+            "est": 0.21887774064076929,
+            "ci95": [
+              0.11348270034262756,
+              0.3530209213412008
+            ]
+          },
+          "brier": {
+            "est": 0.1533643523197415,
+            "ci95": [
+              0.11889377112549435,
+              0.18405092585267233
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.07777450275511802,
+            "ci95": [
+              0.014550937943886384,
+              0.14963381672549675
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 3,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.1111111111111111,
+                "ci95": [
+                  0.0,
+                  0.21052631578947367
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.333333333333333,
+                "ci95": [
+                  2.375,
+                  18.0
+                ]
+              },
+              "captured_minus_S0": -1
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 5,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.18518518518518517,
+                "ci95": [
+                  0.058823529411764705,
+                  0.2857142857142857
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 6.6,
+                "ci95": [
+                  4.0,
+                  23.0
+                ]
+              },
+              "captured_minus_S0": -1
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 11,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.4074074074074074,
+                "ci95": [
+                  0.21428571428571427,
+                  0.5789898132427842
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.454545454545454,
+                "ci95": [
+                  2.8947368421052633,
+                  10.524999999999977
+                ]
+              },
+              "captured_minus_S0": -1
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.026688453159041337,
+            "ci95": [
+              -0.10284326478260501,
+              0.06657087091129349
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M4_neural_network": {
+          "roc_auc": {
+            "est": 0.5803376906318083,
+            "ci95": [
+              0.4622752010639125,
+              0.6946131545720361
+            ]
+          },
+          "average_precision": {
+            "est": 0.26262292494989886,
+            "ci95": [
+              0.14101208834811652,
+              0.4082964741322195
+            ]
+          },
+          "brier": {
+            "est": 0.22318161647354995,
+            "ci95": [
+              0.17181540288176828,
+              0.2754931284486146
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.08635790180425507,
+            "ci95": [
+              -0.003999333083299588,
+              0.20127177286892606
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 16,
+              "captured_onsets": 4,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.14814814814814814,
+                "ci95": [
+                  0.038461538461538464,
+                  0.3333333333333333
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.0,
+                "ci95": [
+                  2.1700757575757574,
+                  10.0
+                ]
+              },
+              "captured_minus_S0": 0
+            },
+            "20pct": {
+              "stagings": 33,
+              "captured_onsets": 8,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.2962962962962963,
+                "ci95": [
+                  0.09991935483870969,
+                  0.5238095238095238
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.125,
+                "ci95": [
+                  2.466666666666667,
+                  13.5
+                ]
+              },
+              "captured_minus_S0": 2
+            },
+            "30pct": {
+              "stagings": 49,
+              "captured_onsets": 10,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.37037037037037035,
+                "ci95": [
+                  0.17851890756302521,
+                  0.5833333333333334
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.9,
+                "ci95": [
+                  3.0,
+                  13.333333333333334
+                ]
+              },
+              "captured_minus_S0": -2
+            }
+          },
+          "auc_minus_S0": {
+            "est": 0.0013616557734205115,
+            "ci95": [
+              -0.07684561247894488,
+              0.10300070696359138
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        }
+      }
+    },
+    "leave_one_year_out": {
+      "n_onsets_subset": 397,
+      "onsets_with_rescue_subset": 86,
+      "descriptive_only": false,
+      "n_onsets": 397,
+      "n_events": 129,
+      "onsets_with_rescue": 86,
+      "metrics": {
+        "S0_customers_out": {
+          "roc_auc": {
+            "est": 0.5990428475286025,
+            "ci95": [
+              0.5287866559320913,
+              0.6683501109840739
+            ]
+          },
+          "average_precision": {
+            "est": 0.293944697643711,
+            "ci95": [
+              0.22327228272391667,
+              0.3928616768155954
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 40,
+              "captured_onsets": 14,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.16279069767441862,
+                "ci95": [
+                  0.09300536672629696,
+                  0.23684210526315788
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 2.857142857142857,
+                "ci95": [
+                  2.0,
+                  4.8
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 79,
+              "captured_onsets": 23,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.26744186046511625,
+                "ci95": [
+                  0.17389855072463767,
+                  0.36366310160427795
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.4347826086956523,
+                "ci95": [
+                  2.516810344827586,
+                  5.30937499999999
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 119,
+              "captured_onsets": 32,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.37209302325581395,
+                "ci95": [
+                  0.26595408025855105,
+                  0.4788732394366197
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.71875,
+                "ci95": [
+                  2.877871754523997,
+                  5.4
+                ]
+              }
+            }
+          }
+        },
+        "S1_baseline_only": {
+          "roc_auc": {
+            "est": 0.6755215733193749,
+            "ci95": [
+              0.6174277128312766,
+              0.7384769529455512
+            ]
+          },
+          "average_precision": {
+            "est": 0.3618573127593149,
+            "ci95": [
+              0.2817830263481451,
+              0.459788551425108
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 40,
+              "captured_onsets": 16,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.18604651162790697,
+                "ci95": [
+                  0.1095890410958904,
+                  0.26473380491437065
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 2.5,
+                "ci95": [
+                  1.7332692307692308,
+                  4.25
+                ]
+              },
+              "captured_minus_S0": 2
+            },
+            "20pct": {
+              "stagings": 79,
+              "captured_onsets": 28,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.32558139534883723,
+                "ci95": [
+                  0.22784810126582278,
+                  0.42857142857142855
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 2.8214285714285716,
+                "ci95": [
+                  2.162140366172624,
+                  4.08705533596838
+                ]
+              },
+              "captured_minus_S0": 5
+            },
+            "30pct": {
+              "stagings": 119,
+              "captured_onsets": 41,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.47674418604651164,
+                "ci95": [
+                  0.379746835443038,
+                  0.5810948703805845
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 2.902439024390244,
+                "ci95": [
+                  2.347653162055336,
+                  3.7333333333333334
+                ]
+              },
+              "captured_minus_S0": 9
+            }
+          },
+          "auc_minus_S0": {
+            "est": 0.07647872579077242,
+            "ci95": [
+              -0.002932241574755206,
+              0.16213249532875104
+            ]
+          },
+          "adds_value_beyond_outage_size": null
+        },
+        "M1_logistic": {
+          "roc_auc": {
+            "est": 0.6154939056307485,
+            "ci95": [
+              0.5546553889700019,
+              0.678215399264204
+            ]
+          },
+          "average_precision": {
+            "est": 0.26514023330795444,
+            "ci95": [
+              0.208680398113791,
+              0.34041989099954023
+            ]
+          },
+          "brier": {
+            "est": 0.17636495746027425,
+            "ci95": [
+              0.1537216441332125,
+              0.2007120569554572
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": -0.0007863064448223878,
+            "ci95": [
+              -0.04336952612091932,
+              0.0409595220833862
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 40,
+              "captured_onsets": 8,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.09302325581395349,
+                "ci95": [
+                  0.036585365853658534,
+                  0.15730337078651685
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.0,
+                "ci95": [
+                  3.0767857142857147,
+                  12.0
+                ]
+              },
+              "captured_minus_S0": -6
+            },
+            "20pct": {
+              "stagings": 79,
+              "captured_onsets": 18,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.20930232558139536,
+                "ci95": [
+                  0.12,
+                  0.29825700615174294
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.388888888888889,
+                "ci95": [
+                  3.0868659420289855,
+                  7.818881118881115
+                ]
+              },
+              "captured_minus_S0": -5
+            },
+            "30pct": {
+              "stagings": 119,
+              "captured_onsets": 38,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.4418604651162791,
+                "ci95": [
+                  0.3291052540315588,
+                  0.5593298087389208
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.1315789473684212,
+                "ci95": [
+                  2.4443333333333337,
+                  4.400185185185184
+                ]
+              },
+              "captured_minus_S0": 6
+            }
+          },
+          "auc_minus_S0": {
+            "est": 0.016451058102145977,
+            "ci95": [
+              -0.06670017400899751,
+              0.10631259469234201
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M2_gradient_boosting": {
+          "roc_auc": {
+            "est": 0.5587377551783445,
+            "ci95": [
+              0.4921712748233074,
+              0.6276839331405684
+            ]
+          },
+          "average_precision": {
+            "est": 0.24400991732929475,
+            "ci95": [
+              0.19232975241249817,
+              0.3249755195505588
+            ]
+          },
+          "brier": {
+            "est": 0.20363093693814954,
+            "ci95": [
+              0.1780588098863682,
+              0.22819606399023667
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": -0.006034615109070662,
+            "ci95": [
+              -0.05203218466668486,
+              0.0417961261482979
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 40,
+              "captured_onsets": 10,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.11627906976744186,
+                "ci95": [
+                  0.061524390243902445,
+                  0.1758403361344537
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.0,
+                "ci95": [
+                  2.636079545454545,
+                  7.75
+                ]
+              },
+              "captured_minus_S0": -4
+            },
+            "20pct": {
+              "stagings": 79,
+              "captured_onsets": 20,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.23255813953488372,
+                "ci95": [
+                  0.15294117647058825,
+                  0.31915632387706855
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.95,
+                "ci95": [
+                  2.861945812807882,
+                  6.076923076923077
+                ]
+              },
+              "captured_minus_S0": -3
+            },
+            "30pct": {
+              "stagings": 119,
+              "captured_onsets": 29,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.3372093023255814,
+                "ci95": [
+                  0.23749033505154638,
+                  0.4456554478784704
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.103448275862069,
+                "ci95": [
+                  3.0554166666666664,
+                  5.904761904761905
+                ]
+              },
+              "captured_minus_S0": -3
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.04030509235025803,
+            "ci95": [
+              -0.1254093233932852,
+              0.046423381835398264
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M3_random_forest": {
+          "roc_auc": {
+            "est": 0.5850968369101922,
+            "ci95": [
+              0.5215656464754973,
+              0.6486188762259211
+            ]
+          },
+          "average_precision": {
+            "est": 0.2622434524002579,
+            "ci95": [
+              0.20210590395308564,
+              0.34328825582919725
+            ]
+          },
+          "brier": {
+            "est": 0.17667556018457103,
+            "ci95": [
+              0.15675577151296288,
+              0.19711659250811497
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": 0.018833116533434974,
+            "ci95": [
+              -0.024123328139459995,
+              0.06307846851373429
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 40,
+              "captured_onsets": 8,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.09302325581395349,
+                "ci95": [
+                  0.03225806451612903,
+                  0.15384615384615385
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 5.0,
+                "ci95": [
+                  3.0,
+                  13.699999999999969
+                ]
+              },
+              "captured_minus_S0": -6
+            },
+            "20pct": {
+              "stagings": 79,
+              "captured_onsets": 21,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.2441860465116279,
+                "ci95": [
+                  0.1645526270157794,
+                  0.32384681583476743
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.761904761904762,
+                "ci95": [
+                  2.7595185185185183,
+                  5.770833333333324
+                ]
+              },
+              "captured_minus_S0": -2
+            },
+            "30pct": {
+              "stagings": 119,
+              "captured_onsets": 34,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.3953488372093023,
+                "ci95": [
+                  0.29628325508607195,
+                  0.48837869978858345
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 3.5,
+                "ci95": [
+                  2.680741551939925,
+                  4.931508620689653
+                ]
+              },
+              "captured_minus_S0": 2
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.013946010618410276,
+            "ci95": [
+              -0.07973740936959603,
+              0.05048829298989867
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M4_neural_network": {
+          "roc_auc": {
+            "est": 0.5622149106408434,
+            "ci95": [
+              0.5045369766643788,
+              0.6145340223037539
+            ]
+          },
+          "average_precision": {
+            "est": 0.24807200629365989,
+            "ci95": [
+              0.19205416968870956,
+              0.3253290138571179
+            ]
+          },
+          "brier": {
+            "est": 0.24891148370931201,
+            "ci95": [
+              0.21744695828285118,
+              0.28039350149570375
+            ]
+          },
+          "mean_predicted_minus_observed": {
+            "est": -0.01655700354672493,
+            "ci95": [
+              -0.07774146364442701,
+              0.04553504855294145
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 40,
+              "captured_onsets": 10,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.11627906976744186,
+                "ci95": [
+                  0.053763440860215055,
+                  0.1848022187359927
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.0,
+                "ci95": [
+                  2.5384615384615383,
+                  8.25
+                ]
+              },
+              "captured_minus_S0": -4
+            },
+            "20pct": {
+              "stagings": 79,
+              "captured_onsets": 19,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.22093023255813954,
+                "ci95": [
+                  0.13843750000000002,
+                  0.310823559408465
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.157894736842105,
+                "ci95": [
+                  3.0,
+                  6.666666666666667
+                ]
+              },
+              "captured_minus_S0": -4
+            },
+            "30pct": {
+              "stagings": 119,
+              "captured_onsets": 28,
+              "captured_share_of_onsets_with_rescue": {
+                "est": 0.32558139534883723,
+                "ci95": [
+                  0.23527113970588234,
+                  0.4200072463768115
+                ]
+              },
+              "stagings_per_captured_onset": {
+                "est": 4.25,
+                "ci95": [
+                  3.23903452685422,
+                  6.176746323529411
+                ]
+              },
+              "captured_minus_S0": -4
+            }
+          },
+          "auc_minus_S0": {
+            "est": -0.036827936887759094,
+            "ci95": [
+              -0.11514572408619378,
+              0.03771664034430016
+            ]
+          },
+          "adds_value_beyond_outage_size": false
+        }
+      }
+    },
+    "rare_threshold_B6": 0.1054
+  },
+  "b_rescues_above_normal": {
+    "primary_train_2022_2023_test_2024": {
+      "n_onsets": 201,
+      "n_events": 54,
+      "observed_rescues_0_5h": 150.0,
+      "expected_normal_B6": 16.890400474057778,
+      "total_excess": 133.10959952594223,
+      "metrics": {
+        "S0_customers_out": {
+          "spearman_with_excess": {
+            "est": -0.1167696172602335,
+            "ci95": [
+              -0.3364072810292597,
+              0.057957713612919
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 20,
+              "excess_captured": {
+                "est": 60.162790336615146,
+                "ci95": [
+                  16.262494606944724,
+                  116.32033647945755
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.4519793504817043,
+                "ci95": [
+                  0.17473135014548388,
+                  0.705190296718731
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 40,
+              "excess_captured": {
+                "est": 75.84411958636402,
+                "ci95": [
+                  28.123910103849685,
+                  136.46663057809002
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.5697870015121071,
+                "ci95": [
+                  0.3526502210089937,
+                  0.7743728263295824
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 60,
+              "excess_captured": {
+                "est": 94.30452577388962,
+                "ci95": [
+                  40.25149372682641,
+                  159.69446111043567
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.7084727631196145,
+                "ci95": [
+                  0.5191142034410193,
+                  0.8594830749697798
+                ]
+              }
+            }
+          }
+        },
+        "S1_baseline_only": {
+          "spearman_with_excess": {
+            "est": -0.23676970473243258,
+            "ci95": [
+              -0.4218567740212057,
+              -0.061655614025438434
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 20,
+              "excess_captured": {
+                "est": 82.19055644329478,
+                "ci95": [
+                  33.75699535846682,
+                  142.12065459130184
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.617465282263706,
+                "ci95": [
+                  0.39138267018195927,
+                  0.8148096574592445
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 22.027766106679636,
+                "ci95": [
+                  2.5474191862013496,
+                  47.56579267441856
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 40,
+              "excess_captured": {
+                "est": 97.44170017272415,
+                "ci95": [
+                  45.93101306958962,
+                  161.45979065712785
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.7320411188956615,
+                "ci95": [
+                  0.5904389453672751,
+                  0.8711584829653752
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 21.597580586360138,
+                "ci95": [
+                  2.5437004139524633,
+                  46.812454179958785
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 60,
+              "excess_captured": {
+                "est": 103.12772786540144,
+                "ci95": [
+                  51.064487898074894,
+                  167.78722895170714
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.77475800567864,
+                "ci95": [
+                  0.6465033582543511,
+                  0.9030442385209577
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 8.823202091511817,
+                "ci95": [
+                  -4.262306494669214,
+                  22.072518179945565
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": null
+        },
+        "M1_ridge": {
+          "spearman_with_excess": {
+            "est": -0.2058445396778484,
+            "ci95": [
+              -0.38143671889944347,
+              -0.06014098940709206
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 20,
+              "excess_captured": {
+                "est": 76.36789692037806,
+                "ci95": [
+                  29.62348819699614,
+                  133.29030953171787
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.5737219343485023,
+                "ci95": [
+                  0.3438724458645261,
+                  0.7837604216851114
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 16.205106583762912,
+                "ci95": [
+                  -2.14129382979987,
+                  40.88075964591214
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 40,
+              "excess_captured": {
+                "est": 89.59043571268829,
+                "ci95": [
+                  39.21903213381914,
+                  149.86425537624507
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.6730576609933205,
+                "ci95": [
+                  0.4994883491382822,
+                  0.8319040195740003
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 13.746316126324274,
+                "ci95": [
+                  -7.4337959534503515,
+                  39.940136460226825
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 60,
+              "excess_captured": {
+                "est": 99.33122827572434,
+                "ci95": [
+                  46.90297824520508,
+                  163.13645278616158
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.7462363993993184,
+                "ci95": [
+                  0.6113051847204264,
+                  0.8809985349323611
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 5.02670250183472,
+                "ci95": [
+                  -8.071006018692158,
+                  17.849660697142763
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M2_gradient_boosting": {
+          "spearman_with_excess": {
+            "est": -0.16076991281217676,
+            "ci95": [
+              -0.32724744597239735,
+              0.016285491844916296
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 20,
+              "excess_captured": {
+                "est": 47.750900923520945,
+                "ci95": [
+                  15.932344263833677,
+                  86.42462113851823
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.3587337133729006,
+                "ci95": [
+                  0.1747827322198492,
+                  0.5817204644355511
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -12.411889413094201,
+                "ci95": [
+                  -65.1197577510146,
+                  28.623314358181997
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 40,
+              "excess_captured": {
+                "est": 79.66934649570581,
+                "ci95": [
+                  30.264287752462838,
+                  141.60355249387774
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.5985244248306731,
+                "ci95": [
+                  0.3891707649038859,
+                  0.7895268120174755
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 3.8252269093417937,
+                "ci95": [
+                  -20.39403518355816,
+                  31.54538558157621
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 60,
+              "excess_captured": {
+                "est": 95.13485213293109,
+                "ci95": [
+                  43.13346979195705,
+                  160.22977192547114
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.7147106780558671,
+                "ci95": [
+                  0.5520788377126857,
+                  0.857517759277687
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 0.8303263590414645,
+                "ci95": [
+                  -5.591316572002042,
+                  7.544518484555831
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M3_random_forest": {
+          "spearman_with_excess": {
+            "est": -0.2312708733559923,
+            "ci95": [
+              -0.41618762306044194,
+              -0.04927016371774071
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 20,
+              "excess_captured": {
+                "est": 72.18296533119616,
+                "ci95": [
+                  25.268036620441627,
+                  131.76256226915712
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.5422821914292376,
+                "ci95": [
+                  0.30151449802881314,
+                  0.7621286113660138
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 12.020174994581012,
+                "ci95": [
+                  -14.724062530426506,
+                  41.10425644448234
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 40,
+              "excess_captured": {
+                "est": 86.77941603850152,
+                "ci95": [
+                  37.59708403464525,
+                  147.4523349136625
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.6519395772172597,
+                "ci95": [
+                  0.44913943507793674,
+                  0.8390690287307514
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 10.935296452137507,
+                "ci95": [
+                  -6.651075471732185,
+                  35.3061400377042
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 60,
+              "excess_captured": {
+                "est": 95.75869387909572,
+                "ci95": [
+                  42.286214780839494,
+                  161.85329350639847
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.7193973554133708,
+                "ci95": [
+                  0.5533962628962793,
+                  0.8605479020267903
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 1.4541681052060937,
+                "ci95": [
+                  -4.481900949644229,
+                  8.050651162504064
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M4_neural_network": {
+          "spearman_with_excess": {
+            "est": -0.07989507906014481,
+            "ci95": [
+              -0.27289300550056095,
+              0.07384276430074492
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 20,
+              "excess_captured": {
+                "est": 46.19498994774261,
+                "ci95": [
+                  14.405223227146392,
+                  86.18055310285126
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.34704476696092457,
+                "ci95": [
+                  0.13286940095463443,
+                  0.6300872172884568
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -13.967800388872533,
+                "ci95": [
+                  -67.51852254434492,
+                  30.265722150024153
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 40,
+              "excess_captured": {
+                "est": 58.491699680628514,
+                "ci95": [
+                  22.668740530020965,
+                  103.28109206067892
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.43942510449239874,
+                "ci95": [
+                  0.22261429594698132,
+                  0.718934569611993
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -17.352419905735502,
+                "ci95": [
+                  -68.23465222839037,
+                  23.19728353688872
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 60,
+              "excess_captured": {
+                "est": 82.57521764872922,
+                "ci95": [
+                  32.65807945535922,
+                  143.61734672993262
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.620355090412813,
+                "ci95": [
+                  0.3862042261054294,
+                  0.8589051812844032
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -11.7293081251604,
+                "ci95": [
+                  -32.948380341586805,
+                  5.461499434397454
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": false
+        }
+      }
+    },
+    "leave_one_year_out": {
+      "n_onsets": 508,
+      "n_events": 147,
+      "observed_rescues_0_5h": 364.0,
+      "expected_normal_B6": 45.96932911800704,
+      "total_excess": 318.03067088199293,
+      "metrics": {
+        "S0_customers_out": {
+          "spearman_with_excess": {
+            "est": 0.054928357425639576,
+            "ci95": [
+              -0.063496300654296,
+              0.15469561366252874
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 51,
+              "excess_captured": {
+                "est": 96.09027591357633,
+                "ci95": [
+                  49.46711586841917,
+                  161.6203408885235
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.3021415376293413,
+                "ci95": [
+                  0.17014615495902102,
+                  0.4474131561174097
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 102,
+              "excess_captured": {
+                "est": 143.46251163758203,
+                "ci95": [
+                  90.4357473589953,
+                  215.2895763314639
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.451096465758218,
+                "ci95": [
+                  0.332033283829909,
+                  0.577104138148474
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 152,
+              "excess_captured": {
+                "est": 201.23031758801,
+                "ci95": [
+                  131.95510108730156,
+                  285.76383298511814
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.6327387136276477,
+                "ci95": [
+                  0.5291419630250138,
+                  0.7320522792878561
+                ]
+              }
+            }
+          }
+        },
+        "S1_baseline_only": {
+          "spearman_with_excess": {
+            "est": -0.03123436379578187,
+            "ci95": [
+              -0.14470782285285488,
+              0.07826805211561087
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 51,
+              "excess_captured": {
+                "est": 146.54629587956697,
+                "ci95": [
+                  87.92727300143748,
+                  227.27572321135816
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.46079296526071156,
+                "ci95": [
+                  0.3430031232783702,
+                  0.5736569461082736
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 50.456019965990635,
+                "ci95": [
+                  11.868660400333898,
+                  98.38391834264878
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 102,
+              "excess_captured": {
+                "est": 187.74206176228682,
+                "ci95": [
+                  123.17208644810157,
+                  271.5100185228496
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.5903269053944472,
+                "ci95": [
+                  0.4827132376145499,
+                  0.6866525419725898
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 44.2795501247048,
+                "ci95": [
+                  7.0676419240854225,
+                  86.03287145909289
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 152,
+              "excess_captured": {
+                "est": 222.44172480776712,
+                "ci95": [
+                  152.21429917756498,
+                  311.20907689227795
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.6994348192608925,
+                "ci95": [
+                  0.615720373152424,
+                  0.7762773591308922
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 21.21140721975712,
+                "ci95": [
+                  -2.436250984012427,
+                  45.051538465418886
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": null
+        },
+        "M1_ridge": {
+          "spearman_with_excess": {
+            "est": 0.009408616514549521,
+            "ci95": [
+              -0.09862763682496502,
+              0.10761975735118526
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 51,
+              "excess_captured": {
+                "est": 132.57553521605706,
+                "ci95": [
+                  77.8676231242458,
+                  204.85499486278698
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.4168639925463351,
+                "ci95": [
+                  0.2891565885077595,
+                  0.5450077478855065
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 36.48525930248073,
+                "ci95": [
+                  -6.892988943749065,
+                  83.36609363621001
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 102,
+              "excess_captured": {
+                "est": 188.62110385299033,
+                "ci95": [
+                  121.37935343454669,
+                  274.0661455353356
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.5930909221110289,
+                "ci95": [
+                  0.4843690774199144,
+                  0.690953424367404
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 45.158592215408305,
+                "ci95": [
+                  7.594283592141888,
+                  87.7102511881871
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 152,
+              "excess_captured": {
+                "est": 210.2943412018771,
+                "ci95": [
+                  141.07275381547342,
+                  298.37089792032606
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.6612391836883807,
+                "ci95": [
+                  0.5625654730631653,
+                  0.7502906862823548
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 9.064023613867107,
+                "ci95": [
+                  -12.090771209582892,
+                  31.27632192897301
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": true
+        },
+        "M2_gradient_boosting": {
+          "spearman_with_excess": {
+            "est": -0.027877326326681783,
+            "ci95": [
+              -0.13013318038915986,
+              0.07991053816108773
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 51,
+              "excess_captured": {
+                "est": 92.91906548931036,
+                "ci95": [
+                  53.69937422813941,
+                  141.65908981153254
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.29217013953911536,
+                "ci95": [
+                  0.19468446959624622,
+                  0.39492071651364086
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -3.171210424265979,
+                "ci95": [
+                  -65.3035444326721,
+                  44.52184732150531
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 102,
+              "excess_captured": {
+                "est": 152.5527905465508,
+                "ci95": [
+                  95.49567540090106,
+                  229.0160965774665
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.47967949167756957,
+                "ci95": [
+                  0.36568517489909164,
+                  0.5923776861118187
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 9.09027890896877,
+                "ci95": [
+                  -26.811422741616934,
+                  50.81524553518306
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 152,
+              "excess_captured": {
+                "est": 196.47336073508802,
+                "ci95": [
+                  130.44220355124946,
+                  279.855061429068
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.6177811724580192,
+                "ci95": [
+                  0.5204262011515608,
+                  0.7125987525864765
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -4.756956852921974,
+                "ci95": [
+                  -32.75786762018659,
+                  21.495945210084564
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": false
+        },
+        "M3_random_forest": {
+          "spearman_with_excess": {
+            "est": -0.03157908684033773,
+            "ci95": [
+              -0.14589195736302743,
+              0.07989355643684348
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 51,
+              "excess_captured": {
+                "est": 122.80763563454553,
+                "ci95": [
+                  69.4314106038688,
+                  196.2615620631551
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.38615028951127167,
+                "ci95": [
+                  0.2675861355558174,
+                  0.5115804262790853
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 26.7173597209692,
+                "ci95": [
+                  -6.903708884986631,
+                  61.764408773940076
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 102,
+              "excess_captured": {
+                "est": 181.85642000362108,
+                "ci95": [
+                  119.07177745834734,
+                  263.9714585399373
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.5718203829186649,
+                "ci95": [
+                  0.45969720372004563,
+                  0.6781237987276806
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 38.39390836603906,
+                "ci95": [
+                  3.686208786784245,
+                  79.38452050559953
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 152,
+              "excess_captured": {
+                "est": 209.79778468367834,
+                "ci95": [
+                  141.323753359823,
+                  293.14095302595723
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.659677835794413,
+                "ci95": [
+                  0.5644221656371675,
+                  0.7489285975927497
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": 8.567467095668349,
+                "ci95": [
+                  -6.353209889300463,
+                  24.081183618220642
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": true
+        },
+        "M4_neural_network": {
+          "spearman_with_excess": {
+            "est": 0.13749504075261615,
+            "ci95": [
+              0.03428598699533475,
+              0.2270171695065965
+            ]
+          },
+          "budgets": {
+            "10pct": {
+              "stagings": 51,
+              "excess_captured": {
+                "est": 92.94870613667277,
+                "ci95": [
+                  52.66027140179158,
+                  140.59845917678197
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.2922633401328827,
+                "ci95": [
+                  0.18448819458871418,
+                  0.4083837381115935
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -3.141569776903566,
+                "ci95": [
+                  -65.60389079465678,
+                  47.4410303593159
+                ]
+              }
+            },
+            "20pct": {
+              "stagings": 102,
+              "excess_captured": {
+                "est": 140.98359560349854,
+                "ci95": [
+                  89.39720177695169,
+                  200.9758526751604
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.44330188409976123,
+                "ci95": [
+                  0.32108884074527283,
+                  0.5633004778525251
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -2.4789160340834826,
+                "ci95": [
+                  -67.63584955667531,
+                  49.76404473100382
+                ]
+              }
+            },
+            "30pct": {
+              "stagings": 152,
+              "excess_captured": {
+                "est": 173.85381731666038,
+                "ci95": [
+                  116.25790106149482,
+                  240.17360142219573
+                ]
+              },
+              "share_of_total_excess": {
+                "est": 0.5466573926172353,
+                "ci95": [
+                  0.4156286530105007,
+                  0.6717877092438609
+                ]
+              },
+              "excess_captured_minus_S0": {
+                "est": -27.376500271349613,
+                "ci95": [
+                  -90.41945856341323,
+                  19.624628247636494
+                ]
+              }
+            }
+          },
+          "adds_value_beyond_outage_size": false
+        }
+      }
+    }
+  },
+  "runtime_secs": 66.1
+}

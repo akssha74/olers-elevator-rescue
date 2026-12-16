@@ -1,0 +1,40 @@
+{
+ "label": "Amendment A2.2 offset shift: A1.8 main-arm (in-sample) null mean of the primary estimate, per 100,000 customers out, by event count (development data only)",
+ "source": "experiments/derived/confirm/a1_8-calibration.json",
+ "source_sha256": "f03bce1ffec0f8f9ab8fdfaecd92707ca1628fe3fb7540a816a71af25a1f8e7a",
+ "null_mean_by_events": {
+  "46": 0.187,
+  "47": 0.192,
+  "90": 0.189,
+  "136": 0.183,
+  "137": 0.187,
+  "147": 0.18
+ },
+ "null_mean_by_events_unrounded": {
+  "46": 0.18699948296886765,
+  "47": 0.19236196773089403,
+  "90": 0.18902493627259276,
+  "136": 0.18305512903150467,
+  "137": 0.18725173837488696,
+  "147": 0.18001301018385982
+ },
+ "applies_to": [
+  "B1",
+  "pooled"
+ ],
+ "not_applied": {
+  "B2": "every 2025 hour is outside L's training rows (validation-hours arm offset ~0)",
+  "S1": "difference between tertiles",
+  "S4": "ratios",
+  "S3": "Gm counterfactual not calibrated in A1.8; unshifted, disclosed"
+ },
+ "interpolation": "linear in the realised event count between tabulated sizes; nearest-end value outside 46..147",
+ "rules_reading_the_shift": [
+  "R1 (B1)",
+  "R3 (pooled)",
+  "S2 (pooled no-active-warning, shift at the pooled event count)",
+  "A1.11 P value of B1 and pooled"
+ ],
+ "development_report_shift_147": 0.18,
+ "written_utc": "2026-09-30T02:13:48Z"
+}

@@ -1,0 +1,435 @@
+{
+ "label": "CONFIRM-v2 C2 (city dispatch, sealed set S), read once under research/confirmatory-preregistration-v2.md (frozen, time-stamped)",
+ "written_utc": "2026-09-30T09:20:20Z",
+ "freeze_files_verified": 65,
+ "secs": 38.0,
+ "seed": 20290429,
+ "interval": "percentile",
+ "status": "supportive",
+ "power_at_0.94": 0.134,
+ "primary": {
+  "A_CAD_per_100k": {
+   "est": 15.907785671799225,
+   "ci95": [
+    8.330915011201059,
+    25.56369878378269
+   ],
+   "nonfinite_boot": 0,
+   "ci95_bca": [
+    9.434169850401211,
+    27.372617118283717
+   ]
+  },
+  "SR_CAD": {
+   "est": 4.959556624797203,
+   "ci95": [
+    2.6419639986826637,
+    9.657256202499019
+   ],
+   "ci95_bca": [
+    2.712163214503611,
+    9.86065606212062
+   ]
+  },
+  "rho_ctrl": {
+   "cincinnati": 1.1382096897234943,
+   "everett": 1.1382096897234943,
+   "montgomery": 1.3500892622909133,
+   "nyc": 0.827176185795692,
+   "ramsey": 1.1382096897234943,
+   "seattle": 0.5557969467498752,
+   "sf": 1.1382096897234943
+  },
+  "rho_groups": {
+   "cincinnati": "pooled",
+   "everett": "pooled",
+   "montgomery": "montgomery",
+   "nyc": "nyc",
+   "ramsey": "pooled",
+   "seattle": "seattle",
+   "sf": "pooled"
+  },
+  "outage_onsets": 42,
+  "outage_clusters": 42,
+  "controls": 71,
+  "sum_D": 401498.5313101428,
+  "outage_O": 80.0,
+  "outage_E": 19.393916888411304,
+  "control_O": 48.0,
+  "control_E": 48.24432578987846,
+  "resamples": 2000,
+  "seed": 20290429
+ },
+ "rules": {
+  "R3_A_CAD_lower_gt_0": true
+ },
+ "secondaries": {
+  "SR_CAD": {
+   "est": 4.959556624797203,
+   "ci95": [
+    2.6419639986826637,
+    9.657256202499019
+   ],
+   "ci95_bca": [
+    2.712163214503611,
+    9.86065606212062
+   ]
+  },
+  "whole_county_dispatch_areas": {
+   "A_CAD_per_100k": {
+    "est": 40.83146303396112,
+    "ci95": [
+     18.239047762036094,
+     77.32328788226992
+    ],
+    "nonfinite_boot": 0
+   },
+   "SR_CAD": {
+    "est": 5.387638143443931,
+    "ci95": [
+     2.5846836713122543,
+     11.859410184020811
+    ]
+   },
+   "rho_ctrl": {
+    "cincinnati": 1.1382096897234943,
+    "everett": 1.1382096897234943,
+    "montgomery": 1.3500892622909133,
+    "nyc": 0.827176185795692,
+    "ramsey": 1.1382096897234943,
+    "seattle": 0.5557969467498752,
+    "sf": 1.1382096897234943
+   },
+   "rho_groups": {
+    "cincinnati": "pooled",
+    "everett": "pooled",
+    "montgomery": "montgomery",
+    "nyc": "nyc",
+    "ramsey": "pooled",
+    "seattle": "seattle",
+    "sf": "pooled"
+   },
+   "outage_onsets": 6,
+   "outage_clusters": 6,
+   "controls": 71,
+   "sum_D": 63824.5,
+   "outage_O": 32.0,
+   "outage_E": 5.428476394366435,
+   "control_O": 48.0,
+   "control_E": 48.24432578987846,
+   "resamples": 2000,
+   "seed": 20290430
+  },
+  "per_city": {
+   "cincinnati": {
+    "A_CAD_per_100k": {
+     "est": 7.680572856356373,
+     "ci95": [
+      -1.285543797827733,
+      22.58000393252984
+     ],
+     "nonfinite_boot": 0
+    },
+    "SR_CAD": {
+     "est": 2.701287280522533,
+     "ci95": [
+      0.7781283766063675,
+      8.896054951729377
+     ]
+    },
+    "rho_ctrl": {
+     "cincinnati": 1.1382096897234943,
+     "everett": 1.1382096897234943,
+     "montgomery": 1.3500892622909133,
+     "nyc": 0.827176185795692,
+     "ramsey": 1.1382096897234943,
+     "seattle": 0.5557969467498752,
+     "sf": 1.1382096897234943
+    },
+    "rho_groups": {
+     "cincinnati": "pooled",
+     "everett": "pooled",
+     "montgomery": "montgomery",
+     "nyc": "nyc",
+     "ramsey": "pooled",
+     "seattle": "seattle",
+     "sf": "pooled"
+    },
+    "outage_onsets": 13,
+    "outage_clusters": 13,
+    "controls": 71,
+    "sum_D": 90199.87868677007,
+    "outage_O": 11.0,
+    "outage_E": 3.5776646762748987,
+    "control_O": 48.0,
+    "control_E": 48.24432578987846,
+    "resamples": 2000,
+    "seed": 20290431
+   },
+   "montgomery": {
+    "A_CAD_per_100k": {
+     "est": 76.51164344620247,
+     "ci95": [
+      25.057505190513996,
+      147.1186651693743
+     ],
+     "nonfinite_boot": 0
+    },
+    "SR_CAD": {
+     "est": 6.317884212674586,
+     "ci95": [
+      2.3028568990003744,
+      15.943256626390067
+     ]
+    },
+    "rho_ctrl": {
+     "cincinnati": 1.1382096897234943,
+     "everett": 1.1382096897234943,
+     "montgomery": 1.3500892622909133,
+     "nyc": 0.827176185795692,
+     "ramsey": 1.1382096897234943,
+     "seattle": 0.5557969467498752,
+     "sf": 1.1382096897234943
+    },
+    "rho_groups": {
+     "cincinnati": "pooled",
+     "everett": "pooled",
+     "montgomery": "montgomery",
+     "nyc": "nyc",
+     "ramsey": "pooled",
+     "seattle": "seattle",
+     "sf": "pooled"
+    },
+    "outage_onsets": 2,
+    "outage_clusters": 2,
+    "controls": 71,
+    "sum_D": 23102.5,
+    "outage_O": 21.0,
+    "outage_E": 2.461983563368902,
+    "control_O": 48.0,
+    "control_E": 48.24432578987846,
+    "resamples": 2000,
+    "seed": 20290432
+   },
+   "nyc": {
+    "A_CAD_per_100k": {
+     "est": 21.83044987219547,
+     "ci95": [
+      9.265180188130916,
+      46.769156806340106
+     ],
+     "nonfinite_boot": 0
+    },
+    "SR_CAD": {
+     "est": 4.447784332992771,
+     "ci95": [
+      1.65344653035641,
+      24.926584690937748
+     ]
+    },
+    "rho_ctrl": {
+     "cincinnati": 1.1382096897234943,
+     "everett": 1.1382096897234943,
+     "montgomery": 1.3500892622909133,
+     "nyc": 0.827176185795692,
+     "ramsey": 1.1382096897234943,
+     "seattle": 0.5557969467498752,
+     "sf": 1.1382096897234943
+    },
+    "rho_groups": {
+     "cincinnati": "pooled",
+     "everett": "pooled",
+     "montgomery": "montgomery",
+     "nyc": "nyc",
+     "ramsey": "pooled",
+     "seattle": "seattle",
+     "sf": "pooled"
+    },
+    "outage_onsets": 3,
+    "outage_clusters": 3,
+    "controls": 71,
+    "sum_D": 31957.75,
+    "outage_O": 9.0,
+    "outage_E": 2.446249590735003,
+    "control_O": 48.0,
+    "control_E": 48.24432578987846,
+    "resamples": 2000,
+    "seed": 20290433
+   },
+   "ramsey": {
+    "A_CAD_per_100k": {
+     "est": 12.634861151745023,
+     "ci95": [
+      4.220805703164781,
+      16.777924447314728
+     ],
+     "nonfinite_boot": 0
+    },
+    "SR_CAD": {
+     "est": 11.854167376091484,
+     "ci95": [
+      4.852391980948197,
+      32.910658964889784
+     ]
+    },
+    "rho_ctrl": {
+     "cincinnati": 1.1382096897234943,
+     "everett": 1.1382096897234943,
+     "montgomery": 1.3500892622909133,
+     "nyc": 0.827176185795692,
+     "ramsey": 1.1382096897234943,
+     "seattle": 0.5557969467498752,
+     "sf": 1.1382096897234943
+    },
+    "rho_groups": {
+     "cincinnati": "pooled",
+     "everett": "pooled",
+     "montgomery": "montgomery",
+     "nyc": "nyc",
+     "ramsey": "pooled",
+     "seattle": "seattle",
+     "sf": "pooled"
+    },
+    "outage_onsets": 4,
+    "outage_clusters": 4,
+    "controls": 71,
+    "sum_D": 57975.56271182145,
+    "outage_O": 8.0,
+    "outage_E": 0.5929207557374113,
+    "control_O": 48.0,
+    "control_E": 48.24432578987846,
+    "resamples": 2000,
+    "seed": 20290434
+   },
+   "seattle": {
+    "A_CAD_per_100k": {
+     "est": 12.430725460099504,
+     "ci95": [
+      2.040601651526824,
+      29.41751485220074
+     ],
+     "nonfinite_boot": 0
+    },
+    "SR_CAD": {
+     "est": 5.327013866330082,
+     "ci95": [
+      1.3623137447662639,
+      25.643596626264152
+     ]
+    },
+    "rho_ctrl": {
+     "cincinnati": 1.1382096897234943,
+     "everett": 1.1382096897234943,
+     "montgomery": 1.3500892622909133,
+     "nyc": 0.827176185795692,
+     "ramsey": 1.1382096897234943,
+     "seattle": 0.5557969467498752,
+     "sf": 1.1382096897234943
+    },
+    "rho_groups": {
+     "cincinnati": "pooled",
+     "everett": "pooled",
+     "montgomery": "montgomery",
+     "nyc": "nyc",
+     "ramsey": "pooled",
+     "seattle": "seattle",
+     "sf": "pooled"
+    },
+    "outage_onsets": 19,
+    "outage_clusters": 19,
+    "controls": 71,
+    "sum_D": 189498.58991155124,
+    "outage_O": 29.0,
+    "outage_E": 9.794855062032557,
+    "control_O": 48.0,
+    "control_E": 48.24432578987846,
+    "resamples": 2000,
+    "seed": 20290435
+   },
+   "sf": {
+    "A_CAD_per_100k": {
+     "est": 16.06360045548723,
+     "ci95": [
+      10.458903296552215,
+      20.25643365594032
+     ],
+     "nonfinite_boot": 0
+    },
+    "SR_CAD": {
+     "est": 3.3775459897004563,
+     "ci95": [
+      1.846115958073276,
+      8.901726896404325
+     ]
+    },
+    "rho_ctrl": {
+     "cincinnati": 1.1382096897234943,
+     "everett": 1.1382096897234943,
+     "montgomery": 1.3500892622909133,
+     "nyc": 0.827176185795692,
+     "ramsey": 1.1382096897234943,
+     "seattle": 0.5557969467498752,
+     "sf": 1.1382096897234943
+    },
+    "rho_groups": {
+     "cincinnati": "pooled",
+     "everett": "pooled",
+     "montgomery": "montgomery",
+     "nyc": "nyc",
+     "ramsey": "pooled",
+     "seattle": "seattle",
+     "sf": "pooled"
+    },
+    "outage_onsets": 1,
+    "outage_clusters": 1,
+    "controls": 71,
+    "sum_D": 8764.25,
+    "outage_O": 2.0,
+    "outage_E": 0.5202432402625309,
+    "control_O": 48.0,
+    "control_E": 48.24432578987846,
+    "resamples": 2000,
+    "seed": 20290436
+   }
+  },
+  "montgomery_sick_person_share": {
+   "onset_window_calls": 21,
+   "onset_window_sick": 0,
+   "non_sealed_calls": 7183,
+   "non_sealed_sick": 102
+  },
+  "nyc_unoccupied_class": {
+   "A_CAD_per_100k": {
+    "est": 16.905910715087007,
+    "ci95": [
+     11.14265069172038,
+     23.637891661325625
+    ],
+    "nonfinite_boot": 0
+   },
+   "SR_CAD": {
+    "est": 10.046022193100445,
+    "ci95": [
+     2.556114488619249,
+     69.6317049789642
+    ]
+   },
+   "rho_ctrl": {
+    "nyc": 0.8329323673762874
+   },
+   "rho_groups": {
+    "nyc": "nyc"
+   },
+   "outage_onsets": 3,
+   "outage_clusters": 3,
+   "controls": 19,
+   "sum_D": 31957.75,
+   "outage_O": 6.0,
+   "outage_E": 0.7170465956685144,
+   "control_O": 7.0,
+   "control_E": 8.404043682501852,
+   "resamples": 2000,
+   "seed": 20290479
+  }
+ }
+}

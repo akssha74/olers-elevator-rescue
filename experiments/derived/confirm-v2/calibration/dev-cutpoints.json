@@ -1,0 +1,29 @@
+{
+ "label": "Tertile cut points fixed from development 2022-2024 (primary window set) for the v2 dose-response and per-event secondaries; C1 uses these values unchanged",
+ "written_utc": "2026-09-30T06:39:27Z",
+ "window_peak_customers_out": {
+  "q33": 22170.75,
+  "q67": 47065.0
+ },
+ "event_customers_out_sum_of_window_peaks": {
+  "q33": 49154.33333333333,
+  "q67": 129842.91666666664
+ },
+ "day_hours_local": [
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21
+ ]
+}

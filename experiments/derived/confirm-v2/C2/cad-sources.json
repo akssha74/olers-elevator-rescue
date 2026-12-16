@@ -1,0 +1,556 @@
+{
+ "montgomery": {
+  "socrata_id": "v68m-9rt9",
+  "host": "data.montgomerycountymd.gov",
+  "name": "FRS Incidents By Station Daily",
+  "rowsUpdatedAt": 1790665662,
+  "metadata_access_utc": "2026-09-30T05:48:38Z",
+  "columns": [
+   "fire_station",
+   "fire_station_number",
+   "call_type_description",
+   "incident_number",
+   "date",
+   "time",
+   "station_address",
+   "location",
+   ":@computed_region_d9ke_fpxt"
+  ],
+  "ts_field": "date",
+  "tz": "America/New_York",
+  "fips": [
+   24031
+  ],
+  "city": "Montgomery County MD (MCFRS, county-wide)",
+  "label_where": "(call_type_description like '%ELEVATOR%' OR call_type_description like '%ESCALATOR%') AND call_type_description != 'ELEVATED STRUCTURE FIRE'",
+  "resource_url": "https://data.montgomerycountymd.gov/resource/v68m-9rt9.json",
+  "licence_note": "public portal, no token, no account",
+  "rows_file": "raw/cad/montgomery/elev_rows_20260930.csv.gz",
+  "rows_sha256": "632ecff45cde9a93c5dae39361130eb86a733dd851ef0cf1f91659ebf0af0d27",
+  "rows_n": 8538,
+  "rows_pages": 1,
+  "rows_query": {
+   "$select": "incident_number,date,time,call_type_description,fire_station_number,location",
+   "$where": "(call_type_description like '%ELEVATOR%' OR call_type_description like '%ESCALATOR%') AND call_type_description != 'ELEVATED STRUCTURE FIRE'",
+   "$order": ":id",
+   "$limit": 50000,
+   "$offset": "0.."
+  },
+  "rows_access_started_utc": "2026-09-30T05:48:38Z",
+  "rows_access_completed_utc": "2026-09-30T05:48:42Z",
+  "rows_columns": [
+   "incident_number",
+   "date",
+   "time",
+   "call_type_description",
+   "fire_station_number",
+   "location_lon",
+   "location_lat"
+  ],
+  "monthly_all_file": "raw/cad/montgomery/monthly_all_20260930.json.gz",
+  "monthly_all_sha256": "fc5dc110e766f609f1a4b64d1a16533962ef185859306e493059d786580eccf4",
+  "monthly_all_query": {
+   "$select": "date_trunc_ym(date) as ym, count(*) as n",
+   "$group": "ym",
+   "$order": "ym",
+   "$limit": 50000
+  },
+  "monthly_all_access_utc": "2026-09-30T05:48:42Z",
+  "monthly_all_unit": "rows (all call types)",
+  "span_all_rows": {
+   "first": "2021-09-30T00:00:00.000",
+   "last": "2026-09-28T00:00:00.000",
+   "rows_all": "670528"
+  },
+  "span_query": {
+   "$select": "min(date) as first, max(date) as last, count(*) as rows_all"
+  },
+  "span_access_utc": "2026-09-30T05:48:51Z"
+ },
+ "seattle": {
+  "socrata_id": "kzjm-xkqj",
+  "host": "data.seattle.gov",
+  "name": "Seattle Real Time Fire 911 Calls",
+  "rowsUpdatedAt": 1790747149,
+  "metadata_access_utc": "2026-09-30T05:49:20Z",
+  "columns": [
+   "address",
+   "type",
+   "datetime",
+   "latitude",
+   "longitude",
+   "report_location",
+   "incident_number",
+   ":@computed_region_ru88_fbhk",
+   ":@computed_region_2day_rhn5",
+   ":@computed_region_cyqu_gs94",
+   ":@computed_region_kuhn_3gp2",
+   ":@computed_region_q256_3sug"
+  ],
+  "ts_field": "datetime",
+  "tz": "America/Los_Angeles",
+  "fips": [
+   53033
+  ],
+  "city": "Seattle WA",
+  "label_where": "type = 'Rescue Elevator'",
+  "resource_url": "https://data.seattle.gov/resource/kzjm-xkqj.json",
+  "licence_note": "public portal, no token, no account",
+  "rows_file": "raw/cad/seattle/elev_rows_20260930.csv.gz",
+  "rows_sha256": "e3594de422901603d45e03d0b8d5e6a6864b2af2a7bd0dda04b344a9bac96b4b",
+  "rows_n": 23385,
+  "rows_pages": 1,
+  "rows_query": {
+   "$select": "incident_number,datetime,type,latitude,longitude",
+   "$where": "type = 'Rescue Elevator'",
+   "$order": ":id",
+   "$limit": 50000,
+   "$offset": "0.."
+  },
+  "rows_access_started_utc": "2026-09-30T05:49:20Z",
+  "rows_access_completed_utc": "2026-09-30T05:49:27Z",
+  "rows_columns": [
+   "incident_number",
+   "datetime",
+   "type",
+   "latitude",
+   "longitude"
+  ],
+  "monthly_all_file": "raw/cad/seattle/monthly_all_20260930.json.gz",
+  "monthly_all_sha256": "e559336db14542d321a3a79aed9f43d2deb24053f9139560b2e9675fb9cf07ae",
+  "monthly_all_query": {
+   "$select": "date_trunc_ym(datetime) as ym, count(*) as n",
+   "$group": "ym",
+   "$order": "ym",
+   "$limit": 50000
+  },
+  "monthly_all_access_utc": "2026-09-30T05:49:27Z",
+  "monthly_all_unit": "rows (all call types)",
+  "span_all_rows": {
+   "first": "2003-11-07T09:30:48.000",
+   "last": "2026-09-29T22:36:00.000",
+   "rows_all": "2210950"
+  },
+  "span_query": {
+   "$select": "min(datetime) as first, max(datetime) as last, count(*) as rows_all"
+  },
+  "span_access_utc": "2026-09-30T05:49:33Z"
+ },
+ "sf": {
+  "socrata_id": "nuek-vuh3",
+  "host": "data.sf.gov",
+  "name": "Fire Department and Emergency Medical Services Dispatched Calls for Service",
+  "rowsUpdatedAt": 1790679880,
+  "metadata_access_utc": "2026-09-30T05:49:36Z",
+  "columns": [
+   "call_number",
+   "unit_id",
+   "incident_number",
+   "call_type",
+   "call_date",
+   "watch_date",
+   "received_dttm",
+   "entry_dttm",
+   "dispatch_dttm",
+   "response_dttm",
+   "on_scene_dttm",
+   "transport_dttm",
+   "hospital_dttm",
+   "call_final_disposition",
+   "available_dttm",
+   "address",
+   "city",
+   "zipcode_of_incident",
+   "battalion",
+   "station_area",
+   "box",
+   "original_priority",
+   "priority",
+   "final_priority",
+   "als_unit",
+   "call_type_group",
+   "number_of_alarms",
+   "unit_type",
+   "unit_sequence_in_call_dispatch",
+   "fire_prevention_district",
+   "supervisor_district",
+   "neighborhoods_analysis_boundaries",
+   "rowid",
+   "case_location",
+   "data_as_of",
+   "data_loaded_at",
+   ":@computed_region_ajp5_b2md"
+  ],
+  "ts_field": "received_dttm",
+  "tz": "America/Los_Angeles",
+  "fips": [
+   6075
+  ],
+  "city": "San Francisco CA (city and county)",
+  "label_where": "call_type = 'Elevator / Escalator Rescue'",
+  "resource_url": "https://data.sf.gov/resource/nuek-vuh3.json",
+  "licence_note": "public portal, no token, no account",
+  "rows_file": "raw/cad/sf/elev_rows_20260930.csv.gz",
+  "rows_sha256": "6482a6e021d9e57fd88004e748c607e01f8052ed497b765ca3f17d93651ae8ea",
+  "rows_n": 21805,
+  "rows_pages": 1,
+  "rows_query": {
+   "$select": "call_number,incident_number,received_dttm,call_type,zipcode_of_incident",
+   "$where": "call_type = 'Elevator / Escalator Rescue'",
+   "$order": ":id",
+   "$limit": 50000,
+   "$offset": "0.."
+  },
+  "rows_access_started_utc": "2026-09-30T05:49:36Z",
+  "rows_access_completed_utc": "2026-09-30T05:50:16Z",
+  "rows_columns": [
+   "call_number",
+   "incident_number",
+   "received_dttm",
+   "call_type",
+   "zipcode_of_incident"
+  ],
+  "monthly_all_file": "raw/cad/sf/monthly_all_20260930.json.gz",
+  "monthly_all_sha256": "a12f0339030284bf267952b50edb9ea23fb9b4accd35039e9ce11f648aa627e9",
+  "monthly_all_query": {
+   "$select": "date_trunc_ym(received_dttm) as ym, count(*) as n",
+   "$group": "ym",
+   "$order": "ym",
+   "$limit": 50000
+  },
+  "monthly_all_access_utc": "2026-09-30T05:50:16Z",
+  "monthly_all_unit": "rows (all call types)",
+  "span_all_rows": {
+   "first": "2000-04-12T21:00:29.000",
+   "last": "2026-09-29T03:25:28.000",
+   "rows_all": "7449270"
+  },
+  "span_query": {
+   "$select": "min(received_dttm) as first, max(received_dttm) as last, count(*) as rows_all"
+  },
+  "span_access_utc": "2026-09-30T05:50:32Z"
+ },
+ "nyc": {
+  "socrata_id": "8m42-w767",
+  "host": "data.cityofnewyork.us",
+  "name": "Fire Incident Dispatch Data",
+  "rowsUpdatedAt": 1783604639,
+  "metadata_access_utc": "2026-09-30T05:50:35Z",
+  "columns": [
+   "starfire_incident_id",
+   "incident_datetime",
+   "alarm_box_borough",
+   "alarm_box_number",
+   "alarm_box_location",
+   "incident_borough",
+   "zipcode",
+   "policeprecinct",
+   "citycouncildistrict",
+   "communitydistrict",
+   "communityschooldistrict",
+   "congressionaldistrict",
+   "alarm_source_description_tx",
+   "alarm_level_index_description",
+   "highest_alarm_level",
+   "incident_classification",
+   "incident_classification_group",
+   "dispatch_response_seconds_qy",
+   "first_assignment_datetime",
+   "first_activation_datetime",
+   "first_on_scene_datetime",
+   "incident_close_datetime",
+   "valid_dispatch_rspns_time_indc",
+   "valid_incident_rspns_time_indc",
+   "incident_response_seconds_qy",
+   "incident_travel_tm_seconds_qy",
+   "engines_assigned_quantity",
+   "ladders_assigned_quantity",
+   "other_units_assigned_quantity"
+  ],
+  "ts_field": "incident_datetime",
+  "tz": "America/New_York",
+  "fips": [
+   36005,
+   36047,
+   36061,
+   36081,
+   36085
+  ],
+  "city": "New York City NY (five boroughs)",
+  "label_where": "incident_classification in ('Elevator Emergency - Occupied', 'Elevator Emergency - Unoccupied', 'Elevator Emergency - Undefined')",
+  "resource_url": "https://data.cityofnewyork.us/resource/8m42-w767.json",
+  "licence_note": "public portal, no token, no account",
+  "rows_file": "raw/cad/nyc/elev_rows_20260930.csv.gz",
+  "rows_sha256": "66846c75a995ddd2d30cee3199f3ae4535ce4accbcb4c2774b40651ac121a1f3",
+  "rows_n": 238068,
+  "rows_pages": 5,
+  "rows_query": {
+   "$select": "starfire_incident_id,incident_datetime,incident_borough,incident_classification",
+   "$where": "incident_classification in ('Elevator Emergency - Occupied', 'Elevator Emergency - Unoccupied', 'Elevator Emergency - Undefined')",
+   "$order": ":id",
+   "$limit": 50000,
+   "$offset": "0.."
+  },
+  "rows_access_started_utc": "2026-09-30T05:50:35Z",
+  "rows_access_completed_utc": "2026-09-30T05:55:14Z",
+  "rows_columns": [
+   "starfire_incident_id",
+   "incident_datetime",
+   "incident_borough",
+   "incident_classification"
+  ],
+  "monthly_all_file": "raw/cad/nyc/monthly_all_20260930.json.gz",
+  "monthly_all_sha256": "5c6284a91d68c18f50bd1dd96970e119ddd3eefbb2a9a5b082476bafc74b8628",
+  "monthly_all_query": {
+   "$select": "date_trunc_ym(incident_datetime) as ym, incident_borough, count(*) as n",
+   "$group": "ym,incident_borough",
+   "$order": "ym,incident_borough",
+   "$limit": 50000
+  },
+  "monthly_all_access_utc": "2026-09-30T05:55:14Z",
+  "monthly_all_unit": "rows (all call types)",
+  "span_all_rows": {
+   "first": "2005-01-01T00:00:01.000",
+   "last": "2026-06-30T23:56:48.000",
+   "rows_all": "11991436"
+  },
+  "span_query": {
+   "$select": "min(incident_datetime) as first, max(incident_datetime) as last, count(*) as rows_all"
+  },
+  "span_access_utc": "2026-09-30T06:01:33Z"
+ },
+ "cincinnati": {
+  "socrata_id": "vnsz-a3wp",
+  "host": "data.cincinnati-oh.gov",
+  "name": "Cincinnati Fire Incidents (CAD) (including EMS: ALS/BLS)",
+  "rowsUpdatedAt": 1790726244,
+  "metadata_access_utc": "2026-09-30T06:01:52Z",
+  "columns": [
+   "address_x",
+   "latitude_x",
+   "longitude_x",
+   "agency",
+   "create_time_incident",
+   "disposition_text",
+   "event_number",
+   "incident_type_id",
+   "incident_type_desc",
+   "neighborhood",
+   "arrival_time_primary_unit",
+   "beat",
+   "closed_time_incident",
+   "dispatch_time_primary_unit",
+   "cfd_incident_type",
+   "cfd_incident_type_group",
+   "community_council_neighborhood"
+  ],
+  "ts_field": "create_time_incident",
+  "tz": "America/New_York",
+  "fips": [
+   39061
+  ],
+  "city": "Cincinnati OH",
+  "label_where": "incident_type_id like '%STUCK%' OR incident_type_id like '%TRAP%56%' OR incident_type_id like '%INVEST%56%' OR incident_type_id like '%REF - 56%' OR incident_type_id like '%INFOF%56%'",
+  "resource_url": "https://data.cincinnati-oh.gov/resource/vnsz-a3wp.json",
+  "licence_note": "public portal, no token, no account",
+  "rows_file": "raw/cad/cincinnati/elev_rows_20260930.csv.gz",
+  "rows_sha256": "26777b570abda822a9a02fe3004f4aade974ed79822aeb795267ab04d14969af",
+  "rows_n": 6727,
+  "rows_pages": 1,
+  "rows_query": {
+   "$select": "event_number,create_time_incident,incident_type_id,incident_type_desc,latitude_x,longitude_x",
+   "$where": "incident_type_id like '%STUCK%' OR incident_type_id like '%TRAP%56%' OR incident_type_id like '%INVEST%56%' OR incident_type_id like '%REF - 56%' OR incident_type_id like '%INFOF%56%'",
+   "$order": ":id",
+   "$limit": 50000,
+   "$offset": "0.."
+  },
+  "rows_access_started_utc": "2026-09-30T06:01:53Z",
+  "rows_access_completed_utc": "2026-09-30T06:02:08Z",
+  "rows_columns": [
+   "event_number",
+   "create_time_incident",
+   "incident_type_id",
+   "incident_type_desc",
+   "latitude_x",
+   "longitude_x"
+  ],
+  "monthly_all_file": "raw/cad/cincinnati/monthly_all_20260930.json.gz",
+  "monthly_all_sha256": "201ee01cbe33c622eca557ef4960d2dcff9800e4319d9331e8f7410c687e49d1",
+  "monthly_all_query": {
+   "$select": "date_trunc_ym(create_time_incident) as ym, count(*) as n",
+   "$group": "ym",
+   "$order": "ym",
+   "$limit": 50000
+  },
+  "monthly_all_access_utc": "2026-09-30T06:02:08Z",
+  "monthly_all_unit": "rows (all call types)",
+  "span_all_rows": {
+   "first": "2015-01-01T00:02:52.000",
+   "last": "2026-09-28T23:50:10.000",
+   "rows_all": "1054607"
+  },
+  "span_query": {
+   "$select": "min(create_time_incident) as first, max(create_time_incident) as last, count(*) as rows_all"
+  },
+  "span_access_utc": "2026-09-30T06:02:18Z"
+ },
+ "ramsey": {
+  "socrata_id": "khr9-xwfu",
+  "host": "data.ramseycountymn.gov",
+  "name": "Emergency Communications Center Incident Data",
+  "rowsUpdatedAt": 1788294403,
+  "metadata_access_utc": "2026-09-30T06:02:23Z",
+  "columns": [
+   "master_incident_number",
+   "response_date",
+   "agency_type",
+   "problem",
+   "jurisdiction",
+   "division",
+   "battalion",
+   "street_name",
+   "city",
+   "postal_code",
+   "state",
+   "geocoded_column_1",
+   ":@computed_region_j54f_nhua",
+   ":@computed_region_ncjv_dzh3",
+   ":@computed_region_k6e3_5pzw",
+   ":@computed_region_gndb_enqb",
+   ":@computed_region_vhbq_5rjh",
+   ":@computed_region_868s_8qnk",
+   ":@computed_region_2qyn_f4mq"
+  ],
+  "ts_field": "response_date",
+  "tz": "America/Chicago",
+  "fips": [
+   27123
+  ],
+  "city": "Ramsey County MN (ECC fire/EMS)",
+  "label_where": "problem = 'ELV - Elevator Rescue' AND agency_type = 'Medical/Fire'",
+  "resource_url": "https://data.ramseycountymn.gov/resource/khr9-xwfu.json",
+  "licence_note": "public portal, no token, no account",
+  "rows_file": "raw/cad/ramsey/elev_rows_20260930.csv.gz",
+  "rows_sha256": "8447876543a6299dfc8ccc025ca847a833df68c6e54b1b66b47781922737dabc",
+  "rows_n": 2480,
+  "rows_pages": 1,
+  "rows_query": {
+   "$select": "master_incident_number,response_date,jurisdiction,city,problem,agency_type",
+   "$where": "problem = 'ELV - Elevator Rescue' AND agency_type = 'Medical/Fire'",
+   "$order": ":id",
+   "$limit": 50000,
+   "$offset": "0.."
+  },
+  "rows_access_started_utc": "2026-09-30T06:02:23Z",
+  "rows_access_completed_utc": "2026-09-30T06:02:28Z",
+  "rows_columns": [
+   "master_incident_number",
+   "response_date",
+   "jurisdiction",
+   "city",
+   "problem",
+   "agency_type"
+  ],
+  "monthly_all_file": "raw/cad/ramsey/monthly_all_20260930.json.gz",
+  "monthly_all_sha256": "a69a94d8d65966d00c51278863aa1eeddebe50a6d45dccf3b928bfed2e603c0f",
+  "monthly_all_query": {
+   "$select": "date_trunc_ym(response_date) as ym, agency_type, count(*) as n",
+   "$group": "ym,agency_type",
+   "$order": "ym,agency_type",
+   "$limit": 50000
+  },
+  "monthly_all_access_utc": "2026-09-30T06:02:28Z",
+  "monthly_all_unit": "rows (all call types)",
+  "span_all_rows": {
+   "first": "2017-01-01T00:00:59.000",
+   "last": "2026-08-31T23:59:41.000",
+   "rows_all": "4952246"
+  },
+  "span_query": {
+   "$select": "min(response_date) as first, max(response_date) as last, count(*) as rows_all"
+  },
+  "span_access_utc": "2026-09-30T06:02:58Z"
+ },
+ "everett": {
+  "socrata_id": "w35j-83t3",
+  "host": "data.everettwa.gov",
+  "name": "Fire 911 Unit Dispatches",
+  "rowsUpdatedAt": 1790677017,
+  "metadata_access_utc": "2026-09-30T06:03:07Z",
+  "columns": [
+   "startdatetime",
+   "callid",
+   "incidentnumber",
+   "callcategory",
+   "finalcalltype",
+   "finaltypedescription",
+   "finalcallpriority",
+   "locationby100block",
+   "calllocationfiredepartment",
+   "neighborhood",
+   "station",
+   "quadrant",
+   "geomcoordinate",
+   "respondingfiredepartment",
+   "unitnumber",
+   "arrivalorder",
+   "startdateyear",
+   "startdatemonth",
+   "startdateday",
+   "startdatehour",
+   "callfilter",
+   "incidentfilter",
+   ":@computed_region_psyp_nrnc",
+   ":@computed_region_cx6t_gkq3"
+  ],
+  "ts_field": "startdatetime",
+  "tz": "America/Los_Angeles",
+  "fips": [
+   53061
+  ],
+  "city": "Everett WA",
+  "label_where": "finalcalltype = 'ELEV'",
+  "resource_url": "https://data.everettwa.gov/resource/w35j-83t3.json",
+  "licence_note": "public portal, no token, no account",
+  "rows_file": "raw/cad/everett/elev_rows_20260930.csv.gz",
+  "rows_sha256": "921570c5fff8607e7d888e6c940b211ebe2f4e779b3f18c44013db534ff33a55",
+  "rows_n": 381,
+  "rows_pages": 1,
+  "rows_query": {
+   "$select": "incidentnumber,callid,startdatetime,finalcalltype,calllocationfiredepartment,respondingfiredepartment",
+   "$where": "finalcalltype = 'ELEV'",
+   "$order": ":id",
+   "$limit": 50000,
+   "$offset": "0.."
+  },
+  "rows_access_started_utc": "2026-09-30T06:03:07Z",
+  "rows_access_completed_utc": "2026-09-30T06:03:20Z",
+  "rows_columns": [
+   "incidentnumber",
+   "callid",
+   "startdatetime",
+   "finalcalltype",
+   "calllocationfiredepartment",
+   "respondingfiredepartment"
+  ],
+  "monthly_all_file": "raw/cad/everett/monthly_all_20260930.json.gz",
+  "monthly_all_sha256": "5f439d96614b9d74c238f8dbe973ae9f9aa2bceeb1561899ef01b6f067699c56",
+  "monthly_all_query": {
+   "$select": "date_trunc_ym(startdatetime) as ym, count(*) as n",
+   "$group": "ym",
+   "$order": "ym",
+   "$limit": 50000
+  },
+  "monthly_all_access_utc": "2026-09-30T06:03:20Z",
+  "monthly_all_unit": "rows (all call types)",
+  "span_all_rows": {
+   "first": "2015-10-26T13:51:56.000",
+   "last": "2026-08-31T22:23:04.000",
+   "rows_all": "1063586"
+  },
+  "span_query": {
+   "$select": "min(startdatetime) as first, max(startdatetime) as last, count(*) as rows_all"
+  },
+  "span_access_utc": "2026-09-30T06:03:31Z"
+ }
+}

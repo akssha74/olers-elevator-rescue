@@ -1,0 +1,100 @@
+{
+ "label": "DRY RUN (development 2022-2024; the C1 analysis with the development seeds)",
+ "written_utc": "2026-09-30T08:13:26Z",
+ "pass": true,
+ "checks": {
+  "headline": {
+   "numbers_compared": 16,
+   "mismatches": [],
+   "pass": true
+  },
+  "a_placebo_in_time": {
+   "numbers_compared": 53,
+   "mismatches": [],
+   "pass": true
+  },
+  "b_day_night": {
+   "numbers_compared": 23,
+   "mismatches": [],
+   "pass": true
+  },
+  "c_dose_response": {
+   "numbers_compared": 38,
+   "mismatches": [],
+   "pass": true
+  },
+  "d_duration": {
+   "numbers_compared": 287,
+   "mismatches": [],
+   "pass": true
+  },
+  "e_onset_share": {
+   "numbers_compared": 11,
+   "mismatches": [],
+   "pass": true
+  },
+  "f_per_event_excess": {
+   "numbers_compared": 82,
+   "mismatches": [],
+   "pass": true
+  },
+  "g_any_rescue_0_5": {
+   "numbers_compared": 17,
+   "mismatches": [],
+   "pass": true
+  },
+  "h_multiple_of_day": {
+   "numbers_compared": 8,
+   "mismatches": [],
+   "pass": true
+  },
+  "d3_SR_F0": {
+   "numbers_compared": 3,
+   "mismatches": [],
+   "pass": true
+  }
+ },
+ "secs": 5.2,
+ "primary_dev": {
+  "SR": {
+   "est": 12.489655307831258,
+   "ci95": [
+    8.75872749434845,
+    18.46110824930666
+   ],
+   "ci95_bca": [
+    9.213839297672155,
+    19.854485048601255
+   ],
+   "p_two_sided_SR_eq_1": 0.0009995002498750624,
+   "nonfinite_boot": 0
+  },
+  "A_per_100k": {
+   "est": 1.4312060955321086,
+   "ci95": [
+    1.0111680591491763,
+    2.086405760627422
+   ],
+   "ci95_bca": [
+    1.0169361075793288,
+    2.109393213114102
+   ],
+   "rho_pl": 0.9715263149789637,
+   "nonfinite_boot": 0
+  },
+  "outage_O": 466.0,
+  "outage_E": 38.404392128321334,
+  "placebo_O": 246.0,
+  "placebo_E": 253.20981656099207,
+  "customers_out": 29952997.25,
+  "windows_floored": {
+   "outage": 115,
+   "placebo": 272
+  }
+ },
+ "rules_dev": {
+  "R1_SR_lower_gt_1": true,
+  "R2_A_lower_ge_0.25": true,
+  "interval": "percentile, 2,000 event resamples (calibrated choice)"
+ }
+}

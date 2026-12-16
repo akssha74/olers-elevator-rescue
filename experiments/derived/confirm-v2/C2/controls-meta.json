@@ -1,0 +1,426 @@
+{
+ "label": "CONFIRM-v2 C2 task 4 (warnings, EAGLE-I exposure, raw null records, CAD monthly all-call totals; no elevator row read)",
+ "definitions": "CONFIRM-v2 C2 tasks 3-4: outage onsets and control onsets in the CAD counties (exposure and all-call totals only).\n\nReads EAGLE-I hourly exposure, the raw-file EAGLE-I null records (v2_c2_nulls), the NWS warnings tables, the audit's\nusage spans and panel exposure flags, the Census dose shares (v2_c2_doses) and the CAD monthly ALL-call totals. No\nelevator row is read.\n\nOutage onsets (task 3, `onsets`). County x UTC-hour mean customers out (post_unseal_audit_city.hourly_city, 2014-11 ..\n2025-12, gap hours carried forward). Episodes: strengthen.relaxed_episodes(abs_thr=5000, frac_thr=0, min_h=4), i.e.\n>= 5,000 customers out for >= 4 consecutive hours; episodes of one county whose onsets lie within 24 h of the previous\nonset are one onset (post_unseal_audit_city.cluster). Per onset: UTC and local onset hour, peak customers out (cluster\npeak and peak in hours 0..+24), customer-hours in hours 0..+24 (UTC hours onset .. onset+24 inclusive), MCC customers,\nand:\n  (a) used/fresh exactly as post_unseal_audit_city (analysed NFIRS windows, item-6 321 intervals, development E1-FE\n      county-years, G/L training/validation rows); CITY extended to the C2 counties incl. Ramsey and Snohomish.\n  (b) clean pre-period: customers out < 1,000 at every UTC hour -24 .. -3.\n  (c) CAD coverage: local hours from onset -24 h - 56 days (8 baseline weeks) to onset +72 h inside the source's\n      label coverage (COVER).\n  (d) EAGLE-I coverage: every calendar month overlapping that span has county EAGLE-I rows on >= 80% of its days\n      (the audit's gaps: SF before 2018-06, Snohomish before 2019-07, Ramsey 2016-09..2017-03, New York and Richmond\n      2017-11..2019-09, ...), and the county is not New York County 36061 (EAGLE-I never observes Manhattan-scale\n      outages, audit section 3d).\n  (e) all-call completeness: every calendar month overlapping that span has an all-call total >= 50% of the\n      source's median month (NYC city-wide; Ramsey Medical/Fire rows; SF and Everett unit rows).\n  (f) null-record rule: the county has no raw EAGLE-I record with null customers_out whose run_start_time lies in\n      [onset - 24 h, onset + 25 h), i.e. UTC hours -24 .. +24 (raw 2014-2025 files, v2_c2_nulls).\nRole: passes (b)-(f) -> C2-confirm if fresh, C2-dev otherwise; else excluded. Also per onset: the VTEC W phenomena\n(red flag excluded, never-active dropped) active in the county within +/- 12 h of onset (issue <= onset + 12 h and\nexpire >= onset - 12 h, as confirm.window_warned), dose share s and D = peak x s (dose-shares.json), and an\ninformational overlap flag with the C1 2019 windows (derived/confirm-v2/C1/windows.csv; not a filter).\n\nControl onsets (task 4, `controls`). NWS VTEC significance-W warnings except FW (red flag) mapped to the county,\nnever-active rows dropped: study table (scratch/warnings_full_W_county.parquet) from 2018-12-01, C2 extension\n(scratch/confirm-v2/C2/warnings_W_county_2014_2018.parquet) before. Warning family of a county = the phenomena active\nwithin +/- 12 h of one or more of that county's C2 outage onsets (C2-confirm or C2-dev, before the control split).\nOnly warnings of the county's family enter; first active hour = UTC issue (VTEC begin) floored to the hour; family\nwarnings of one county within 24 h of the previous one are one onset. Kept if no >= 5,000 episode onset (any\nepisode, before merging) lies within +/- 72 h, county customers out < 1,000 at every UTC hour -24 .. +24, filters\n(c)-(e) as above and the null-record rule (f). Role by seeded hash: C2-dev-control if\nint(sha256(f'{fips}|{local_onset_iso}'), 16) % 2 == 0 else C2-confirm-control, local_onset_iso = naive local onset\nhour in ISO format (e.g. 2019-03-04T14:00:00). For accounting only, the same candidate and filter steps are also run\non all W warnings (no family restriction); counts go to controls-meta.json.\n\nusage: v2_c2_onsets.py onsets    -> derived/confirm-v2/C2/onsets.csv, episodes_5k.csv, onsets-meta.json\n       v2_c2_onsets.py controls  -> derived/confirm-v2/C2/controls.csv, controls-meta.json (needs onsets.csv)\n",
+ "warn_active_hours": 12,
+ "warning_family_by_county": {
+  "6075": [
+   "SU"
+  ],
+  "53033": [
+   "BZ",
+   "FA",
+   "FL",
+   "HW",
+   "WS"
+  ],
+  "36005": [
+   "CF",
+   "HW",
+   "TR"
+  ],
+  "36047": [
+   "TR"
+  ],
+  "36061": [],
+  "36081": [
+   "TR"
+  ],
+  "36085": [
+   "SV",
+   "TR",
+   "XH"
+  ],
+  "39061": [
+   "FF",
+   "FZ",
+   "HW",
+   "IS",
+   "SV",
+   "TO"
+  ],
+  "24031": [
+   "EH",
+   "FL",
+   "HW",
+   "SV"
+  ],
+  "27123": [
+   "BZ",
+   "EH",
+   "FF",
+   "SV",
+   "XH"
+  ],
+  "53061": [
+   "BZ",
+   "FL",
+   "HW",
+   "SV",
+   "WS"
+  ]
+ },
+ "warnings_rows_all_W": 3612,
+ "warnings_rows_family": 1788,
+ "warnings_rows_by_county_all_family": {
+  "6075": [
+   70,
+   18
+  ],
+  "53033": [
+   295,
+   267
+  ],
+  "36005": [
+   259,
+   40
+  ],
+  "36047": [
+   262,
+   5
+  ],
+  "36061": [
+   249,
+   0
+  ],
+  "36081": [
+   311,
+   5
+  ],
+  "36085": [
+   229,
+   107
+  ],
+  "39061": [
+   471,
+   323
+  ],
+  "24031": [
+   940,
+   595
+  ],
+  "27123": [
+   190,
+   121
+  ],
+  "53061": [
+   336,
+   307
+  ]
+ },
+ "warnings_sources": {
+  "before_2018-12-01": "scratch/confirm-v2/C2/warnings_W_county_2014_2018.parquet",
+  "from_2018-12-01": "scratch/warnings_full_W_county.parquet"
+ },
+ "warnings_sha256": {
+  "extension": "26e800ab797cfe8a49bdd0eed1c4fd1dc7b8c2e553ea5b62cd9ff8415f2e7f47",
+  "study": "4e1e514c2c4df5722dcf6f4df91d617731baae24edf0e090c42bf4c804783353"
+ },
+ "controls_total": 932,
+ "control_roles": [
+  [
+   "cincinnati",
+   "39061",
+   "C2-confirm-control",
+   "15"
+  ],
+  [
+   "cincinnati",
+   "39061",
+   "C2-dev-control",
+   "30"
+  ],
+  [
+   "cincinnati",
+   "39061",
+   "excluded",
+   "131"
+  ],
+  [
+   "everett",
+   "53061",
+   "C2-confirm-control",
+   "10"
+  ],
+  [
+   "everett",
+   "53061",
+   "C2-dev-control",
+   "10"
+  ],
+  [
+   "everett",
+   "53061",
+   "excluded",
+   "137"
+  ],
+  [
+   "montgomery",
+   "24031",
+   "C2-confirm-control",
+   "15"
+  ],
+  [
+   "montgomery",
+   "24031",
+   "C2-dev-control",
+   "17"
+  ],
+  [
+   "montgomery",
+   "24031",
+   "excluded",
+   "197"
+  ],
+  [
+   "nyc",
+   "36005",
+   "C2-confirm-control",
+   "5"
+  ],
+  [
+   "nyc",
+   "36005",
+   "C2-dev-control",
+   "6"
+  ],
+  [
+   "nyc",
+   "36005",
+   "excluded",
+   "25"
+  ],
+  [
+   "nyc",
+   "36047",
+   "C2-dev-control",
+   "1"
+  ],
+  [
+   "nyc",
+   "36047",
+   "excluded",
+   "3"
+  ],
+  [
+   "nyc",
+   "36081",
+   "C2-confirm-control",
+   "1"
+  ],
+  [
+   "nyc",
+   "36081",
+   "excluded",
+   "3"
+  ],
+  [
+   "nyc",
+   "36085",
+   "C2-confirm-control",
+   "13"
+  ],
+  [
+   "nyc",
+   "36085",
+   "C2-dev-control",
+   "13"
+  ],
+  [
+   "nyc",
+   "36085",
+   "excluded",
+   "48"
+  ],
+  [
+   "ramsey",
+   "27123",
+   "C2-confirm-control",
+   "6"
+  ],
+  [
+   "ramsey",
+   "27123",
+   "C2-dev-control",
+   "15"
+  ],
+  [
+   "ramsey",
+   "27123",
+   "excluded",
+   "61"
+  ],
+  [
+   "seattle",
+   "53033",
+   "C2-confirm-control",
+   "13"
+  ],
+  [
+   "seattle",
+   "53033",
+   "C2-dev-control",
+   "8"
+  ],
+  [
+   "seattle",
+   "53033",
+   "excluded",
+   "131"
+  ],
+  [
+   "sf",
+   "6075",
+   "C2-confirm-control",
+   "1"
+  ],
+  [
+   "sf",
+   "6075",
+   "C2-dev-control",
+   "4"
+  ],
+  [
+   "sf",
+   "6075",
+   "excluded",
+   "13"
+  ]
+ ],
+ "control_exclusions": {
+  "out_ge_1000_in_m24_p24": 511,
+  "c_outside_cad_coverage": 240,
+  "e_allcall_incomplete": 192,
+  "outage_5k_onset_within_72h": 152,
+  "d_eaglei_coverage": 108,
+  "f_null_records": 56
+ },
+ "controls_overlapping_C1_windows": 10,
+ "controls_null_window_partly_outside_raw": 1,
+ "accounting_all_W_no_family": {
+  "candidates": 1919,
+  "candidates_by_fips": {
+   "6075": 46,
+   "24031": 325,
+   "27123": 140,
+   "36005": 165,
+   "36047": 169,
+   "36061": 162,
+   "36081": 186,
+   "36085": 151,
+   "39061": 233,
+   "53033": 171,
+   "53061": 171
+  },
+  "passing_all_other_filters": 453,
+  "passing_by_fips": {
+   "6075": 9,
+   "24031": 49,
+   "27123": 49,
+   "36005": 70,
+   "36047": 61,
+   "36081": 50,
+   "36085": 54,
+   "39061": 62,
+   "53033": 25,
+   "53061": 24
+  },
+  "passing_by_source_role": [
+   [
+    "cincinnati",
+    "C2-confirm-control",
+    "21"
+   ],
+   [
+    "cincinnati",
+    "C2-dev-control",
+    "41"
+   ],
+   [
+    "everett",
+    "C2-confirm-control",
+    "12"
+   ],
+   [
+    "everett",
+    "C2-dev-control",
+    "12"
+   ],
+   [
+    "montgomery",
+    "C2-confirm-control",
+    "28"
+   ],
+   [
+    "montgomery",
+    "C2-dev-control",
+    "21"
+   ],
+   [
+    "nyc",
+    "C2-confirm-control",
+    "113"
+   ],
+   [
+    "nyc",
+    "C2-dev-control",
+    "122"
+   ],
+   [
+    "ramsey",
+    "C2-confirm-control",
+    "25"
+   ],
+   [
+    "ramsey",
+    "C2-dev-control",
+    "24"
+   ],
+   [
+    "seattle",
+    "C2-confirm-control",
+    "16"
+   ],
+   [
+    "seattle",
+    "C2-dev-control",
+    "9"
+   ],
+   [
+    "sf",
+    "C2-confirm-control",
+    "3"
+   ],
+   [
+    "sf",
+    "C2-dev-control",
+    "6"
+   ]
+  ],
+  "exclusions": {
+   "out_ge_1000_in_m24_p24": 756,
+   "c_outside_cad_coverage": 644,
+   "d_eaglei_coverage": 315,
+   "e_allcall_incomplete": 273,
+   "f_null_records": 166,
+   "outage_5k_onset_within_72h": 165
+  }
+ },
+ "inputs": {
+  "onsets.csv": "77960de44801c9b30e2fb574246f18eae9c5996e9ba4302766fe0e438c798d06",
+  "episodes_5k.csv": "9d1244f3be81927500c4df6c895bab5a39ff389481725f204ed20e36004d453d",
+  "null_records": {
+   "file": "scratch/confirm-v2/C2/eaglei_null_records.parquet",
+   "sha256": "1d1e859b5edd2424b74a4c0fec0f75902b743a06bfa6763f4ffc5bf932534c3e",
+   "records": 9792,
+   "raw_span": [
+    "2014-11-01 04:00:00",
+    "2026-01-01 00:00:00"
+   ],
+   "null_records_json_sha256": "d3dff597e26a44f9594163f79339a6ea535d96cb3061df6a717075e74baad735"
+  }
+ },
+ "files": {
+  "controls.csv": "d06e9dd2d53b8ebbdf2f4e735d8dd70059c657b1d27aad159ddff4bcb0e14d4f"
+ },
+ "secs": 94.4
+}

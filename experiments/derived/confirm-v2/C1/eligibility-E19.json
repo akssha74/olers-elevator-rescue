@@ -1,0 +1,36 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_eligibility",
+ "method": "CONFIRM-v2 C1 prep (exposure/eligibility; no 353/321), task 3: outcome-blind 2019 eligibility, rule E19 (research/confirmatory-preregistration-v2.md; research/next-test-2019-audit.md section 2b). A development-panel county is eligible in 2019 if (a) in 2019 at least 95% of days have at least one NFIRS incident, counting only incidents with INC_TYPE not in ('321','353') or null: one county-polygon statistics query on the 2019 layer, grouped by INC_DATE, with confirm.EXCL_WHERE (the A1.1 completeness query form, confirm._excl_job); days counted by confirm._alldays (the pilot's count of days with >= 1 incident), over 365 days; and (b) it had at least 12 AID-filtered type-353 incidents in 2020 (scratch/eligibility.csv, year-2021 rows, prev_n353). Queries: every panel county passing (b) (the audit's full table, 422). Counties failing (b) are ineligible without a query. No national query. Output: derived/confirm-v2/C1/eligibility-E19.csv and eligibility-E19.json.",
+ "rule": "E19: (a) >= 95% of 2019 days with >= 1 NFIRS incident excluding INC_TYPE 321 and 353 (null kept); (b) >= 12 AID-filtered type-353 incidents in 2020",
+ "where_clause": "(INC_TYPE IS NULL OR INC_TYPE NOT IN ('321','353'))",
+ "groupby": "INC_DATE",
+ "layer": 2019,
+ "geometry": "county polygon (pull_allinc.esri)",
+ "panel_counties": 632,
+ "pass_b": 422,
+ "queries_needed": 422,
+ "queries_logged_this_run": 412,
+ "query_files_reused": 10,
+ "failed_query_attempts_this_run (not logged by nfirs.py)": [],
+ "empty_results": [],
+ "pass_a_among_queried": 396,
+ "eligible_2019": 396,
+ "day_share_among_queried": {
+  "min": 0.5178082191780822,
+  "median": 1.0,
+  "n_below_0.95": 26
+ },
+ "comparison_audit_scenarios": {
+  "S2_flag2021_eligible_panel": 415,
+  "E19_and_S2": 390,
+  "E19_not_S2": 6,
+  "S2_not_E19": 25,
+  "S1_flag2020_eligible_panel": 471,
+  "E19_and_S1": 370
+ },
+ "file": "experiments/derived/confirm-v2/C1/eligibility-E19.csv",
+ "sha256": "ffabf1962f13e633d8b91b4a306ff81a5df6e378da091cab9a20cd9939b0523a",
+ "query_dir": "experiments/scratch/confirm-v2/C1/e19/county",
+ "secs": 289.2
+}

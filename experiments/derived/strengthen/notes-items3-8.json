@@ -1,0 +1,104 @@
+{
+ "label": "EXPLORATORY (development). Strengthening plan v2 items 3-8 incl. v2.1 refinements. 2022-2024 pilot events only for outcomes; 2020-2021 outage windows and all 2025 NFIRS data sealed (2020-2021 and 2025 enter item 8 through exposure only). Informs the confirmatory preregistration; not confirmatory evidence.",
+ "prespecified_utc": "2026-09-29T23:03:00Z",
+ "prespecified_note": "Everything under 'spec' was written before any items 3-8 outcome-bearing computation. Before writing it, only exposure-side facts were looked at (pilot event list, EAGLE-I MCC, ACS files, NFIRS layer field list) plus two logged technical test queries (one Fulton GA non-event week of hourly 311/321 counts, 2022-03-07..13; one 2022 353 row with time/apparatus fields) whose values were not used.",
+ "spec": {
+  "common": {
+   "instruments": "T (unfloored muT, as in E1 excess), G, L from scratch/panel/predictions.parquet (mean predictions unchanged by the item-2 variance fix). G is reported first (pilot primary rule); the item-2 rerun by the other agent may change the primary; all three are reported on common rows (all three predictions finite).",
+   "outcome_rows": "Only local wall-clock hours 2022-01-01 00:00 .. 2024-12-31 23:00 of the panel are ever loaded for outcomes (pyarrow row filter on hour >= 2022-01-01); windows are clipped to this range. So no 2019-2021 outcome (hence nothing inside a 2020-2021 outage window) and no 2025 outcome is read.",
+   "data_quality_rule": "Exclude county-years whose EAGLE-I modelled customers (MCC.csv) are < 50% of ACS occupied housing units (B25002_E002; ACS 2019-2023 5-year; Connecticut legacy counties ACS 2017-2021 as in geo.py). MCC is one value per county, so an excluded county is excluded in every year. Applied to outage and placebo counties in items 3-7 and to block enumeration in item 8. Counties and county-years (county x event-year among eligible outage/placebo candidates) excluded are reported. Sensitivity for item 3: no DQ rule.",
+   "bootstrap": "2,000 event resamples (events are the independence unit), percentile 95% intervals, numpy default_rng(SEED 20260929 + item offset).",
+   "onset_bands": "Local clock hour of the county's (pseudo-)onset: 00-06, 06-12, 12-18, 18-24.",
+   "share20_tiers": "ACS share of housing units in >= 20-unit structures (counties.parquet share20). Tertiles and top decile, county-unweighted, over the counties that are reporting-adequate in at least one of 2022-2024 and pass the DQ rule. Fixed before any outcome is read."
+  },
+  "item3_event_study_did": {
+   "events": "Pilot events (2022-2024, >= 20,000 customers out in a county) with >= 1 outage county.",
+   "outage_counties": "Episode counties of the event, reporting-adequate in the event's start year, DQ-pass. County onset t_c = first pilot-definition episode onset of the county in the event (UTC -> county local, DST-aware as in estimate.to_local).",
+   "placebo_counties": "Hazard-only placebo counties of the same event: reporting-adequate in the event year, DQ-pass, not an episode county of the event, centroid within 250 km of the event centroid (mean episode-county centroid, as in the pilot R), peak fraction out < 1% over the county's own window k = -24..+72. Pseudo-onset = UTC onset of the nearest (centroid distance) episode county of the event (any episode county, eligible or not).",
+   "window": "Relative hour k = local hour - local (pseudo-)onset hour, k = -24..+72, clipped to 2022-01-01..2024-12-31 local.",
+   "segments": "S_pre = -24..-7 (pre-trend), S_lead = -6..-1 (counted toward the outage effect: recording lag), S_0 = 0..23, S_1 = 24..47, S_2 = 48..72.",
+   "estimator": "Excess x = y - mu. For event e and segment s: rho_es = sum_P x / sum_P mu (hazard-only relative excess of the event's placebo counties). Outage-attributable excess of outage county c in hour k: x_ck - mu_ck rho_e,s(k). Event total tau_e = sum over outage counties and k = -6..+72. Pre-trend per event: same quantity over -24..-7. If an event has no placebo county (or sum_P mu = 0 in a segment), rho_es = pooled rho_s over all events' placebo counties (recomputed in each bootstrap replicate); the number of such events is reported, and a sensitivity drops them.",
+   "estimands": "Pooled total excess tau = sum_e tau_e; mean per event tau/n_events; per 100,000 customers out = 1e5 tau / sum_e N_e with N_e = sum over outage counties of the peak hourly mean customers out in k = 0..72. Secondary denominator: newly-out customers (sum of positive hourly increments over k = -6..72).",
+   "event_study_profile": "delta_k = sum_e sum_c (x_ck - mu_ck rho_e,s(k)) for each k in -24..72, event-bootstrap CI; also by segment.",
+   "pretrend_test": "Primary: 95% CI of the pooled pre-period sum over k = -24..-7 contains 0. Secondary: joint Wald test of the 18 hourly delta_k (bootstrap covariance, chi-square 18 df) and slope of delta_k on k over -24..-7 (bootstrap CI). Pass = primary CI contains 0 and joint p >= 0.05.",
+   "leverage_robust_variants": "(a) pooled with event bootstrap; (b) leave-one-event-out range of the per-100k rate and mean per event; (c) without the pre-named top-leverage event 1154 (Hurricane Beryl, 55% of onset3 leverage in X4) and, additionally, without the event with the largest share of sum N_e; (d) median over events of event-level excess per 100,000 customers out (bootstrap CI), also restricted to events with N_e >= 10,000.",
+   "stratification": "By onset band (county onset local hour) and by share20 tier of the outage county (descriptive): county-level contributions with their event's rho.",
+   "sensitivities": "No DQ rule; drop events without placebo counties; placebo radius 150 km; hourly rho_ek instead of segment rho; placebo pseudo-onset = event start; hazard scaling per 100,000 residents instead of per unit of mu; outage windows of a county that overlap an earlier window of the same county dropped.",
+   "instrument_invariance": "Per-100k rate under T and L relative to G (K3-style % deviation)."
+  },
+  "item4_dense_metro": {
+   "tier": "Dense-metro = top decile of share20 (defined in common). Tertiles T1-T3 reported for the gradient.",
+   "relaxed_episode": "Hourly mean customers out >= max(2,000; 1% of MCC) for >= 2 consecutive UTC hours (events.episodes logic with thresholds changed), onsets 2022-01-02 .. 2024-12-28 UTC.",
+   "relaxed_events": "All relaxed episodes linked with the pilot rule (centroids within 250 km, onsets within 24 h; single linkage).",
+   "windows": "Outage county = relaxed-episode county reporting-adequate in the onset year, DQ-pass; onset = its first relaxed onset in the event; a county window is dropped if its onset is within 96 h after the onset of an earlier kept outage window of the same county. Placebo: as in item 3 relative to the relaxed event (not a relaxed-episode county of the event; peak fraction < 1% over -24..+72; within 250 km; pseudo-onset = nearest relaxed-episode county onset).",
+   "estimand": "Item-3 DiD (segment rho per relaxed event) by tier of the outage county; excess per 100,000 customers out (peak in 0..72) and per event (tier total / relaxed events with >= 1 outage county in the tier), totals over -6..72 and over -6..23. Also dense-metro restricted to relaxed events that are not pilot-definition (max county peak < 20,000). Descriptive secondary; not co-primary (v2.1)."
+  },
+  "item5_rescue_unit_hours_and_staging": {
+   "pull": "NFIRS 353 rows 2022-2024 (INC_TYPE='353', no geometry), fields OBJECTID, ALARM, ARRIVAL, LU_CLEAR, SUP_APP, EMS_APP, OTH_APP, SUP_PER, EMS_PER, OTH_PER; joined to scratch/nfirs/rows_353.parquet by (layer, OBJECTID) so AID filtering, county and hour assignment are unchanged. Logged in outcome-access.jsonl.",
+   "units": "ALARM/ARRIVAL/LU_CLEAR are epoch ms holding local wall-clock time (as ALARM in the pilot). Incident duration D = (LU_CLEAR - ALARM) h; valid if 0 < D <= 12 h; otherwise imputed with the county median of valid D (fallback: national median); apparatus A = SUP_APP + EMS_APP + OTH_APP (nulls = 0; A = 0 -> 1). Rescue-unit-hours U = A x D. Response time ARRIVAL - ALARM (valid 0..60 min) descriptive.",
+   "expected": "Expected unit-hours = mu x u_c, u_c = county mean U per 353 incident over non-outage (panel nonout) 2022-2024 hours outside every item-3 outage window, shrunk to the share20-tertile mean with weight n_c/(n_c + 20).",
+   "estimand": "Item-3 DiD with y -> hourly U and mu -> mu u_c: excess rescue-unit-hours per 100,000 customers out (peak), pooled and by share20 tier and onset band; incident-hours (A = 1) as a variant.",
+   "staging_rule": "Frozen on development data at the end of item 5 and written to derived/strengthen/staging-rule-frozen.json with a sha256. Form: at a county's recorded onset (k = 0) predict E6 = B6_c + OUT0/1e5 x r_cell, where B6_c = sum over the next 6 local hours of the county's frozen hour-of-week baseline 353 rate (2022-2024 non-outage hours), OUT0 = customers out in the onset hour, r_cell = development DiD excess 353 in k = 0..5 per 100,000 customers out at onset for the cell (share20 tier x day/night where night = 00-06 onset band, pooled cells if a cell has < 10 events). Trigger if E6 >= 1. Development performance reported in-sample and leave-one-event-out. 2025 one-time scoring protocol (metrics, success criteria) documented, not executed."
+  },
+  "item6_medical_co_outcome": {
+   "pull": "Server-side aggregated counts only (no rows): per county x time interval, where INC_TYPE IN ('311','321') AND AID not in 3,4,5 AND ALARM in [a, b), county polygon filter (pull_allinc.esri), grouped by INC_TYPE and EXTRACT(YEAR/MONTH/DAY/HOUR FROM ALARM). Counties = item-3 outage and placebo counties (primary placebo rule); intervals = union over their windows of [window start - 57 days, window end], clipped to 2022-01-01 .. 2024-12-31 local, split by calendar year (layer). Logged.",
+   "drift_pull": "Aggregated totals only: state x INC_TYPE counts for 311, 321 and all incidents in layers 2019, 2022, 2023, 2024; county x INC_TYPE annual totals (311, 321) for the item-6 counties in 2019, 2022, 2023, 2024. 2020 and 2021 are not queried (seal-conservative), so drift across 2020-2021 is not observed.",
+   "counterfactuals": "Tm: mean count at the same local hour-of-week over the previous 4 weeks' non-outage hours (panel nonout), fallback previous 8 weeks. Gm (primary): per (county, window) Poisson GLM on non-outage hours in [window start - 56 d, window start): hour-of-day FE + day-of-week FE + holiday + standardized tmin, tmax, precip, wind + linear trend; predicted for the window.",
+   "estimand": "Item-3 DiD (same windows, segments, rho, pre-trend test, per 100,000 customers out) for 321, 311 and 321+311.",
+   "drift_diagnostics": "National and state 321 and 311 counts and share of all incidents by year; county-year totals: year-over-year log changes, counties with > 50% change; development DiD by event year (2022, 2023, 2024) and the baseline level by year."
+  },
+  "item7_robustness": {
+   "estimands": "Item-3 per-100k rate and mean per event (353, G/T/L) and item-6 321 rate (Gm).",
+   "variants": "Leave-one-event-out range; hurricanes excluded; top-leverage event (1154) excluded; median event-level estimate; random-effects (DerSimonian-Laird on event-level rates per 100k with Poisson-approximate variances) prediction interval of the per-event effect.",
+   "hurricane_events": "Pilot events starting within [landfall - 2 d, landfall + 4 d] of a hurricane's U.S. landfall (NHC) with an episode state in the storm's affected states: Fiona 2022-09-18 PR; Ian 2022-09-28 FL,SC,NC,VA; Nicole 2022-11-10 FL,GA; Idalia 2023-08-30 FL,GA,SC,NC; Beryl 2024-07-08 TX,LA; Debby 2024-08-05 FL,GA,SC,NC; Ernesto 2024-08-14 PR; Francine 2024-09-11 LA,MS; Helene 2024-09-26 FL,GA,SC,NC,TN,VA; Milton 2024-10-09 FL. Sensitivity 'all tropical cyclones' adds Alex 2022-06-04 FL; Colin 2022-07-02 SC,NC; Kay 2022-09-09 CA; Hilary 2023-08-20 CA,NV; Harold 2023-08-22 TX; Lee 2023-09-16 ME,MA,NH; Ophelia 2023-09-23 NC,VA,MD; Alberto 2024-06-19 TX; PTC Eight 2024-09-16 NC,SC."
+  },
+  "item8_power": {
+   "blocks": "2020-2021 (existing 2019-2024 event build; eligibility.csv) and 2025 (EAGLE-I 2025 build from X7; eligibility from 2024 aggregates) and combined; pilot event definition, item-3 window/placebo rules and DQ rule, exposure only.",
+   "method": "(a) Stratified event resampling: each block event is replaced by a development event from the same quartile of N_e (customers out), 2,000 replicate blocks; the replicate distribution of the block estimator gives the projected 95% width; power = share of replicates whose interval (shifted to the assumed effect) excludes 0. (b) Design-based: event-level residual variance model Var(tau_e - R N_e) = phi (M_O,e + M_O,e^2 / M_P,e) fitted on development events, applied to block events' expected counts (G predictions for 2020-2021; county training mean rate x hours for 2025). Effects: development estimate, half of it, development lower bound. Estimands: 353 DiD per-100k rate (G) and 321 DiD per-100k rate (Gm; block expected 321 counts from the counties' 2022-2024 baseline rates, population-scaled for counties without development data)."
+  }
+ },
+ "deviations": [
+  {
+   "t_utc": "2026-09-29T23:25:17Z",
+   "text": "DEVIATION (post hoc, added 2026-09-29 ~23:24Z after the first item-3/item-4 runs (23:15-23:20Z)): the prespecified event-specific placebo relative excess rho_es = XP_es/MP_es is unstable when an event's placebo expected count is tiny relative to its outage expected count (item 3: 73 of 147 events have MO/MP > 1 under G, e.g. Helene MO 50.6 vs MP 0.16, so one placebo rescue more or less moves the event total by ~50; item 4 dense decile: Miami-Dade -412, Broward -295 from such ratios; G 95% CI for dense-decile pilot-size events -22.8 to 12.3 per 100k). Added two estimators, reported alongside the prespecified one everywhere: (i) eb_rho, empirical-Bayes credibility shrinkage rho_es = (XP_es + kappa_s rho_s)/(MP_es + kappa_s) with rho_s the pooled placebo relative excess (recomputed in each bootstrap replicate) and kappa_s = rbar/v from a method-of-moments between-event variance of the placebo observed/expected ratios (Poisson within-event variance), kappa fixed at its full-sample value in the bootstrap; (ii) pooled_rho (kappa = inf). The prespecified estimator stays labelled event_rho; nothing is replaced. The same estimator set is used in items 4-7."
+  },
+  {
+   "t_utc": "2026-09-29T23:38:34Z",
+   "text": "OPERATIONAL REPAIR (item 6, 2026-09-29 ~23:38Z, after the first item-6 run at 23:36Z): the per-window Gm Poisson GLM exploded when predicting storm days whose standardized weather lay far outside the 56-day calm training range (311 expected count 1.2e10; 321 Gm expected 41% above Tm). Gm prediction now clamps each standardized weather covariate to its training [min, max] and holds the trend at its last training value (no extrapolation). The Gm model form is unchanged; Tm is unaffected."
+  },
+  {
+   "t_utc": "2026-09-29T23:44:02Z",
+   "text": "DEVIATION item 8 (after the first power run at 23:41Z, changed ~23:43Z): the prespecified design-based variance model fitted by non-negative least squares put all variance on rate heterogeneity (phi = 0) and failed its development self-check (353 G width 0.95 vs bootstrap 1.36; 321 Gm 18.2 vs 31.4). Replaced by V_e Poisson (phi = 1) + sigma2 N_e^2 with sigma2 by moments, and a calibration factor that scales the design-based SE so the development self-check reproduces the development bootstrap width; uncalibrated and calibrated figures are both in item8_power.json. The stratified-resampling projection (prespecified, method a) passes its self-check unchanged and is the primary projection."
+  }
+ ],
+ "operational_notes": [
+  {
+   "t_utc": "2026-09-29T23:25:17Z",
+   "text": "Item 3 first run (23:15Z) reported events_without_placebo = 53 using instrument T; under T the unfloored predictions are 0 in some small placebo counties so their expected count is 0 and the pooled rho is used. Under G 19 events use the pooled rho in 0-23 h (17 events have no placebo window). Reporting fixed to per-instrument counts; estimates unchanged."
+  },
+  {
+   "t_utc": "2026-09-29T23:44:02Z",
+   "text": "Item 6 pulls: 3,036 aggregated county x interval queries (<= 40 days each, none at the 2,000-row page limit), 0 missing files, 0 counts outside the intervals; drift: state x type totals for 2019, 2022, 2023, 2024 and 1,920 county-year totals (480 counties x 4 years). No 2020, 2021 or 2025 NFIRS query was made (all logged in outcome-access.jsonl)."
+  },
+  {
+   "t_utc": "2026-09-29T23:44:02Z",
+   "text": "Item 6 Gm: for windows whose 56-day training period had < 336 usable non-outage hours the Gm prediction is missing (window dropped from common rows); for counties with < 10 counts in training (non-reporting for that code) likewise; sparse series (< 200 training counts) use 4 six-hour bands + weekend instead of 24 hour + 7 day dummies. Poisson fit with ridge 1.0 on non-intercept terms. Windows with no common row are dropped from the item-6 DiD so non-reporting counties do not dilute the per-100k denominator."
+  },
+  {
+   "t_utc": "2026-09-29T23:44:02Z",
+   "text": "Item 5 staging rule: the frozen JSON (derived/strengthen/staging-rule-frozen.json) contains the r cells, the share20 cutpoints, the hour-of-week profile and county cmean (2022-2024 non-outage hours outside item-3 outage windows); its sha256 is recorded in item5_rescue_unit_hours.json. It was NOT scored on 2025."
+  },
+  {
+   "t_utc": "2026-09-29T23:50:00Z",
+   "text": "Item 7 random-effects summary (DerSimonian-Laird on event rates per 100k customers out, events with N >= 10,000): events with zero expected count (no common rows) are excluded and each event's variance is floored at one count, after the first run showed two zero-variance events (zero expected count) collapsing the pooled mean to 0."
+  },
+  {
+   "t_utc": "2026-09-29T23:50:00Z",
+   "text": "Staging-rule freeze is write-once: a rerun of item 5 recomputes the rule and keeps the existing frozen file only if the recomputation is identical (verified: sha256 40db277bf9d1fd11b6c53d6a0beb447a2eb3ff915090ef41518e6ed4bcc5792c, status 'existing frozen file kept (recomputation identical)'); otherwise it writes staging-rule-recomputed-mismatch.json and flags a mismatch."
+  },
+  {
+   "t_utc": "2026-09-29T23:49:42Z",
+   "text": "Item 2 (other agent, derived/strengthen/instrument-validity-v2.json, read only) reports primary_instrument_v2 = L after the variance fix. Items 3-8 were specified with G listed first (pilot rule then in force) and report T, G and L throughout; mean predictions are unchanged, so the L rows are the primary-instrument results. Items 5 (staging-rule r cells) and 8 (projections) were computed with G; their L analogues are not separately frozen."
+  }
+ ]
+}

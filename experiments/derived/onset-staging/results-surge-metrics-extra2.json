@@ -1,0 +1,141 @@
+{
+  "label": "POST HOC, EXPLORATORY: development block only (2022-2024); research/onset-staging-model-plan.md Amendment 6 (added after Amendment 5's results were seen)",
+  "target": "NFIRS 353 rescues in the county in local hours 0 to 5 after the recorded onset",
+  "check": "every forecast's mean Poisson deviance equals results-surge-learn.json (rel_tol 1e-9)",
+  "primary_train_2022_2023_test_2024": {
+    "n_onsets": 201,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 2.083180558319107,
+        "ranked_probability_score": 0.7446749342458878,
+        "dawid_sebastiani_score": 2.4627984310548907
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.4676884973282571,
+        "ranked_probability_score": 0.4984942360576771,
+        "dawid_sebastiani_score": 2.6610233405732893
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.4656295071142993,
+        "ranked_probability_score": 0.5197415690758657,
+        "dawid_sebastiani_score": 2.1038637963697493
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 1.5202678439725723,
+        "ranked_probability_score": 0.5291989951290006,
+        "dawid_sebastiani_score": 1.5810985211891102
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 2.1456182004579736,
+        "ranked_probability_score": 0.6315644565549182,
+        "dawid_sebastiani_score": 6.97837342154632
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 1.5347748309607132,
+        "ranked_probability_score": 0.5285825596804858,
+        "dawid_sebastiani_score": 1.6301905976977318
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.5162221674348904,
+        "ranked_probability_score": 0.5203525318109902,
+        "dawid_sebastiani_score": 1.4821561891634993
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 1.5065583494333352,
+        "ranked_probability_score": 0.5251022672914296,
+        "dawid_sebastiani_score": 1.5479842803876593
+      }
+    }
+  },
+  "secondary_train_2022_test_2023": {
+    "n_onsets": 187,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 1.395486411827081,
+        "ranked_probability_score": 0.48589416386974843,
+        "dawid_sebastiani_score": 1.3084403511018796
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.097333367805111,
+        "ranked_probability_score": 0.40638288312808524,
+        "dawid_sebastiani_score": 0.8701261209266444
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.0670520108833699,
+        "ranked_probability_score": 0.4078540701173404,
+        "dawid_sebastiani_score": 0.6092130243040286
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 0.9672444065494332,
+        "ranked_probability_score": 0.37561037260239705,
+        "dawid_sebastiani_score": 0.3273966676254493
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 1.794119857223224,
+        "ranked_probability_score": 0.48872016348532327,
+        "dawid_sebastiani_score": 6.780222804905796
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 0.9976203122865496,
+        "ranked_probability_score": 0.3887494576524419,
+        "dawid_sebastiani_score": 0.3567021785419934
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.0828348240967505,
+        "ranked_probability_score": 0.4046180779562451,
+        "dawid_sebastiani_score": 0.5980447518741211
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 0.9934020516085542,
+        "ranked_probability_score": 0.390892390713291,
+        "dawid_sebastiani_score": 0.28563924304800153
+      }
+    }
+  },
+  "secondary_leave_one_year_out": {
+    "n_onsets": 508,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 1.7435557300200315,
+        "ranked_probability_score": 0.6046927854068712,
+        "dawid_sebastiani_score": 2.029874554749394
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.2911033846636182,
+        "ranked_probability_score": 0.46812843327537174,
+        "dawid_sebastiani_score": 1.4470599836488889
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.3014209698417893,
+        "ranked_probability_score": 0.4725176758159829,
+        "dawid_sebastiani_score": 1.3908889060262826
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 1.268138347363086,
+        "ranked_probability_score": 0.46257288540592584,
+        "dawid_sebastiani_score": 0.9795708762345423
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 1.7483930574856936,
+        "ranked_probability_score": 0.5557339199693486,
+        "dawid_sebastiani_score": 4.211728840447964
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 1.3145830232240818,
+        "ranked_probability_score": 0.47448569405394947,
+        "dawid_sebastiani_score": 1.1266320454385548
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.3432568528746367,
+        "ranked_probability_score": 0.48848725962872036,
+        "dawid_sebastiani_score": 1.037831360493961
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 1.2976647265056422,
+        "ranked_probability_score": 0.47377463335514297,
+        "dawid_sebastiani_score": 1.0159511185242034
+      }
+    }
+  },
+  "runtime_secs": 51.8
+}

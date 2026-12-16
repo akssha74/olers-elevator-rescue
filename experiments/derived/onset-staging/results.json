@@ -1,0 +1,1265 @@
+{
+  "label": "POST HOC, EXPLORATORY: development block only (2022-2024); research/onset-staging-model-plan.md",
+  "target": "at least one NFIRS 353 rescue in the county in local hours 0 to 5 after the recorded onset",
+  "inputs": [
+    "log_out0",
+    "frac0",
+    "share20",
+    "log_units20",
+    "log_pop",
+    "hod_sin",
+    "hod_cos",
+    "night",
+    "weekend",
+    "mon_sin",
+    "mon_cos",
+    "tmin",
+    "tmax",
+    "precip",
+    "wind",
+    "snow_depth",
+    "log_cmean",
+    "B6"
+  ],
+  "seed": 20261004,
+  "bootstrap": "event bootstrap, 2000 resamples, 95% percentile",
+  "descriptive": {
+    "2022": {
+      "onsets": 120,
+      "events": 35,
+      "onsets_with_rescue": 41
+    },
+    "2023": {
+      "onsets": 187,
+      "events": 58,
+      "onsets_with_rescue": 74
+    },
+    "2024": {
+      "onsets": 201,
+      "events": 54,
+      "onsets_with_rescue": 50
+    },
+    "weather_missing_share": 0.011811023622047244
+  },
+  "primary_train_2022_2023_test_2024": {
+    "n_onsets": 201,
+    "n_events": 54,
+    "onsets_with_rescue": 50,
+    "metrics": {
+      "S0_customers_out": {
+        "roc_auc": {
+          "est": 0.6815894039735099,
+          "ci95": [
+            0.5807076898877653,
+            0.7710805384797562
+          ]
+        },
+        "average_precision": {
+          "est": 0.4524996207074885,
+          "ci95": [
+            0.3039930462261145,
+            0.6037287517834423
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 20,
+            "captured_onsets": 11,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.22,
+              "ci95": [
+                0.11472615499254844,
+                0.361750483558994
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.8181818181818181,
+              "ci95": [
+                1.2142857142857142,
+                3.5
+              ]
+            }
+          },
+          "20pct": {
+            "stagings": 40,
+            "captured_onsets": 18,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.36,
+              "ci95": [
+                0.23255813953488372,
+                0.47619047619047616
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.2222222222222223,
+              "ci95": [
+                1.5,
+                4.500961538461533
+              ]
+            }
+          },
+          "30pct": {
+            "stagings": 60,
+            "captured_onsets": 24,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.48,
+              "ci95": [
+                0.35294117647058826,
+                0.6071428571428571
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.5,
+              "ci95": [
+                1.8148148148148149,
+                4.200357142857141
+              ]
+            }
+          }
+        }
+      },
+      "S1_baseline_only": {
+        "roc_auc": {
+          "est": 0.7465562913907284,
+          "ci95": [
+            0.6806282882592464,
+            0.8408088977588644
+          ]
+        },
+        "average_precision": {
+          "est": 0.6138404116232887,
+          "ci95": [
+            0.5176192849644032,
+            0.7305226420704894
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 20,
+            "captured_onsets": 17,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.34,
+              "ci95": [
+                0.2545454545454545,
+                0.47368421052631576
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.1764705882352942,
+              "ci95": [
+                1.0,
+                1.3847222222222215
+              ]
+            },
+            "captured_minus_S0": 6
+          },
+          "20pct": {
+            "stagings": 40,
+            "captured_onsets": 24,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.48,
+              "ci95": [
+                0.3870784457478006,
+                0.6111394557823128
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.6666666666666667,
+              "ci95": [
+                1.2999074074074075,
+                2.3684210526315788
+              ]
+            },
+            "captured_minus_S0": 6
+          },
+          "30pct": {
+            "stagings": 60,
+            "captured_onsets": 29,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.58,
+              "ci95": [
+                0.48385752688172046,
+                0.7222222222222222
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.0689655172413794,
+              "ci95": [
+                1.6,
+                3.0
+              ]
+            },
+            "captured_minus_S0": 5
+          }
+        },
+        "auc_minus_S0": {
+          "est": 0.06496688741721857,
+          "ci95": [
+            0.010062731109242712,
+            0.1568324791884432
+          ]
+        },
+        "adds_value_beyond_outage_size": null
+      },
+      "M1_logistic": {
+        "roc_auc": {
+          "est": 0.7178807947019867,
+          "ci95": [
+            0.6525425574637711,
+            0.8048843042535889
+          ]
+        },
+        "average_precision": {
+          "est": 0.5620669880983541,
+          "ci95": [
+            0.46012254510025813,
+            0.6793030480479836
+          ]
+        },
+        "brier": {
+          "est": 0.17926008199145382,
+          "ci95": [
+            0.14231568532570674,
+            0.2123124833859659
+          ]
+        },
+        "mean_predicted_minus_observed": {
+          "est": 0.09397831121835645,
+          "ci95": [
+            0.020982812978050526,
+            0.1876575942773931
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 20,
+            "captured_onsets": 14,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.28,
+              "ci95": [
+                0.19992424242424245,
+                0.4043051861702125
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.4285714285714286,
+              "ci95": [
+                1.0909090909090908,
+                2.1
+              ]
+            },
+            "captured_minus_S0": 3
+          },
+          "20pct": {
+            "stagings": 40,
+            "captured_onsets": 21,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.42,
+              "ci95": [
+                0.3272541743970315,
+                0.5517241379310345
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.9047619047619047,
+              "ci95": [
+                1.4074074074074074,
+                2.866874999999999
+              ]
+            },
+            "captured_minus_S0": 3
+          },
+          "30pct": {
+            "stagings": 60,
+            "captured_onsets": 27,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.54,
+              "ci95": [
+                0.43997560975609756,
+                0.6666666666666666
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.2222222222222223,
+              "ci95": [
+                1.647011385199241,
+                3.4705882352941178
+              ]
+            },
+            "captured_minus_S0": 3
+          }
+        },
+        "auc_minus_S0": {
+          "est": 0.03629139072847687,
+          "ci95": [
+            -0.016982144984007998,
+            0.11770929596857464
+          ]
+        },
+        "adds_value_beyond_outage_size": false
+      },
+      "M2_gradient_boosting": {
+        "roc_auc": {
+          "est": 0.6611920529801324,
+          "ci95": [
+            0.5723967679227547,
+            0.7581614940144491
+          ]
+        },
+        "average_precision": {
+          "est": 0.4221806872327691,
+          "ci95": [
+            0.2744986611632228,
+            0.5974720308686795
+          ]
+        },
+        "brier": {
+          "est": 0.2190896702426224,
+          "ci95": [
+            0.17062976339777192,
+            0.26322850391900565
+          ]
+        },
+        "mean_predicted_minus_observed": {
+          "est": 0.08588644574640011,
+          "ci95": [
+            0.005435050897419994,
+            0.1884116171136061
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 20,
+            "captured_onsets": 9,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.18,
+              "ci95": [
+                0.09301726204747063,
+                0.2926829268292683
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.2222222222222223,
+              "ci95": [
+                1.3846153846153846,
+                4.166666666666667
+              ]
+            },
+            "captured_minus_S0": -2
+          },
+          "20pct": {
+            "stagings": 40,
+            "captured_onsets": 18,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.36,
+              "ci95": [
+                0.25,
+                0.5357360627177699
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.2222222222222223,
+              "ci95": [
+                1.565217391304348,
+                3.3529411764705883
+              ]
+            },
+            "captured_minus_S0": 0
+          },
+          "30pct": {
+            "stagings": 60,
+            "captured_onsets": 26,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.52,
+              "ci95": [
+                0.42857142857142855,
+                0.65625
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.3076923076923075,
+              "ci95": [
+                1.7692307692307692,
+                3.4445833333333327
+              ]
+            },
+            "captured_minus_S0": 2
+          }
+        },
+        "auc_minus_S0": {
+          "est": -0.020397350993377472,
+          "ci95": [
+            -0.084382019388418,
+            0.060151706171707515
+          ]
+        },
+        "adds_value_beyond_outage_size": false
+      },
+      "M3_random_forest": {
+        "roc_auc": {
+          "est": 0.7120529801324503,
+          "ci95": [
+            0.6392037629138588,
+            0.8019793356664967
+          ]
+        },
+        "average_precision": {
+          "est": 0.5242489479512037,
+          "ci95": [
+            0.4084333294894563,
+            0.6724493524504304
+          ]
+        },
+        "brier": {
+          "est": 0.18678160418306247,
+          "ci95": [
+            0.148541207852771,
+            0.22218952847624276
+          ]
+        },
+        "mean_predicted_minus_observed": {
+          "est": 0.11412997202191025,
+          "ci95": [
+            0.042797126378844814,
+            0.20685556365168944
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 20,
+            "captured_onsets": 14,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.28,
+              "ci95": [
+                0.1935342388228636,
+                0.40816326530612246
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.4285714285714286,
+              "ci95": [
+                1.0714285714285714,
+                2.0
+              ]
+            },
+            "captured_minus_S0": 3
+          },
+          "20pct": {
+            "stagings": 40,
+            "captured_onsets": 22,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.44,
+              "ci95": [
+                0.3392781476997579,
+                0.6
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.8181818181818181,
+              "ci95": [
+                1.36,
+                2.7222222222222223
+              ]
+            },
+            "captured_minus_S0": 4
+          },
+          "30pct": {
+            "stagings": 60,
+            "captured_onsets": 25,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.5,
+              "ci95": [
+                0.4090909090909091,
+                0.631578947368421
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.4,
+              "ci95": [
+                1.8108108108108107,
+                3.631860902255638
+              ]
+            },
+            "captured_minus_S0": 1
+          }
+        },
+        "auc_minus_S0": {
+          "est": 0.030463576158940464,
+          "ci95": [
+            -0.015484636662679335,
+            0.09567698539327951
+          ]
+        },
+        "adds_value_beyond_outage_size": false
+      },
+      "M4_neural_network": {
+        "roc_auc": {
+          "est": 0.6821192052980133,
+          "ci95": [
+            0.60306993006993,
+            0.766464523396164
+          ]
+        },
+        "average_precision": {
+          "est": 0.49178564999634944,
+          "ci95": [
+            0.36182499129441115,
+            0.6402020623434552
+          ]
+        },
+        "brier": {
+          "est": 0.26393910499269224,
+          "ci95": [
+            0.20683411396321907,
+            0.3186916866563633
+          ]
+        },
+        "mean_predicted_minus_observed": {
+          "est": 0.09135336292789684,
+          "ci95": [
+            0.001692316759544751,
+            0.20012483887816326
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 20,
+            "captured_onsets": 12,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.24,
+              "ci95": [
+                0.13723262032085562,
+                0.41025641025641024
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.6666666666666667,
+              "ci95": [
+                1.1818181818181819,
+                2.583749999999998
+              ]
+            },
+            "captured_minus_S0": 1
+          },
+          "20pct": {
+            "stagings": 40,
+            "captured_onsets": 21,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.42,
+              "ci95": [
+                0.30434782608695654,
+                0.6129032258064516
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.9047619047619047,
+              "ci95": [
+                1.3928183229813664,
+                2.6842105263157894
+              ]
+            },
+            "captured_minus_S0": 3
+          },
+          "30pct": {
+            "stagings": 60,
+            "captured_onsets": 23,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.46,
+              "ci95": [
+                0.3249831081081081,
+                0.6250892857142852
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 2.608695652173913,
+              "ci95": [
+                1.8927579365079366,
+                4.11127450980392
+              ]
+            },
+            "captured_minus_S0": -1
+          }
+        },
+        "auc_minus_S0": {
+          "est": 0.0005298013245034205,
+          "ci95": [
+            -0.06624951704819858,
+            0.07998801704242835
+          ]
+        },
+        "adds_value_beyond_outage_size": false
+      }
+    },
+    "M2_permutation_importance_auc_drop": {
+      "B6": {
+        "mean": 0.05132649006622511,
+        "sd": 0.02213151490566446
+      },
+      "log_out0": {
+        "mean": 0.018408609271523123,
+        "sd": 0.021804005844059244
+      },
+      "log_cmean": {
+        "mean": 0.011731788079470151,
+        "sd": 0.010880296389535703
+      },
+      "tmax": {
+        "mean": 0.005584768211920488,
+        "sd": 0.004044721219928621
+      },
+      "hod_cos": {
+        "mean": 0.0013165562913906954,
+        "sd": 0.0017671892272788149
+      },
+      "tmin": {
+        "mean": 0.0005781456953641867,
+        "sd": 0.008825289678318334
+      },
+      "night": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "weekend": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "frac0": {
+        "mean": -0.0007072847682119577,
+        "sd": 0.005037440453671293
+      },
+      "snow_depth": {
+        "mean": -0.0022119205298013456,
+        "sd": 0.0012261495958710517
+      },
+      "wind": {
+        "mean": -0.0028132450331126223,
+        "sd": 0.0044657223602024764
+      },
+      "log_pop": {
+        "mean": -0.003393377483443759,
+        "sd": 0.005801060806247948
+      },
+      "log_units20": {
+        "mean": -0.0036708609271523585,
+        "sd": 0.006253148007695013
+      },
+      "mon_cos": {
+        "mean": -0.004336423841059648,
+        "sd": 0.00441731763146306
+      },
+      "mon_sin": {
+        "mean": -0.005497350993377526,
+        "sd": 0.003301947107292198
+      },
+      "hod_sin": {
+        "mean": -0.009554304635761622,
+        "sd": 0.003666666261314932
+      },
+      "precip": {
+        "mean": -0.015884105960264946,
+        "sd": 0.007139010646130878
+      },
+      "share20": {
+        "mean": -0.021960927152317927,
+        "sd": 0.007541376850984238
+      }
+    },
+    "M1_standardized_coefficients": {
+      "log_out0": 0.5317341194392896,
+      "frac0": -0.024022610814836632,
+      "share20": 0.050805492529027295,
+      "log_units20": -0.25373400919050004,
+      "log_pop": -0.11934061107652866,
+      "hod_sin": 0.04733792212989252,
+      "hod_cos": -0.3768992246032557,
+      "night": 0.004117872902933274,
+      "weekend": -0.06519498825204409,
+      "mon_sin": 0.09521323165177259,
+      "mon_cos": 0.38053969908461494,
+      "tmin": -0.05452987242780145,
+      "tmax": 0.49179057906993595,
+      "precip": -0.08210899310528509,
+      "wind": -0.12501866188458235,
+      "snow_depth": 0.17055240778485795,
+      "log_cmean": 1.0503254505073445,
+      "B6": 0.3520189538150546
+    }
+  },
+  "secondary_leave_one_year_out": {
+    "n_onsets": 508,
+    "n_events": 147,
+    "onsets_with_rescue": 165,
+    "metrics": {
+      "S0_customers_out": {
+        "roc_auc": {
+          "est": 0.7034720381659159,
+          "ci95": [
+            0.6456209669109866,
+            0.7562526725670672
+          ]
+        },
+        "average_precision": {
+          "est": 0.53111988626543,
+          "ci95": [
+            0.44403741343267744,
+            0.6253981751957991
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 51,
+            "captured_onsets": 33,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.2,
+              "ci95": [
+                0.13902459791863764,
+                0.2739804305283757
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.5454545454545454,
+              "ci95": [
+                1.2432227682227681,
+                2.0455681818181812
+              ]
+            }
+          },
+          "20pct": {
+            "stagings": 102,
+            "captured_onsets": 59,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.3575757575757576,
+              "ci95": [
+                0.2823493323709852,
+                0.43512621177352123
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.728813559322034,
+              "ci95": [
+                1.445868725868726,
+                2.153947368421052
+              ]
+            }
+          },
+          "30pct": {
+            "stagings": 152,
+            "captured_onsets": 79,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.47878787878787876,
+              "ci95": [
+                0.39324839486356344,
+                0.5625
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.9240506329113924,
+              "ci95": [
+                1.6195366132723112,
+                2.3974397590361445
+              ]
+            }
+          }
+        }
+      },
+      "S1_baseline_only": {
+        "roc_auc": {
+          "est": 0.7867567806343315,
+          "ci95": [
+            0.7440898563423182,
+            0.8305086866798075
+          ]
+        },
+        "average_precision": {
+          "est": 0.6967859688229953,
+          "ci95": [
+            0.6303977269214068,
+            0.7655658886920715
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 51,
+            "captured_onsets": 45,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.2727272727272727,
+              "ci95": [
+                0.2192952415284787,
+                0.3295470416455053
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.1333333333333333,
+              "ci95": [
+                1.0434782608695652,
+                1.2545771670190273
+              ]
+            },
+            "captured_minus_S0": 12
+          },
+          "20pct": {
+            "stagings": 102,
+            "captured_onsets": 72,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.43636363636363634,
+              "ci95": [
+                0.36722244509076324,
+                0.5081103234381923
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.4166666666666667,
+              "ci95": [
+                1.2537313432835822,
+                1.646287878787878
+              ]
+            },
+            "captured_minus_S0": 13
+          },
+          "30pct": {
+            "stagings": 152,
+            "captured_onsets": 96,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.5818181818181818,
+              "ci95": [
+                0.5129709796376463,
+                0.6494396551724138
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.5833333333333333,
+              "ci95": [
+                1.4081533584307508,
+                1.8533414634146341
+              ]
+            },
+            "captured_minus_S0": 17
+          }
+        },
+        "auc_minus_S0": {
+          "est": 0.08328474246841566,
+          "ci95": [
+            0.0316786713005291,
+            0.12997999418603098
+          ]
+        },
+        "adds_value_beyond_outage_size": null
+      },
+      "M1_logistic": {
+        "roc_auc": {
+          "est": 0.73829843625762,
+          "ci95": [
+            0.6936744960734404,
+            0.7817866613102024
+          ]
+        },
+        "average_precision": {
+          "est": 0.6118152743918277,
+          "ci95": [
+            0.5365582924925372,
+            0.6843926183200932
+          ]
+        },
+        "brier": {
+          "est": 0.18720194327638545,
+          "ci95": [
+            0.16697287764222465,
+            0.20832430922615325
+          ]
+        },
+        "mean_predicted_minus_observed": {
+          "est": -0.004476410466862812,
+          "ci95": [
+            -0.04467728188838037,
+            0.04241269965157347
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 51,
+            "captured_onsets": 38,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.23030303030303031,
+              "ci95": [
+                0.17525773195876287,
+                0.28378596338273754
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.3421052631578947,
+              "ci95": [
+                1.125,
+                1.6820141065830712
+              ]
+            },
+            "captured_minus_S0": 5
+          },
+          "20pct": {
+            "stagings": 102,
+            "captured_onsets": 65,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.3939393939393939,
+              "ci95": [
+                0.32557678110003696,
+                0.4577211706828983
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.5692307692307692,
+              "ci95": [
+                1.3529411764705883,
+                1.8837590545177276
+              ]
+            },
+            "captured_minus_S0": 6
+          },
+          "30pct": {
+            "stagings": 152,
+            "captured_onsets": 82,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.49696969696969695,
+              "ci95": [
+                0.4249810606060606,
+                0.5694711538461537
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.853658536585366,
+              "ci95": [
+                1.5813842746400886,
+                2.2462499999999994
+              ]
+            },
+            "captured_minus_S0": 3
+          }
+        },
+        "auc_minus_S0": {
+          "est": 0.03482639809170418,
+          "ci95": [
+            -0.014407347387850072,
+            0.08241864929608056
+          ]
+        },
+        "adds_value_beyond_outage_size": false
+      },
+      "M2_gradient_boosting": {
+        "roc_auc": {
+          "est": 0.6992137114586093,
+          "ci95": [
+            0.6525362858046103,
+            0.7458859074716058
+          ]
+        },
+        "average_precision": {
+          "est": 0.5451609940791221,
+          "ci95": [
+            0.45313435500035976,
+            0.6398658125788453
+          ]
+        },
+        "brier": {
+          "est": 0.21598613088095345,
+          "ci95": [
+            0.19034885611652363,
+            0.24179474507103518
+          ]
+        },
+        "mean_predicted_minus_observed": {
+          "est": 0.0022232291899617618,
+          "ci95": [
+            -0.04068511487339496,
+            0.05302667197172175
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 51,
+            "captured_onsets": 35,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.21212121212121213,
+              "ci95": [
+                0.1575284746806218,
+                0.2713205980066445
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.457142857142857,
+              "ci95": [
+                1.1841970998925886,
+                1.8823529411764706
+              ]
+            },
+            "captured_minus_S0": 2
+          },
+          "20pct": {
+            "stagings": 102,
+            "captured_onsets": 62,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.37575757575757573,
+              "ci95": [
+                0.30905594405594405,
+                0.44086355439791625
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.6451612903225807,
+              "ci95": [
+                1.375,
+                2.0625
+              ]
+            },
+            "captured_minus_S0": 3
+          },
+          "30pct": {
+            "stagings": 152,
+            "captured_onsets": 80,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.48484848484848486,
+              "ci95": [
+                0.41446898496240603,
+                0.5581431017263518
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.9,
+              "ci95": [
+                1.6530504833512354,
+                2.2597536025618217
+              ]
+            },
+            "captured_minus_S0": 1
+          }
+        },
+        "auc_minus_S0": {
+          "est": -0.004258326707306526,
+          "ci95": [
+            -0.05468517987778471,
+            0.04413337493356589
+          ]
+        },
+        "adds_value_beyond_outage_size": false
+      },
+      "M3_random_forest": {
+        "roc_auc": {
+          "est": 0.7240568954854669,
+          "ci95": [
+            0.677465033836123,
+            0.7703983911206933
+          ]
+        },
+        "average_precision": {
+          "est": 0.5728422706275841,
+          "ci95": [
+            0.4897062969060277,
+            0.6660532101199125
+          ]
+        },
+        "brier": {
+          "est": 0.18904799561370325,
+          "ci95": [
+            0.16848881163766632,
+            0.2094057494673893
+          ]
+        },
+        "mean_predicted_minus_observed": {
+          "est": 0.009043161324128857,
+          "ci95": [
+            -0.03348284900088589,
+            0.05755078090649627
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 51,
+            "captured_onsets": 34,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.20606060606060606,
+              "ci95": [
+                0.15315085493656921,
+                0.25735294117647056
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.5,
+              "ci95": [
+                1.2093023255813953,
+                1.9311457174638482
+              ]
+            },
+            "captured_minus_S0": 1
+          },
+          "20pct": {
+            "stagings": 102,
+            "captured_onsets": 67,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.40606060606060607,
+              "ci95": [
+                0.33749808282208593,
+                0.4748715428650251
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.5223880597014925,
+              "ci95": [
+                1.3084901800327333,
+                1.859375
+              ]
+            },
+            "captured_minus_S0": 8
+          },
+          "30pct": {
+            "stagings": 152,
+            "captured_onsets": 82,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.49696969696969695,
+              "ci95": [
+                0.42232097760817106,
+                0.568972148541114
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.853658536585366,
+              "ci95": [
+                1.608646800195408,
+                2.2121306818181816
+              ]
+            },
+            "captured_minus_S0": 3
+          }
+        },
+        "auc_minus_S0": {
+          "est": 0.020584857319551064,
+          "ci95": [
+            -0.0189818080678266,
+            0.05865692311641095
+          ]
+        },
+        "adds_value_beyond_outage_size": false
+      },
+      "M4_neural_network": {
+        "roc_auc": {
+          "est": 0.6866507642017847,
+          "ci95": [
+            0.6454413096372956,
+            0.7295041783718884
+          ]
+        },
+        "average_precision": {
+          "est": 0.5516296112630278,
+          "ci95": [
+            0.4693125961867443,
+            0.6330018953134284
+          ]
+        },
+        "brier": {
+          "est": 0.2543598256906488,
+          "ci95": [
+            0.22312272087695292,
+            0.28316479029623776
+          ]
+        },
+        "mean_predicted_minus_observed": {
+          "est": -0.014270044843804675,
+          "ci95": [
+            -0.07065047310168539,
+            0.04392521731876259
+          ]
+        },
+        "budgets": {
+          "10pct": {
+            "stagings": 51,
+            "captured_onsets": 33,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.2,
+              "ci95": [
+                0.14705466932535727,
+                0.25925925925925924
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.5454545454545454,
+              "ci95": [
+                1.2580645161290323,
+                1.9333333333333333
+              ]
+            },
+            "captured_minus_S0": 0
+          },
+          "20pct": {
+            "stagings": 102,
+            "captured_onsets": 60,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.36363636363636365,
+              "ci95": [
+                0.2937062937062937,
+                0.43828603783639747
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.7,
+              "ci95": [
+                1.4258709981167608,
+                2.083405172413793
+              ]
+            },
+            "captured_minus_S0": 1
+          },
+          "30pct": {
+            "stagings": 152,
+            "captured_onsets": 81,
+            "captured_share_of_onsets_with_rescue": {
+              "est": 0.4909090909090909,
+              "ci95": [
+                0.4108054412027922,
+                0.5714457417582416
+              ]
+            },
+            "stagings_per_captured_onset": {
+              "est": 1.876543209876543,
+              "ci95": [
+                1.6022159090909092,
+                2.2502016129032247
+              ]
+            },
+            "captured_minus_S0": 2
+          }
+        },
+        "auc_minus_S0": {
+          "est": -0.016821273964131134,
+          "ci95": [
+            -0.06545392438260307,
+            0.03094225247315166
+          ]
+        },
+        "adds_value_beyond_outage_size": false
+      }
+    },
+    "per_year_auc": {
+      "2022": {
+        "S0_customers_out": 0.7631985180611299,
+        "S1_baseline_only": 0.7774004322321705,
+        "M1_logistic": 0.71040444581661,
+        "M2_gradient_boosting": 0.6850879901204076,
+        "M3_random_forest": 0.7270762581043532,
+        "M4_neural_network": 0.6779870330348874
+      },
+      "2023": {
+        "S0_customers_out": 0.7033006457785219,
+        "S1_baseline_only": 0.8240851470939966,
+        "M1_logistic": 0.8155943554173642,
+        "M2_gradient_boosting": 0.758789763214542,
+        "M3_random_forest": 0.7727816311887109,
+        "M4_neural_network": 0.7218368811289164
+      },
+      "2024": {
+        "S0_customers_out": 0.6815894039735099,
+        "S1_baseline_only": 0.7465562913907284,
+        "M1_logistic": 0.7178807947019867,
+        "M2_gradient_boosting": 0.6611920529801324,
+        "M3_random_forest": 0.7120529801324503,
+        "M4_neural_network": 0.6821192052980133
+      }
+    }
+  },
+  "runtime_secs": 141.6
+}

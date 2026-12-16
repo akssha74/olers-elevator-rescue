@@ -1,0 +1,263 @@
+{
+ "note": "every input is read-only; paths are relative to the study root; many are untracked local records",
+ "inputs": [
+  {
+   "path": "experiments/derived/confirm-v2/C1/results.json",
+   "bytes": 26492,
+   "sha256": "c11cc67eaf762fab5b9519dbf99e478a8fd62978a718dedd81016192aff7ef44",
+   "role": "frozen C1 results"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/C2/c2-calibration.json",
+   "bytes": 14163,
+   "sha256": "5466da0d2140c6c7c7585651ab3e97fe612d20bbfe54e1db1e09987536a77897",
+   "role": "published C2 calibration (null, power)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/C2/results.json",
+   "bytes": 9749,
+   "sha256": "4ad447465bca8b901e7a853ba3e796e057e613a0724c5141ae13e36f82596c27",
+   "role": "frozen C2 results"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/main_n27.npz",
+   "bytes": 329369,
+   "sha256": "10a7b2573d9c04246ca8c5e196cb87556cc21ff778e76cda910b7603f0aa8282",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/main_n30.npz",
+   "bytes": 329986,
+   "sha256": "9d0b242d311a2d5c103811a679f6b0c3f3591d723faa20b39794b74c6521ccd5",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/main_n33.npz",
+   "bytes": 330194,
+   "sha256": "953b1f3b4bd7ee49d3dd10c3011e2438d43bf2e64ff3fe9d5d69feebdfe4ef4a",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/main_n36.npz",
+   "bytes": 331378,
+   "sha256": "c27c5761ac9f1fe52e0ed3a0dd8393d8dbcbe13fff15de42e0cd0301c867976d",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/main_n46.npz",
+   "bytes": 332387,
+   "sha256": "96faaca054d1a6b81a9cf8b5c0fbafe3dad12c2c8103766ec79b92c4de762aee",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/validation_hours_n27.npz",
+   "bytes": 329216,
+   "sha256": "1fbd9e5f431c809ffa76a78cd2151f71a1b4d0f8c893b54d856ef1490b43a8bd",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/validation_hours_n30.npz",
+   "bytes": 329955,
+   "sha256": "140453e2b6ddfecf137a2c1262a58a602f5fb89896cff374a09febf185eade48",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/validation_hours_n33.npz",
+   "bytes": 330517,
+   "sha256": "b115eb4ffa33de97141729ca75374f084d0b661217a4be4f8052af701fe6b852",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/validation_hours_n36.npz",
+   "bytes": 331082,
+   "sha256": "7e4ac95cd92b198ade0dbe12dce9ecb9ac83abe7fa127846775cd1ea64eeeaf1",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/abs/replicates/validation_hours_n46.npz",
+   "bytes": 332000,
+   "sha256": "dff9f5e4f5ff96c673af1df5007f9283058f684b3a384f22b039eaf0a88f9344",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1-calibration.json",
+   "bytes": 585583,
+   "sha256": "b964351bc3c3800d54f81abee83f7b3de01520a9bc1f5a2e7f575112ebacd057",
+   "role": "published C1 calibration (verification target)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1n/abs/replicates/main_n19.npz",
+   "bytes": 637247,
+   "sha256": "50d36aede9d4169aef7a7abfe18b80901d3324d8f69280763bce38862779d70a",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1n/abs/replicates/main_n26.npz",
+   "bytes": 639437,
+   "sha256": "fb934a3920247037aaec617543877fa7f0515f32e083628f68aa040f5eabf555",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1n/abs/replicates/validation_hours_n19.npz",
+   "bytes": 635716,
+   "sha256": "3bb3d3db3fff2a5d085ad142602341144890434305b63f41497279082980c1ee",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1n/abs/replicates/validation_hours_n26.npz",
+   "bytes": 638994,
+   "sha256": "d3c01deaeab060247c7b99dc071519afa753fa0f83bf6d10966f43c6c01f8c5d",
+   "role": "C1 A null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1n/replicates/main_n19.npz",
+   "bytes": 635184,
+   "sha256": "f930c215c31b00c8daac74109da1fca8e26574eea5b8e6b3476e63a5e3ff6b7c",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1n/replicates/main_n26.npz",
+   "bytes": 654283,
+   "sha256": "1bfa3488f7afa9363cfabd8efc4a68e52475af816c00dfb1cc43a9144c90634e",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1n/replicates/validation_hours_n19.npz",
+   "bytes": 632640,
+   "sha256": "0f2335771c7a525d4c201558e3db9c9b3827d5c992493510333dd65f4cbd1a85",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/c1n/replicates/validation_hours_n26.npz",
+   "bytes": 653883,
+   "sha256": "84bb6f575b61154e2d5aa8eb5f6497a608a72d4d6b23d2e6038f4d22f962630c",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/main_n27.npz",
+   "bytes": 657127,
+   "sha256": "b3a312a853354a9bfc910a6802e23b803d4634e65c7465159b7b1242b0259bf0",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/main_n30.npz",
+   "bytes": 660841,
+   "sha256": "f393101bcc569a6c98a908d64fbe94ace196df7ce62e6a90d47bef3c6875b338",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/main_n33.npz",
+   "bytes": 665727,
+   "sha256": "0c824c0bb783f1fdc0f3b2820516459b9db8c1df09601bb8f3dfcd1d7762db43",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/main_n36.npz",
+   "bytes": 668783,
+   "sha256": "ae336787e9ef5d6c2a0f4acd4afea166ea64635ef8df453c17264ca0ae26991f",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/main_n46.npz",
+   "bytes": 672188,
+   "sha256": "0f01e63c5a2dde40999314af41e52444eadafbaf9a0d89e22a6048bef4587f73",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/validation_hours_n27.npz",
+   "bytes": 654624,
+   "sha256": "214c444e8fd4178f9260fb059cd721f2fb01891d48b17a53d6c7b8552d0449cd",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/validation_hours_n30.npz",
+   "bytes": 660738,
+   "sha256": "700dbab9f48711342efb04eebaa97e8cd78334a87222222cb43c350b8e3f6d1e",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/validation_hours_n33.npz",
+   "bytes": 663953,
+   "sha256": "2c618adef525a4d6caeff5c6d0bce99a3483623a91e076a23540af98075cdfd6",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/validation_hours_n36.npz",
+   "bytes": 665798,
+   "sha256": "6c352483fccf949f89166ced9de9dd567f07b9d620019f2fce9caf151ebedb10",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm-v2/calibration/replicates/validation_hours_n46.npz",
+   "bytes": 671163,
+   "sha256": "a8f04699d938054347b4291b9f4860be2412aa907fa39c60c859e7aa2437dd4a",
+   "role": "C1 SR null and injected-effect replicates (saved by the original calibration)"
+  },
+  {
+   "path": "experiments/derived/confirm/a1_8-calibration.json",
+   "bytes": 27806,
+   "sha256": "f03bce1ffec0f8f9ab8fdfaecd92707ca1628fe3fb7540a816a71af25a1f8e7a",
+   "role": "published Test 1 calibration (A1.8)"
+  },
+  {
+   "path": "experiments/derived/confirm/pooled.json",
+   "bytes": 429593,
+   "sha256": "4c30913c7b6faae856d33867c03b53cf357c083c10e60b7061018e1d444dcf7e",
+   "role": "frozen Test 1 results"
+  },
+  {
+   "path": "experiments/scratch/confirm-v2/C2/calibration/null.csv",
+   "bytes": 151026,
+   "sha256": "d2ea72e97ea720a1e395e0a14e76b9bfe16fd955d83bc0ed07c27c22ab2973f7",
+   "role": "C2 placebo-week-shift null replicates (saved)"
+  },
+  {
+   "path": "experiments/scratch/post-unseal/d4/main.json",
+   "bytes": 2080,
+   "sha256": "34c442f285c463c1bcbb5479042d4d35dd8c3dd9dcc06478656d32c14189fd12",
+   "role": "D4 placebo pre-trend summary"
+  },
+  {
+   "path": "experiments/scratch/post-unseal/d4/main_147_replicates.npy",
+   "bytes": 48128,
+   "sha256": "30c68d2a30277161836445a166dd9c3d211e8dcdf4945fc3165f86c15da16668",
+   "role": "D4 placebo pre-trend replicates"
+  },
+  {
+   "path": "experiments/scratch/post-unseal/d4/main_47_replicates.npy",
+   "bytes": 48128,
+   "sha256": "a7564b6d3d37007b3fe67bfdb777b77d59e4f39697c4a8be127bc541ca592167",
+   "role": "D4 placebo pre-trend replicates"
+  },
+  {
+   "path": "experiments/scratch/post-unseal/d4/main_90_replicates.npy",
+   "bytes": 48128,
+   "sha256": "90675437ec70234c8c48cf7b3d8170f010db5b0ff97d3ba6b463822887897e45",
+   "role": "D4 placebo pre-trend replicates"
+  },
+  {
+   "path": "experiments/scratch/post-unseal/d4/validation_hours.json",
+   "bytes": 2093,
+   "sha256": "4cf115e1afc00624f924da0f914fbb9e00a7ac903f83ce92e2344c1c2301a51f",
+   "role": "D4 placebo pre-trend summary"
+  },
+  {
+   "path": "experiments/scratch/post-unseal/d4/validation_hours_147_replicates.npy",
+   "bytes": 48128,
+   "sha256": "cae4e3fe79d8b42c19bfb40634648888f1e367ea65a48f2eeb47894ebab815a7",
+   "role": "D4 placebo pre-trend replicates"
+  },
+  {
+   "path": "experiments/scratch/post-unseal/d4/validation_hours_47_replicates.npy",
+   "bytes": 48128,
+   "sha256": "753d18a5584c746b73641e043f8b662596fdd652f93d7f91159767423cbcc8b6",
+   "role": "D4 placebo pre-trend replicates"
+  },
+  {
+   "path": "experiments/scratch/post-unseal/d4/validation_hours_90_replicates.npy",
+   "bytes": 48128,
+   "sha256": "16deafe2a1dc640a36b5fa2fe8a2e368515b637a79e0d2fd66e019bb64b0c0bc",
+   "role": "D4 placebo pre-trend replicates"
+  }
+ ]
+}

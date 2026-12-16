@@ -1,0 +1,53 @@
+{
+ "headline": [
+  true,
+  16,
+  0
+ ],
+ "a_placebo_in_time": [
+  true,
+  53,
+  0
+ ],
+ "b_day_night": [
+  true,
+  23,
+  0
+ ],
+ "c_dose_response": [
+  true,
+  38,
+  0
+ ],
+ "d_duration": [
+  true,
+  287,
+  0
+ ],
+ "e_onset_share": [
+  true,
+  11,
+  0
+ ],
+ "f_per_event_excess": [
+  true,
+  82,
+  0
+ ],
+ "g_any_rescue_0_5": [
+  true,
+  17,
+  0
+ ],
+ "h_multiple_of_day": [
+  true,
+  8,
+  0
+ ],
+ "d3_SR_F0": [
+  true,
+  3,
+  0
+ ]
+}
+DRY RUN PASS 5.2 s

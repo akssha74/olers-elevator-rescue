@@ -1,0 +1,768 @@
+{
+ "label": "REHEARSAL on SYNTHETIC outcomes (code-path test of the sealed steps). Not data; no sealed outcome read.",
+ "B2_uninformative": false,
+ "result_for_R2": "with_completeness_rule",
+ "with_completeness_rule": {
+  "primary_event_rho_L_per_100k_customers_out": {
+   "est": -0.7628428432727453,
+   "ci95": [
+    -4.10285735114035,
+    1.0110292897797162
+   ]
+  },
+  "primary_interval_method": "percentile",
+  "primary_ci95_used": [
+   -4.10285735114035,
+   1.0110292897797162
+  ],
+  "primary_ci95_percentile": [
+   -4.10285735114035,
+   1.0110292897797162
+  ],
+  "primary_ci95_bca": [
+   -6.581478618887701,
+   0.7349958237129652
+  ],
+  "primary_p_two_sided": 0.5227386306846576,
+  "p_value_method": "two-sided P value by inversion of the interval the block's decision rule reads (Amendments A1.11, A2.2): the smallest alpha at which the (1 - alpha) event-bootstrap interval excludes 0 - for B1 and pooled the BCa interval shifted down by the A1.8 main-arm null mean at the block's event count (offset-shift.json), i.e. H0: rate = shift; for B2 the unshifted percentile interval (interval-config.json). Resample correction (k + 1) / (B + 1), k = min(#{b <= shift}, #{b >= shift}) of the B = 2,000 resamples (BCa: tail level (#{b <= shift} + 1) / (B + 2) mapped through the BCa bias and acceleration). The unshifted P value is reported beside it.",
+  "primary_offset_shift_A2_2": 0.0,
+  "primary_est_shifted": -0.7628428432727453,
+  "primary_ci95_unshifted": [
+   -4.10285735114035,
+   1.0110292897797162
+  ],
+  "primary_p_two_sided_unshifted": 0.5227386306846576,
+  "coverage_below_0.90_disclosed": false,
+  "calibration_A2_3": {
+   "arm": "sensitivity_validation_hours",
+   "sizes": [
+    46,
+    47
+   ],
+   "false_positive_rate_percentile": {
+    "46": 0.096,
+    "47": 0.092
+   },
+   "false_positive_rate_bca": {
+    "46": 0.119,
+    "47": 0.108
+   },
+   "switch_to_bca": false,
+   "interval": "percentile",
+   "false_positive_rate_used_interval": {
+    "46": 0.096,
+    "47": 0.092
+   },
+   "coverage_used_interval": {
+    "46": 0.904,
+    "47": 0.922
+   },
+   "power_lower_gt_0_used_interval": {
+    "46": 0.934,
+    "47": 0.952
+   },
+   "null_mean_estimate": {
+    "46": -0.0034839336033179345,
+    "47": 0.02765979914839868
+   },
+   "coverage_below_0.90_disclose": false
+  },
+  "A1_3_bounds": {
+   "observed_minus_expected_no_placebo_adjustment_L_per_100k": {
+    "est": 2.2144878362592437,
+    "ci95": [
+     1.0786225513367405,
+     4.591923877568255
+    ]
+   },
+   "eb_rho_L_per_100k": {
+    "est": 0.6708060031245207,
+    "ci95": [
+     -0.3821929261827933,
+     1.885628637111503
+    ]
+   },
+   "role": "reported beside the primary; robustness report, not a claim (A1.3, A1.5)"
+  },
+  "A1_6_two_clock": {
+   "share_353_excess_k_-6_23_event_rho_L": {
+    "est": 0.791884809213327,
+    "ci95": [
+     -3.612605553462604,
+     5.170982702876684
+    ]
+   },
+   "share_321_excess_k_24_72_eb_rho_Gm": {
+    "est": 0.8002231297386572,
+    "ci95": [
+     -3.445268329239115,
+     5.469477381901605
+    ]
+   },
+   "definition": "A1.6: share of the total excess over k = -6..+72 that falls in k = -6..+23 (lead and first-day segments) for 353 (primary: event_rho, L) and in k = +24..+72 for 321 (eb_rho, Gm); event-bootstrap percentile intervals of the ratio; S4 claim criterion: both lower bounds > 0.5"
+  },
+  "A1_4_hazard_matched_event_rho_L": {
+   "est": -0.4821921959136532,
+   "ci95": [
+    -4.222408820753139,
+    1.61939745743318
+   ]
+  },
+  "lower_bound_gt_0": false,
+  "R4_pretrend_joint_wald_p_-24_-7": 3.937704402323661e-06,
+  "R4_pass_p_gt_0.05": false,
+  "interpretable": false,
+  "level_shift_adjusted_per_100k_customers_out": {
+   "est": -0.7877931553915692,
+   "ci95": [
+    -4.566461715262949,
+    1.2968621238147346
+   ]
+  },
+  "n_events": 44,
+  "n_outage_windows": 81,
+  "n_placebo_windows": 334,
+  "customers_out_peak_sum": 5580306.0,
+  "events_using_pooled_rho_in_0_23h": {
+   "T": 8,
+   "G": 8,
+   "L": 8
+  },
+  "instruments_event_rho_per_100k": {
+   "T": {
+    "est": 0.7365132065001967,
+    "ci95": [
+     -0.04843279402259783,
+     1.8552920381038425
+    ]
+   },
+   "G": {
+    "est": -0.9939775434052495,
+    "ci95": [
+     -5.619504521793158,
+     1.3315585250336872
+    ]
+   },
+   "L": {
+    "est": -0.7628428432727453,
+    "ci95": [
+     -4.10285735114035,
+     1.0110292897797162
+    ]
+   }
+  },
+  "estimators_L_per_100k": {
+   "event_rho": {
+    "est": -0.7628428432727453,
+    "ci95": [
+     -4.10285735114035,
+     1.0110292897797162
+    ]
+   },
+   "eb_rho": {
+    "est": 0.6708060031245207,
+    "ci95": [
+     -0.3821929261827933,
+     1.885628637111503
+    ]
+   },
+   "pooled_rho": {
+    "est": 0.6931318627246541,
+    "ci95": [
+     -0.2554289054356486,
+     1.9306137620504578
+    ]
+   }
+  },
+  "sensitivities_L_per_100k": {
+   "no_dq_rule": {
+    "event_rho": {
+     "est": -0.7361415944882128,
+     "ci95": [
+      -4.348932356742555,
+      1.1086781299386894
+     ]
+    },
+    "eb_rho": {
+     "est": 0.6879362410392382,
+     "ci95": [
+      -0.273958340551528,
+      2.0187891965481186
+     ]
+    }
+   },
+   "placebo_radius_150km": {
+    "event_rho": {
+     "est": -0.308220503631355,
+     "ci95": [
+      -2.8484346968672796,
+      1.463180530241443
+     ]
+    },
+    "eb_rho": {
+     "est": 0.5221116563762032,
+     "ci95": [
+      -0.673406683054898,
+      2.0958433833811903
+     ]
+    }
+   }
+  },
+  "leverage_event_rho_L": {
+   "loeo_per_100k": {
+    "min": -1.118901526462598,
+    "max": 0.18963285745712413,
+    "min_dropped_event": 20250355,
+    "max_dropped_event": 20250302
+   },
+   "median_event_rate_per_100k": {
+    "est": 0.7492620468177446,
+    "ci95": [
+     -0.33357666384759305,
+     3.4140505461639057
+    ]
+   },
+   "median_event_rate_per_100k_N_ge_10k": {
+    "est": 0.7492620468177446,
+    "ci95": [
+     -0.33357666384759305,
+     3.4140505461639057
+    ],
+    "n_events": 44
+   }
+  },
+  "density_T3_minus_T1_event_rho_per_100k": {
+   "T": {
+    "est": -2.5044806043108627,
+    "ci95": [
+     -6.382315598975887,
+     2.3869469635844855
+    ]
+   },
+   "G": {
+    "est": -10.96758410495116,
+    "ci95": [
+     -22.148032903414464,
+     -3.5737758583431307
+    ]
+   },
+   "L": {
+    "est": -8.85247753707435,
+    "ci95": [
+     -16.16482357074545,
+     -3.202997701354298
+    ]
+   }
+  },
+  "rescue_unit_hours_event_rho_per_100k": {
+   "T": {
+    "est": 1.3807121184467193,
+    "ci95": [
+     -0.22961861709333306,
+     3.9430618599231404
+    ]
+   },
+   "G": {
+    "est": -0.4712533102947864,
+    "ci95": [
+     -5.22969863678412,
+     3.0569143314947804
+    ]
+   },
+   "L": {
+    "est": -0.5003504002482749,
+    "ci95": [
+     -4.348122774577503,
+     2.3671932445711232
+    ]
+   }
+  },
+  "ems_321": {
+   "event_rho": {
+    "per_100k_Gm": {
+     "est": -1.8087998860622692,
+     "ci95": [
+      -9.765380022400572,
+      4.5156022221140875
+     ]
+    },
+    "pretrend_Gm": {
+     "joint_wald_p": 8.671990597841628e-06,
+     "pass": false
+    }
+   },
+   "eb_rho": {
+    "per_100k_Gm": {
+     "est": -1.8945149289830425,
+     "ci95": [
+      -10.151081139886971,
+      4.181349500055326
+     ]
+    },
+    "pretrend_Gm": {
+     "joint_wald_p": 1.4820390720649002e-05,
+     "pass": false
+    }
+   }
+  },
+  "ems_321_events": 28,
+  "drift": {
+   "national_by_year": {
+    "2024": {
+     "n_321": 126888.0,
+     "n_311": 247720.0,
+     "n_all": 1829069.0,
+     "share_321_of_all": 0.06937299795688408,
+     "share_311_of_all": 0.13543502186084833,
+     "ratio_311_to_321": 1.9522728705630161,
+     "states_reporting_321": 3
+    },
+    "2025": {
+     "n_321": 145406.0,
+     "n_311": 184928.0,
+     "n_all": 2001662.0,
+     "share_321_of_all": 0.07264263397116996,
+     "share_311_of_all": 0.09238722621501533,
+     "ratio_311_to_321": 1.271804464740107,
+     "states_reporting_321": 3
+    }
+   },
+   "years": [
+    2024,
+    2025
+   ],
+   "note": "B2 drift: 2025 queried at the B2 unseal; 2024 is a development year",
+   "state_share_321_by_year": {
+    "CA": {
+     "2024": 0.15360644589255124,
+     "2025": 0.05669713189984534
+    },
+    "FL": {
+     "2024": 0.06325683023651466,
+     "2025": 0.13459401373381558
+    },
+    "TX": {
+     "2024": 0.022993720427633257,
+     "2025": 0.059478203183750564
+    }
+   },
+   "county_321_year_over_year": {
+    "2024_2025": {
+     "counties_both_reporting": 300,
+     "started_reporting": 0,
+     "stopped_reporting": 0,
+     "median_log_change": 0.04974011720141046,
+     "share_abs_change_gt_50pct": 0.55,
+     "q10_q90_log_change": [
+      -1.3052294775976634,
+      1.4623916438979487
+     ],
+     "total_ratio": 1.0283972863969426,
+     "total_ratio_311": 0.9765543033737537
+    }
+   },
+   "county_totals_by_year": {
+    "2024": {
+     "n_321": 761939.0,
+     "n_311": 140111.0,
+     "counties_reporting_321": 300,
+     "counties": 300
+    },
+    "2025": {
+     "n_321": 783576.0,
+     "n_311": 136826.0,
+     "counties_reporting_321": 300,
+     "counties": 300
+    }
+   }
+  },
+  "no_active_warning_events": 8,
+  "no_active_warning_events_red_flag_ignored": 9
+ },
+ "without_completeness_rule": {
+  "primary_event_rho_L_per_100k_customers_out": {
+   "est": -13.968585884571015,
+   "ci95": [
+    -55.91619815845656,
+    0.614680731920603
+   ]
+  },
+  "primary_interval_method": "percentile",
+  "primary_ci95_used": [
+   -55.91619815845656,
+   0.614680731920603
+  ],
+  "primary_ci95_percentile": [
+   -55.91619815845656,
+   0.614680731920603
+  ],
+  "primary_ci95_bca": [
+   -82.13479040611297,
+   -0.03529362754978545
+  ],
+  "primary_p_two_sided": 0.1359320339830085,
+  "p_value_method": "two-sided P value by inversion of the interval the block's decision rule reads (Amendments A1.11, A2.2): the smallest alpha at which the (1 - alpha) event-bootstrap interval excludes 0 - for B1 and pooled the BCa interval shifted down by the A1.8 main-arm null mean at the block's event count (offset-shift.json), i.e. H0: rate = shift; for B2 the unshifted percentile interval (interval-config.json). Resample correction (k + 1) / (B + 1), k = min(#{b <= shift}, #{b >= shift}) of the B = 2,000 resamples (BCa: tail level (#{b <= shift} + 1) / (B + 2) mapped through the BCa bias and acceleration). The unshifted P value is reported beside it.",
+  "primary_offset_shift_A2_2": 0.0,
+  "primary_est_shifted": -13.968585884571015,
+  "primary_ci95_unshifted": [
+   -55.91619815845656,
+   0.614680731920603
+  ],
+  "primary_p_two_sided_unshifted": 0.1359320339830085,
+  "coverage_below_0.90_disclosed": false,
+  "calibration_A2_3": {
+   "arm": "sensitivity_validation_hours",
+   "sizes": [
+    46,
+    47
+   ],
+   "false_positive_rate_percentile": {
+    "46": 0.096,
+    "47": 0.092
+   },
+   "false_positive_rate_bca": {
+    "46": 0.119,
+    "47": 0.108
+   },
+   "switch_to_bca": false,
+   "interval": "percentile",
+   "false_positive_rate_used_interval": {
+    "46": 0.096,
+    "47": 0.092
+   },
+   "coverage_used_interval": {
+    "46": 0.904,
+    "47": 0.922
+   },
+   "power_lower_gt_0_used_interval": {
+    "46": 0.934,
+    "47": 0.952
+   },
+   "null_mean_estimate": {
+    "46": -0.0034839336033179345,
+    "47": 0.02765979914839868
+   },
+   "coverage_below_0.90_disclose": false
+  },
+  "A1_3_bounds": {
+   "observed_minus_expected_no_placebo_adjustment_L_per_100k": {
+    "est": 2.496066355667985,
+    "ci95": [
+     1.3042085811053366,
+     4.748872591616672
+    ]
+   },
+   "eb_rho_L_per_100k": {
+    "est": 0.31981942470027297,
+    "ci95": [
+     -1.1703545447020751,
+     1.683980071471706
+    ]
+   },
+   "role": "reported beside the primary; robustness report, not a claim (A1.3, A1.5)"
+  },
+  "A1_6_two_clock": {
+   "share_353_excess_k_-6_23_event_rho_L": {
+    "est": 0.49949540130178116,
+    "ci95": [
+     -0.39927563796440724,
+     1.7495346778249843
+    ]
+   },
+   "share_321_excess_k_24_72_eb_rho_Gm": {
+    "est": 0.8343000881992486,
+    "ci95": [
+     -3.805056758809106,
+     5.240277237058412
+    ]
+   },
+   "definition": "A1.6: share of the total excess over k = -6..+72 that falls in k = -6..+23 (lead and first-day segments) for 353 (primary: event_rho, L) and in k = +24..+72 for 321 (eb_rho, Gm); event-bootstrap percentile intervals of the ratio; S4 claim criterion: both lower bounds > 0.5"
+  },
+  "A1_4_hazard_matched_event_rho_L": {
+   "est": -13.620247961738695,
+   "ci95": [
+    -52.317811641435355,
+    0.9011006287603821
+   ]
+  },
+  "lower_bound_gt_0": false,
+  "R4_pretrend_joint_wald_p_-24_-7": 1.3985614839562288e-06,
+  "R4_pass_p_gt_0.05": false,
+  "interpretable": false,
+  "level_shift_adjusted_per_100k_customers_out": {
+   "est": -14.479310504078569,
+   "ci95": [
+    -56.962202070955705,
+    0.4107150196319687
+   ]
+  },
+  "n_events": 47,
+  "n_outage_windows": 97,
+  "n_placebo_windows": 389,
+  "customers_out_peak_sum": 6190772.75,
+  "events_using_pooled_rho_in_0_23h": {
+   "T": 8,
+   "G": 7,
+   "L": 7
+  },
+  "instruments_event_rho_per_100k": {
+   "T": {
+    "est": 0.2714188646652268,
+    "ci95": [
+     -0.7524940398500362,
+     1.2760149668136296
+    ]
+   },
+   "G": {
+    "est": -17.262807925577512,
+    "ci95": [
+     -66.27083149454917,
+     0.5142225945335007
+    ]
+   },
+   "L": {
+    "est": -13.968585884571015,
+    "ci95": [
+     -55.91619815845656,
+     0.614680731920603
+    ]
+   }
+  },
+  "estimators_L_per_100k": {
+   "event_rho": {
+    "est": -13.968585884571015,
+    "ci95": [
+     -55.91619815845656,
+     0.614680731920603
+    ]
+   },
+   "eb_rho": {
+    "est": 0.31981942470027297,
+    "ci95": [
+     -1.1703545447020751,
+     1.683980071471706
+    ]
+   },
+   "pooled_rho": {
+    "est": 0.904359824808842,
+    "ci95": [
+     8.03053421098105e-05,
+     2.1597468237139297
+    ]
+   }
+  },
+  "sensitivities_L_per_100k": {
+   "no_dq_rule": {
+    "event_rho": {
+     "est": -13.858552655310172,
+     "ci95": [
+      -50.49349540269805,
+      0.6038129485894644
+     ]
+    },
+    "eb_rho": {
+     "est": 0.34392325964733816,
+     "ci95": [
+      -1.116523198534342,
+      1.6836881853689956
+     ]
+    }
+   },
+   "placebo_radius_150km": {
+    "event_rho": {
+     "est": -0.1096220447306645,
+     "ci95": [
+      -2.3751798227112686,
+      1.673007307687735
+     ]
+    },
+    "eb_rho": {
+     "est": 0.9277762858212854,
+     "ci95": [
+      -0.09264794188209141,
+      2.4539066653043697
+     ]
+    }
+   }
+  },
+  "leverage_event_rho_L": {
+   "loeo_per_100k": {
+    "min": -18.441268255696453,
+    "max": -0.9432707969812232,
+    "min_dropped_event": 20250281,
+    "max_dropped_event": 20250310
+   },
+   "median_event_rate_per_100k": {
+    "est": 1.9218446023663043,
+    "ci95": [
+     -1.3187740647609385,
+     3.207257473390008
+    ]
+   },
+   "median_event_rate_per_100k_N_ge_10k": {
+    "est": 1.9218446023663043,
+    "ci95": [
+     -1.3187740647609385,
+     3.207257473390008
+    ],
+    "n_events": 47
+   }
+  },
+  "density_T3_minus_T1_event_rho_per_100k": {
+   "T": {
+    "est": -0.8032056050269558,
+    "ci95": [
+     -4.392164757560331,
+     4.549262347248498
+    ]
+   },
+   "G": {
+    "est": -62.582214505414896,
+    "ci95": [
+     -176.34407290445108,
+     -7.2181835490152295
+    ]
+   },
+   "L": {
+    "est": -50.21398231639186,
+    "ci95": [
+     -146.11829532777995,
+     -5.801536249434695
+    ]
+   }
+  },
+  "rescue_unit_hours_event_rho_per_100k": {
+   "T": {
+    "est": 0.6438739934417034,
+    "ci95": [
+     -1.6117812880966198,
+     2.994259007191222
+    ]
+   },
+   "G": {
+    "est": -18.060620910028497,
+    "ci95": [
+     -65.9041883732489,
+     1.5796638223481292
+    ]
+   },
+   "L": {
+    "est": -14.193081428592588,
+    "ci95": [
+     -54.58260682273933,
+     1.5303651069382969
+    ]
+   }
+  },
+  "ems_321": {
+   "event_rho": {
+    "per_100k_Gm": {
+     "est": -0.7794953934630665,
+     "ci95": [
+      -8.933967443530975,
+      6.0201750037752975
+     ]
+    },
+    "pretrend_Gm": {
+     "joint_wald_p": 0.00014571183588751868,
+     "pass": false
+    }
+   },
+   "eb_rho": {
+    "per_100k_Gm": {
+     "est": -1.9440628219950662,
+     "ci95": [
+      -10.256712512996526,
+      5.0027908002197465
+     ]
+    },
+    "pretrend_Gm": {
+     "joint_wald_p": 8.536525465829836e-05,
+     "pass": false
+    }
+   }
+  },
+  "ems_321_events": 32,
+  "drift": {
+   "national_by_year": {
+    "2024": {
+     "n_321": 126888.0,
+     "n_311": 247720.0,
+     "n_all": 1829069.0,
+     "share_321_of_all": 0.06937299795688408,
+     "share_311_of_all": 0.13543502186084833,
+     "ratio_311_to_321": 1.9522728705630161,
+     "states_reporting_321": 3
+    },
+    "2025": {
+     "n_321": 145406.0,
+     "n_311": 184928.0,
+     "n_all": 2001662.0,
+     "share_321_of_all": 0.07264263397116996,
+     "share_311_of_all": 0.09238722621501533,
+     "ratio_311_to_321": 1.271804464740107,
+     "states_reporting_321": 3
+    }
+   },
+   "years": [
+    2024,
+    2025
+   ],
+   "note": "B2 drift: 2025 queried at the B2 unseal; 2024 is a development year",
+   "state_share_321_by_year": {
+    "CA": {
+     "2024": 0.15360644589255124,
+     "2025": 0.05669713189984534
+    },
+    "FL": {
+     "2024": 0.06325683023651466,
+     "2025": 0.13459401373381558
+    },
+    "TX": {
+     "2024": 0.022993720427633257,
+     "2025": 0.059478203183750564
+    }
+   },
+   "county_321_year_over_year": {
+    "2024_2025": {
+     "counties_both_reporting": 300,
+     "started_reporting": 0,
+     "stopped_reporting": 0,
+     "median_log_change": 0.04974011720141046,
+     "share_abs_change_gt_50pct": 0.55,
+     "q10_q90_log_change": [
+      -1.3052294775976634,
+      1.4623916438979487
+     ],
+     "total_ratio": 1.0283972863969426,
+     "total_ratio_311": 0.9765543033737537
+    }
+   },
+   "county_totals_by_year": {
+    "2024": {
+     "n_321": 761939.0,
+     "n_311": 140111.0,
+     "counties_reporting_321": 300,
+     "counties": 300
+    },
+    "2025": {
+     "n_321": 783576.0,
+     "n_311": 136826.0,
+     "counties_reporting_321": 300,
+     "counties": 300
+    }
+   }
+  },
+  "no_active_warning_events": 8,
+  "no_active_warning_events_red_flag_ignored": 9
+ },
+ "completeness": {
+  "events_without_rule": 47,
+  "events_with_rule": 44,
+  "windows": 988,
+  "windows_kept": 876,
+  "national_months_failing_b": [
+   "2025-11"
+  ]
+ }
+}

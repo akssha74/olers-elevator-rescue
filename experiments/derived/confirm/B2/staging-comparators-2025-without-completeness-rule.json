@@ -1,0 +1,110 @@
+{
+ "label": "CONFIRMATORY block B2 (2025 events; final out-of-time confirmation), research/confirmatory-preregistration.md. Frozen development code (confirm.py -> strengthen.py).",
+ "t_utc": "2026-09-30T02:44:22Z",
+ "population": "without the A1.1 completeness rule (reported)",
+ "comparators_file": "experiments/derived/confirm/staging-comparators-frozen.json",
+ "comparators_sha256": "0987afcba2c246b9e5c088a2e52994f34a0f7207c629d537b0befc9cd45402bb",
+ "n_county_onsets": 97,
+ "n_events": 47,
+ "onsets_with_rescue_0_5h": 26,
+ "seed": 20261431,
+ "by_rule": {
+  "frozen_rule_E6": {
+   "triggers": 16,
+   "captured_onsets": 11,
+   "captured_share_of_onsets_with_rescue": {
+    "est": 0.4230769230769231,
+    "ci95": [
+     0.19047619047619047,
+     0.6428571428571429
+    ]
+   },
+   "triggers_per_captured_onset": {
+    "est": 1.4545454545454546,
+    "ci95": [
+     1.0666666666666667,
+     2.6687499999999886
+    ]
+   }
+  },
+  "a_customers_out_threshold": {
+   "triggers": 17,
+   "captured_onsets": 11,
+   "captured_share_of_onsets_with_rescue": {
+    "est": 0.4230769230769231,
+    "ci95": [
+     0.1724137931034483,
+     0.6470588235294118
+    ]
+   },
+   "triggers_per_captured_onset": {
+    "est": 1.5454545454545454,
+    "ci95": [
+     1.1111111111111112,
+     3.0
+    ]
+   }
+  },
+  "b_baseline_only": {
+   "triggers": 15,
+   "captured_onsets": 11,
+   "captured_share_of_onsets_with_rescue": {
+    "est": 0.4230769230769231,
+    "ci95": [
+     0.2631006864988558,
+     0.6
+    ]
+   },
+   "triggers_per_captured_onset": {
+    "est": 1.3636363636363635,
+    "ci95": [
+     1.0625,
+     2.1119047619047575
+    ]
+   }
+  },
+  "c_stage_always": {
+   "triggers": 97,
+   "captured_onsets": 26,
+   "captured_share_of_onsets_with_rescue": {
+    "est": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "triggers_per_captured_onset": {
+    "est": 3.730769230769231,
+    "ci95": [
+     2.6496590909090907,
+     5.750367647058821
+    ]
+   }
+  }
+ },
+ "paired_captured_difference_frozen_minus_comparator": {
+  "a_customers_out_threshold": {
+   "est": 0.0,
+   "ci95": [
+    -3.0,
+    3.0
+   ]
+  },
+  "b_baseline_only": {
+   "est": 0.0,
+   "ci95": [
+    -6.0,
+    6.0
+   ]
+  },
+  "c_stage_always": {
+   "est": -15.0,
+   "ci95": [
+    -22.025,
+    -8.0
+   ]
+  }
+ },
+ "frozen_rule_adds_value_beyond_outage_size": false,
+ "operational_rule_reported": "customers-out threshold (comparator a)"
+}

@@ -1,0 +1,32 @@
+{
+ "panel_counties": 632,
+ "gap_hours_filled": 83,
+ "exposure_years_loaded": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "heldout_weeks": 31,
+ "weeks_total": 314,
+ "rows": 33248256,
+ "eligible_county_years": {
+  "2020": 471,
+  "2021": 415,
+  "2022": 422,
+  "2023": 516,
+  "2024": 498
+ },
+ "eligible_v2_county_years": {
+  "2020": 301,
+  "2021": 268,
+  "2022": 284,
+  "2023": 343,
+  "2024": 349
+ },
+ "nonout_share_eligible": 0.5827512760769311,
+ "T_missing_share_eligible": 0.02150405205741747,
+ "weather_missing_share": 0.17759054790723458
+}

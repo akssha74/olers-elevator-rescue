@@ -1,0 +1,4 @@
+dev path check {"hours_compared": 13149, "observed_equal_outside_S": true, "A_CAD_dev_via_unseal_path": 11.772348042344229, "A_CAD_dev_calibration": 11.772348042344229, "A_CAD_equal": true, "extras_ran": ["montgomery_sick_person_share", "nyc_unoccupied_class"], "montgomery_sick_person_share_dev": {"onset_window_calls": 50, "onset_window_sick": 2, "non_sealed_calls": 7183, "non_sealed_sick": 102}}
+null 1.329 [-1.236, 3.902] 1.26 [0.82, 2.00] {'R3_A_CAD_lower_gt_0': False}
+injected_x11.77 16.850 [12.609, 21.748] 4.90 [3.16, 8.90] {'R3_A_CAD_lower_gt_0': True}
+REHEARSAL C2 PASS

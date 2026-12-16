@@ -1,0 +1,362 @@
+{
+ "label": "CONFIRM-v2 C2 task 3 (EAGLE-I exposure, raw null records, warnings, Census shares, CAD monthly all-call totals; no elevator row read)",
+ "definitions": "CONFIRM-v2 C2 tasks 3-4: outage onsets and control onsets in the CAD counties (exposure and all-call totals only).\n\nReads EAGLE-I hourly exposure, the raw-file EAGLE-I null records (v2_c2_nulls), the NWS warnings tables, the audit's\nusage spans and panel exposure flags, the Census dose shares (v2_c2_doses) and the CAD monthly ALL-call totals. No\nelevator row is read.\n\nOutage onsets (task 3, `onsets`). County x UTC-hour mean customers out (post_unseal_audit_city.hourly_city, 2014-11 ..\n2025-12, gap hours carried forward). Episodes: strengthen.relaxed_episodes(abs_thr=5000, frac_thr=0, min_h=4), i.e.\n>= 5,000 customers out for >= 4 consecutive hours; episodes of one county whose onsets lie within 24 h of the previous\nonset are one onset (post_unseal_audit_city.cluster). Per onset: UTC and local onset hour, peak customers out (cluster\npeak and peak in hours 0..+24), customer-hours in hours 0..+24 (UTC hours onset .. onset+24 inclusive), MCC customers,\nand:\n  (a) used/fresh exactly as post_unseal_audit_city (analysed NFIRS windows, item-6 321 intervals, development E1-FE\n      county-years, G/L training/validation rows); CITY extended to the C2 counties incl. Ramsey and Snohomish.\n  (b) clean pre-period: customers out < 1,000 at every UTC hour -24 .. -3.\n  (c) CAD coverage: local hours from onset -24 h - 56 days (8 baseline weeks) to onset +72 h inside the source's\n      label coverage (COVER).\n  (d) EAGLE-I coverage: every calendar month overlapping that span has county EAGLE-I rows on >= 80% of its days\n      (the audit's gaps: SF before 2018-06, Snohomish before 2019-07, Ramsey 2016-09..2017-03, New York and Richmond\n      2017-11..2019-09, ...), and the county is not New York County 36061 (EAGLE-I never observes Manhattan-scale\n      outages, audit section 3d).\n  (e) all-call completeness: every calendar month overlapping that span has an all-call total >= 50% of the\n      source's median month (NYC city-wide; Ramsey Medical/Fire rows; SF and Everett unit rows).\n  (f) null-record rule: the county has no raw EAGLE-I record with null customers_out whose run_start_time lies in\n      [onset - 24 h, onset + 25 h), i.e. UTC hours -24 .. +24 (raw 2014-2025 files, v2_c2_nulls).\nRole: passes (b)-(f) -> C2-confirm if fresh, C2-dev otherwise; else excluded. Also per onset: the VTEC W phenomena\n(red flag excluded, never-active dropped) active in the county within +/- 12 h of onset (issue <= onset + 12 h and\nexpire >= onset - 12 h, as confirm.window_warned), dose share s and D = peak x s (dose-shares.json), and an\ninformational overlap flag with the C1 2019 windows (derived/confirm-v2/C1/windows.csv; not a filter).\n\nControl onsets (task 4, `controls`). NWS VTEC significance-W warnings except FW (red flag) mapped to the county,\nnever-active rows dropped: study table (scratch/warnings_full_W_county.parquet) from 2018-12-01, C2 extension\n(scratch/confirm-v2/C2/warnings_W_county_2014_2018.parquet) before. Warning family of a county = the phenomena active\nwithin +/- 12 h of one or more of that county's C2 outage onsets (C2-confirm or C2-dev, before the control split).\nOnly warnings of the county's family enter; first active hour = UTC issue (VTEC begin) floored to the hour; family\nwarnings of one county within 24 h of the previous one are one onset. Kept if no >= 5,000 episode onset (any\nepisode, before merging) lies within +/- 72 h, county customers out < 1,000 at every UTC hour -24 .. +24, filters\n(c)-(e) as above and the null-record rule (f). Role by seeded hash: C2-dev-control if\nint(sha256(f'{fips}|{local_onset_iso}'), 16) % 2 == 0 else C2-confirm-control, local_onset_iso = naive local onset\nhour in ISO format (e.g. 2019-03-04T14:00:00). For accounting only, the same candidate and filter steps are also run\non all W warnings (no family restriction); counts go to controls-meta.json.\n\nusage: v2_c2_onsets.py onsets    -> derived/confirm-v2/C2/onsets.csv, episodes_5k.csv, onsets-meta.json\n       v2_c2_onsets.py controls  -> derived/confirm-v2/C2/controls.csv, controls-meta.json (needs onsets.csv)\n",
+ "cad_coverage_local": {
+  "seattle": [
+   "2003-11-08 00:00:00",
+   "2026-09-29 00:00:00"
+  ],
+  "sf": [
+   "2000-04-13 00:00:00",
+   "2026-09-29 00:00:00"
+  ],
+  "nyc": [
+   "2019-08-16 00:00:00",
+   "2026-06-30 00:00:00"
+  ],
+  "cincinnati": [
+   "2015-01-02 00:00:00",
+   "2026-09-28 00:00:00"
+  ],
+  "montgomery": [
+   "2021-09-30 00:00:00",
+   "2026-09-28 00:00:00"
+  ],
+  "ramsey": [
+   "2017-01-02 00:00:00",
+   "2026-08-31 00:00:00"
+  ],
+  "everett": [
+   "2015-10-27 00:00:00",
+   "2026-08-31 00:00:00"
+  ]
+ },
+ "allcall_bad_months": {
+  "montgomery": [
+   "2021-09"
+  ],
+  "seattle": [],
+  "sf": [
+   "2000-04"
+  ],
+  "nyc": [],
+  "cincinnati": [],
+  "ramsey": [],
+  "everett": [
+   "2015-10"
+  ]
+ },
+ "allcall_median_month": {
+  "montgomery": 11163.0,
+  "seattle": 7816.0,
+  "sf": 22850.5,
+  "nyc": 45400.5,
+  "cincinnati": 7493.0,
+  "ramsey": 7245.0,
+  "everett": 4499.0
+ },
+ "eaglei_gap_hours_by_year": {
+  "2014": 7327,
+  "2015": 55,
+  "2016": 66,
+  "2017": 68,
+  "2018": 55,
+  "2019": 29,
+  "2020": 23,
+  "2021": 23,
+  "2022": 0,
+  "2023": 0,
+  "2024": 8,
+  "2025": 2
+ },
+ "eaglei_months_below_80pct_days": {
+  "6075": [
+   "2017-11",
+   "2021-07"
+  ],
+  "53033": [],
+  "36005": [],
+  "36047": [],
+  "36061": [
+   "2017-11",
+   "2017-12",
+   "2018-01",
+   "2018-02",
+   "2018-03",
+   "2018-04",
+   "2018-05",
+   "2018-06",
+   "2018-07",
+   "2018-08",
+   "2018-09",
+   "2018-10",
+   "2018-11",
+   "2018-12",
+   "2019-01",
+   "2019-02",
+   "2019-03",
+   "2019-04",
+   "2019-05",
+   "2019-07",
+   "2019-08",
+   "2019-09"
+  ],
+  "36081": [],
+  "36085": [
+   "2017-11",
+   "2017-12",
+   "2018-01",
+   "2018-02",
+   "2018-03",
+   "2018-04",
+   "2018-05",
+   "2018-06",
+   "2018-07",
+   "2018-08",
+   "2018-09",
+   "2018-10",
+   "2018-11",
+   "2018-12",
+   "2019-01",
+   "2019-02",
+   "2019-03",
+   "2019-04",
+   "2019-05",
+   "2019-07",
+   "2019-08",
+   "2019-09"
+  ],
+  "39061": [
+   "2017-11"
+  ],
+  "24031": [],
+  "27123": [
+   "2016-09",
+   "2017-03"
+  ],
+  "53061": [
+   "2015-08",
+   "2015-09",
+   "2015-10",
+   "2015-11",
+   "2016-02",
+   "2016-03",
+   "2016-10",
+   "2017-02",
+   "2017-11",
+   "2018-02",
+   "2018-03",
+   "2019-01",
+   "2019-02",
+   "2019-04",
+   "2019-05",
+   "2019-06",
+   "2025-11",
+   "2025-12"
+  ]
+ },
+ "null_records": {
+  "file": "scratch/confirm-v2/C2/eaglei_null_records.parquet",
+  "sha256": "1d1e859b5edd2424b74a4c0fec0f75902b743a06bfa6763f4ffc5bf932534c3e",
+  "records": 9792,
+  "raw_span": [
+   "2014-11-01 04:00:00",
+   "2026-01-01 00:00:00"
+  ],
+  "null_records_json_sha256": "d3dff597e26a44f9594163f79339a6ea535d96cb3061df6a717075e74baad735"
+ },
+ "dose_shares": {
+  "6075": 1.0,
+  "24031": 1.0,
+  "27123": 0.9930298070795435,
+  "36005": 1.0,
+  "36047": 1.0,
+  "36061": 1.0,
+  "36081": 1.0,
+  "36085": 1.0,
+  "39061": 0.3723843932201594,
+  "53033": 0.3247227025895778,
+  "53061": 0.1336168424205605
+ },
+ "dose_shares_json_sha256": "638bbb8165ff13b18105f0430efb9c786572bb571b1647c49bdc1bf6281eb723",
+ "episodes_5k_total": 192,
+ "onsets_total": 173,
+ "onset_roles": [
+  [
+   "cincinnati",
+   "39061",
+   "C2-confirm",
+   "13"
+  ],
+  [
+   "cincinnati",
+   "39061",
+   "C2-dev",
+   "2"
+  ],
+  [
+   "cincinnati",
+   "39061",
+   "excluded",
+   "14"
+  ],
+  [
+   "everett",
+   "53061",
+   "C2-confirm",
+   "1"
+  ],
+  [
+   "everett",
+   "53061",
+   "C2-dev",
+   "5"
+  ],
+  [
+   "everett",
+   "53061",
+   "excluded",
+   "12"
+  ],
+  [
+   "montgomery",
+   "24031",
+   "C2-confirm",
+   "2"
+  ],
+  [
+   "montgomery",
+   "24031",
+   "C2-dev",
+   "6"
+  ],
+  [
+   "montgomery",
+   "24031",
+   "excluded",
+   "9"
+  ],
+  [
+   "nyc",
+   "36005",
+   "C2-dev",
+   "2"
+  ],
+  [
+   "nyc",
+   "36047",
+   "C2-dev",
+   "1"
+  ],
+  [
+   "nyc",
+   "36047",
+   "excluded",
+   "2"
+  ],
+  [
+   "nyc",
+   "36081",
+   "C2-confirm",
+   "1"
+  ],
+  [
+   "nyc",
+   "36081",
+   "C2-dev",
+   "1"
+  ],
+  [
+   "nyc",
+   "36081",
+   "excluded",
+   "5"
+  ],
+  [
+   "nyc",
+   "36085",
+   "C2-confirm",
+   "2"
+  ],
+  [
+   "nyc",
+   "36085",
+   "C2-dev",
+   "1"
+  ],
+  [
+   "nyc",
+   "36085",
+   "excluded",
+   "1"
+  ],
+  [
+   "ramsey",
+   "27123",
+   "C2-confirm",
+   "4"
+  ],
+  [
+   "ramsey",
+   "27123",
+   "C2-dev",
+   "4"
+  ],
+  [
+   "ramsey",
+   "27123",
+   "excluded",
+   "3"
+  ],
+  [
+   "seattle",
+   "53033",
+   "C2-confirm",
+   "19"
+  ],
+  [
+   "seattle",
+   "53033",
+   "C2-dev",
+   "8"
+  ],
+  [
+   "seattle",
+   "53033",
+   "excluded",
+   "48"
+  ],
+  [
+   "sf",
+   "6075",
+   "C2-confirm",
+   "1"
+  ],
+  [
+   "sf",
+   "6075",
+   "C2-dev",
+   "3"
+  ],
+  [
+   "sf",
+   "6075",
+   "excluded",
+   "3"
+  ]
+ ],
+ "onset_exclusions": {
+  "b_pre_period_not_clean": 85,
+  "c_outside_cad_coverage": 16,
+  "e_allcall_incomplete": 11,
+  "f_null_records": 6,
+  "d_eaglei_coverage": 4
+ },
+ "onsets_overlapping_C1_windows": 0,
+ "onsets_null_window_partly_outside_raw": 0,
+ "files": {
+  "onsets.csv": "77960de44801c9b30e2fb574246f18eae9c5996e9ba4302766fe0e438c798d06",
+  "episodes_5k.csv": "9d1244f3be81927500c4df6c895bab5a39ff389481725f204ed20e36004d453d"
+ },
+ "secs": 193.9
+}

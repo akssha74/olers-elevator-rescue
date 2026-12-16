@@ -1,0 +1,1716 @@
+{
+ "label": "DRY RUN of the confirmation runner on the development block (2022-2024 pilot events); must reproduce derived/strengthen exactly. Development data; not confirmatory evidence.",
+ "step": "dryrun",
+ "started_utc": "2026-09-30T02:13:58Z",
+ "scripts": {
+  "common.py": "ad52908d65c9af17626145c3fc6a42761c424a6720e18d304b57325a509a5ca8",
+  "confirm.py": "307b7f21362e59a9fa17de615386ffa7f0cb6898808641d18d045bc5030ca371",
+  "estimate.py": "32030bb16bdf18744d35a09a2034224671a5cb095238d91233856ed262e1d7ec",
+  "events.py": "a255d2995f72473a3ca6e2cac2f30d4dcd4b0b2dbf7a54138869e4dc8c84feb7",
+  "exploratory.py": "bfaf80d62b29273f4a1c11928c9724153db9196c7ea16a2dbd88f8eed68884af",
+  "instruments.py": "82d8137aa2c197b9c230f68f3c1d09cabd8a2da86ad6f2cc32ab5dc4cee99ea4",
+  "ledger.py": "f3a2160bf5c892f71db459314184fb5abc7f9d10624cbbac65b64d0573e0f189",
+  "nfirs.py": "0dbb5cdaf8fec82505ac919ace98a623ac9a3fbe13b7a4c301db278e286df543",
+  "nfirs_county.py": "fba36dd30373edc744b767d924a58fb2bd3ab759d6681c14ea690ea21a2c5ccf",
+  "poisson.py": "2e29d73c3d1007bb78e3e721f356d3481694770b286453f38269b47a0370081a",
+  "pull_allinc.py": "9e3dc9138a7d083d2ca440895ec7063d7c63f2677e584f916ec57e99fa9a2844",
+  "pull_nfirs_rows.py": "c8d4d4b04f7cda6b978af48807d1913809812ba340fdd2ba129c6189c06b0f6b",
+  "run_confirm.sh": "383ae2973931012cf23a32b4a02d4ad140e7e7939f7080a01747e043f5b9bef8",
+  "strengthen.py": "7d89c9d66074e3f90701407726c635c3c1d7833a3e59da7a4fbe2b31663a89f8",
+  "strengthen_pull.py": "44549576b4e4bdf29654d21d2751c953629c2a753ff78822ec4d66232d51dece",
+  "weather_om.py": "68e0d375395a61c32812df42f1f18f25bf8719f582e6b6ea802e52ec68526270"
+ },
+ "strengthen_pre_refactor_sha256": "b6443fc14e5e589cf356fd045666a3290a8c6a6e4cf2a621438ac2b2a9312b5e",
+ "block_run": {
+  "block": "DEV",
+  "label": "DRY RUN of the confirmation runner on the development block (2022-2024 pilot events); must reproduce derived/strengthen exactly. Development data; not confirmatory evidence.",
+  "started_utc": "2026-09-30T02:13:58Z",
+  "steps_secs": {
+   "windows": 2.1,
+   "did": 2.5,
+   "ruh": 3.4,
+   "med": 14.4
+  },
+  "pooled_inputs": {
+   "sets": {
+    "primary": {
+     "windows": 1828,
+     "events": 147
+    },
+    "no_dq_rule": {
+     "windows": 1954,
+     "events": 152
+    },
+    "placebo_radius_150km": {
+     "windows": 953,
+     "events": 147
+    },
+    "321": {
+     "windows": 1434,
+     "events": 129
+    }
+   },
+   "reproduce_block_results": {
+    "353_event_rho": {
+     "leaves": 102,
+     "numeric_leaves": 102,
+     "differences": 0,
+     "first_differences": []
+    },
+    "353_eb_rho": {
+     "leaves": 102,
+     "numeric_leaves": 102,
+     "differences": 0,
+     "first_differences": []
+    },
+    "353_pooled_rho": {
+     "leaves": 102,
+     "numeric_leaves": 102,
+     "differences": 0,
+     "first_differences": []
+    },
+    "321_event_rho": {
+     "leaves": 69,
+     "numeric_leaves": 69,
+     "differences": 0,
+     "first_differences": []
+    },
+    "321_eb_rho": {
+     "leaves": 69,
+     "numeric_leaves": 69,
+     "differences": 0,
+     "first_differences": []
+    },
+    "321_pooled_rho": {
+     "leaves": 69,
+     "numeric_leaves": 69,
+     "differences": 0,
+     "first_differences": []
+    }
+   },
+   "pass": true
+  },
+  "no_active_warning_events": 22,
+  "a1_reproduces_item3": true,
+  "completed_utc": "2026-09-30T02:14:32Z"
+ },
+ "checks": {
+  "json windows3.json": {
+   "leaves": 131,
+   "numeric_leaves": 107,
+   "differences": 0,
+   "first_differences": []
+  },
+  "json item3_did.json": {
+   "leaves": 12138,
+   "numeric_leaves": 11439,
+   "differences": 0,
+   "first_differences": []
+  },
+  "json item5_rescue_unit_hours.json": {
+   "leaves": 2231,
+   "numeric_leaves": 2224,
+   "differences": 0,
+   "first_differences": []
+  },
+  "json item6_medical.json": {
+   "leaves": 6876,
+   "numeric_leaves": 6854,
+   "differences": 0,
+   "first_differences": []
+  },
+  "staging freeze (write-once comparison)": {
+   "status": "existing frozen file kept (recomputation identical)",
+   "mismatch_file_written": false,
+   "differences": 0
+  },
+  "arrays item3_arrays.npz": {
+   "differences": 0
+  },
+  "arrays item6_arrays_321.npz": {
+   "differences": 0
+  },
+  "arrays item6_arrays_311.npz": {
+   "differences": 0
+  },
+  "arrays item6_arrays_321_311.npz": {
+   "differences": 0
+  },
+  "table windows3.parquet": {
+   "differences": 0
+  },
+  "table med_intervals.parquet": {
+   "differences": 0
+  },
+  "table med_baseline_rates.parquet": {
+   "differences": 0
+  },
+  "saved pooled inputs reproduce item3/item6": {
+   "differences": 0,
+   "detail": {
+    "353_event_rho": {
+     "leaves": 102,
+     "numeric_leaves": 102,
+     "differences": 0,
+     "first_differences": []
+    },
+    "353_eb_rho": {
+     "leaves": 102,
+     "numeric_leaves": 102,
+     "differences": 0,
+     "first_differences": []
+    },
+    "353_pooled_rho": {
+     "leaves": 102,
+     "numeric_leaves": 102,
+     "differences": 0,
+     "first_differences": []
+    },
+    "321_event_rho": {
+     "leaves": 69,
+     "numeric_leaves": 69,
+     "differences": 0,
+     "first_differences": []
+    },
+    "321_eb_rho": {
+     "leaves": 69,
+     "numeric_leaves": 69,
+     "differences": 0,
+     "first_differences": []
+    },
+    "321_pooled_rho": {
+     "leaves": 69,
+     "numeric_leaves": 69,
+     "differences": 0,
+     "first_differences": []
+    }
+   }
+  },
+  "strengthen-summary.md items 3, 5, 6 (regenerated)": {
+   "lines": 97,
+   "differences": 0,
+   "first_differences": []
+  },
+  "pooled pipeline 353 event_rho": {
+   "leaves": 2170,
+   "numeric_leaves": 2136,
+   "differences": 0,
+   "first_differences": []
+  },
+  "pooled pipeline 353 eb_rho": {
+   "leaves": 2170,
+   "numeric_leaves": 2136,
+   "differences": 0,
+   "first_differences": []
+  },
+  "pooled pipeline 353 pooled_rho": {
+   "leaves": 2170,
+   "numeric_leaves": 2136,
+   "differences": 0,
+   "first_differences": []
+  },
+  "pooled pipeline sensitivities": {
+   "leaves": 150,
+   "numeric_leaves": 150,
+   "differences": 0,
+   "first_differences": []
+  },
+  "pooled pipeline 321": {
+   "leaves": 267,
+   "numeric_leaves": 261,
+   "differences": 0,
+   "first_differences": []
+  },
+  "staging scorer reproduces development in-sample performance": {
+   "leaves": 52,
+   "numeric_leaves": 52,
+   "differences": 0,
+   "first_differences": []
+  },
+  "warnings classifier reproduces S3-rerun.json": {
+   "n": 19,
+   "n_S3": 19,
+   "differences": 0
+  },
+  "NFIRS layer resolver (offline)": {
+   "differences": 0
+  },
+  "prep frozen G recovery": {
+   "differences": 0,
+   "file": "experiments/derived/confirm/prep/instrument-G.json"
+  },
+  "prep B2 builders vs development panel": {
+   "differences": 0,
+   "file": "experiments/derived/confirm/prep/b2-shadow-check.json"
+  },
+  "A1 block outputs: primary equals item3 (DEV)": {
+   "differences": 0
+  },
+  "pooled pipeline A1 outputs (2022 | 2023-2024) reproduce the block A1 outputs": {
+   "leaves": 71,
+   "numeric_leaves": 66,
+   "differences": 0,
+   "first_differences": []
+  },
+  "A1 development reference values (amendment text)": {
+   "values": {
+    "A1.3 observed-minus-expected (development 2.59)": 2.5884724961212706,
+    "A1.3 eb_rho (development 2.88)": 2.881387453508185,
+    "A1.6 353 share k -6..23 (development 0.86)": 0.8627893276109301,
+    "A1.6 321 share k 24..72 (development 0.83)": 0.8302336511552096
+   },
+   "differences": 0
+  },
+  "A1.9 S3 population unchanged when red-flag warnings are ignored (19 of 152)": {
+   "events": 152,
+   "n": 19,
+   "n_red_flag_ignored": 19,
+   "differences": 0
+  },
+  "A1.7 comparator thresholds recomputed equal the frozen file": {
+   "leaves": 69,
+   "numeric_leaves": 54,
+   "differences": 0,
+   "first_differences": []
+  },
+  "A1 item 1 L refit reproduces predictions.parquet": {
+   "differences": 0,
+   "file": "experiments/derived/confirm/instruments/instrument-L-refit.json"
+  },
+  "A1.2 2024 prediction path": {
+   "differences": 0,
+   "file": "experiments/derived/confirm/a1_2-prediction-path.json"
+  },
+  "A1.8 calibration and interval configuration present": {
+   "differences": 0
+  },
+  "A2.1 interval configuration recomputed from a1_8-calibration.json equals the file": {
+   "leaves": 53,
+   "numeric_leaves": 35,
+   "differences": 0,
+   "first_differences": []
+  },
+  "A2.2 offset-shift table recomputed from a1_8-calibration.json equals the file": {
+   "leaves": 26,
+   "numeric_leaves": 13,
+   "differences": 0,
+   "first_differences": []
+  },
+  "A2.2 shift interpolation (tabulated, nearest-end, linear)": {
+   "values": {
+    "46": 0.187,
+    "47": 0.192,
+    "90": 0.189,
+    "136": 0.183,
+    "137": 0.187,
+    "147": 0.18,
+    "20": 0.187,
+    "200": 0.18,
+    "113": 0.186
+   },
+   "differences": 0
+  },
+  "A2 development shifted primary: unshifted values equal the block A1 primary": {
+   "differences": 0
+  }
+ },
+ "a1_development_values": {
+  "label": "EXPLORATORY/dev: development (2022-2024) values of the Amendment A1 outputs, computed by the confirmation runner",
+  "A1_5_primary_p_value": {
+   "est": 2.8075282266469177,
+   "ci95_percentile": [
+    2.2040990471524284,
+    3.6009185874043874
+   ],
+   "ci95_bca": [
+    2.1524401833387348,
+    3.5538399030681185
+   ],
+   "bca_z0": -0.03384594262165133,
+   "bca_acceleration": -0.01752718287015369,
+   "p_two_sided_percentile_inversion": 0.0009995002498750624,
+   "p_two_sided_bca_inversion": 0.00230959688864589,
+   "n_bootstrap": 2000,
+   "n_events": 147
+  },
+  "p_value_method": "two-sided P value by inversion of the interval the block's decision rule reads (Amendments A1.11, A2.2): the smallest alpha at which the (1 - alpha) event-bootstrap interval excludes 0 - for B1 and pooled the BCa interval shifted down by the A1.8 main-arm null mean at the block's event count (offset-shift.json), i.e. H0: rate = shift; for B2 the unshifted percentile interval (interval-config.json). Resample correction (k + 1) / (B + 1), k = min(#{b <= shift}, #{b >= shift}) of the B = 2,000 resamples (BCa: tail level (#{b <= shift} + 1) / (B + 2) mapped through the BCa bias and acceleration). The unshifted P value is reported beside it.",
+  "A1_3_bounds": {
+   "observed_minus_expected_no_placebo_adjustment_L_per_100k": {
+    "est": 2.5884724961212706,
+    "ci95": [
+     1.990972359222942,
+     3.508301449948314
+    ]
+   },
+   "eb_rho_L_per_100k": {
+    "est": 2.881387453508185,
+    "ci95": [
+     2.235941618280086,
+     3.8485685829989045
+    ]
+   },
+   "role": "reported beside the primary; robustness report, not a claim (A1.3, A1.5)"
+  },
+  "A1_6_two_clock": {
+   "share_353_excess_k_-6_23_event_rho_L": {
+    "est": 0.8627893276109301,
+    "ci95": [
+     0.7596805461607432,
+     1.0039182281562553
+    ]
+   },
+   "share_321_excess_k_24_72_eb_rho_Gm": {
+    "est": 0.8302336511552096,
+    "ci95": [
+     0.554692551614246,
+     1.5587173404343249
+    ]
+   },
+   "definition": "A1.6: share of the total excess over k = -6..+72 that falls in k = -6..+23 (lead and first-day segments) for 353 (primary: event_rho, L) and in k = +24..+72 for 321 (eb_rho, Gm); event-bootstrap percentile intervals of the ratio; S4 claim criterion: both lower bounds > 0.5"
+  },
+  "A1_5_fixed_sequence": {
+   "seeds": "item3 (SEED + 300), item6 (SEED + 600), S2 (SEED + 920)",
+   "S1_density_T3_minus_T1_event_rho_L": {
+    "est": 1.5009317471803798,
+    "ci95": [
+     0.8079177992942184,
+     2.613600099257933
+    ]
+   },
+   "S2_no_active_warning_event_rho_L": {
+    "est": 1.9036764109427469,
+    "ci95": [
+     0.43794258671469427,
+     4.275216553300862
+    ]
+   },
+   "S3_ems_321_eb_rho_Gm": {
+    "per_100k_customers_out": {
+     "est": 21.63197230436121,
+     "ci95": [
+      4.765965419669099,
+      37.125650005488374
+     ]
+    },
+    "pretrend": {
+     "joint_wald_p": 0.14066255649047377,
+     "pass": true
+    }
+   },
+   "S4_two_clock_lower_bounds": {
+    "share_353_excess_k_-6_23_event_rho_L": 0.7596805461607432,
+    "share_321_excess_k_24_72_eb_rho_Gm": 0.554692551614246
+   },
+   "claims": {
+    "S1_density_gradient": {
+     "criterion_met": true,
+     "claim_made": true
+    },
+    "S2_no_active_warning": {
+     "criterion_met": true,
+     "claim_made": true
+    },
+    "S3_ems_321": {
+     "criterion_met": true,
+     "claim_made": true
+    },
+    "S4_two_clock": {
+     "criterion_met": true,
+     "claim_made": true
+    }
+   }
+  },
+  "A1_4_hazard_matched_placebo": {
+   "definition": "Amendment A1.4: placebo windows restricted to those whose NWS warning status (any VTEC W within +/- 12 h of the window's onset) equals the event's (warned if any outage-county window is warned); events left without a placebo window use the pooled placebo rho (event_rho fallback). Reported, not a claim rule.",
+   "seed": 20261232,
+   "n_events": 147,
+   "events_warned": 125,
+   "events_not_warned": 22,
+   "placebo_windows_total": 1320,
+   "placebo_windows_kept": 832,
+   "placebo_windows_warned": 591,
+   "events_without_placebo_after_matching": 28,
+   "event_rho": {
+    "T": {
+     "est": 2.671588558126862,
+     "ci95": [
+      1.9721444909748749,
+      3.568329175242329
+     ]
+    },
+    "G": {
+     "est": 2.9733622682856966,
+     "ci95": [
+      2.241058130051221,
+      3.8701799092352314
+     ]
+    },
+    "L": {
+     "est": 2.809979213799281,
+     "ci95": [
+      2.0525592137889657,
+      3.761811738268301
+     ]
+    }
+   },
+   "eb_rho": {
+    "T": {
+     "est": 2.7648189726862356,
+     "ci95": [
+      2.0984862353669977,
+      3.6343215575586263
+     ]
+    },
+    "G": {
+     "est": 3.1096154473577973,
+     "ci95": [
+      2.357196509895579,
+      4.002135308437997
+     ]
+    },
+    "L": {
+     "est": 2.8980329223032455,
+     "ci95": [
+      2.1946228324465133,
+      3.8285344071562126
+     ]
+    }
+   }
+  },
+  "A1_9_no_active_warning": {
+   "n": 22,
+   "n_red_flag_ignored": 22,
+   "S3_population": {
+    "events": 152,
+    "n": 19,
+    "n_red_flag_ignored": 19,
+    "differences": 0
+   },
+   "subgroup_estimates": {
+    "S2_no_active_warning": {
+     "events": 22,
+     "seed": 20261849,
+     "event_rho_L_per_100k": {
+      "est": 1.9036764109427469,
+      "ci95": [
+       0.43794258671469427,
+       4.275216553300862
+      ]
+     }
+    },
+    "S2_red_flag_ignored_A1_9": {
+     "events": 22,
+     "seed": 20261850,
+     "event_rho_L_per_100k": {
+      "est": 1.9036764109427469,
+      "ci95": [
+       0.4165671680675947,
+       4.375146469480839
+      ]
+     }
+    }
+   }
+  },
+  "A1_7_comparators": {
+   "thresholds": {
+    "a_customers_out_threshold": {
+     "tau": 44272.5,
+     "unit": "customers out in the onset hour",
+     "development_triggers": 96
+    },
+    "b_baseline_only": {
+     "tau": 0.1264020083065366,
+     "unit": "expected baseline rescues in k = 0..5",
+     "development_triggers": 96
+    },
+    "c_stage_always": {
+     "tau": null,
+     "development_triggers": 508
+    }
+   },
+   "development_trigger_count_frozen_rule": 96,
+   "development_performance_in_sample": {
+    "n_county_onsets": 508,
+    "n_events": 147,
+    "onsets_with_rescue_0_5h": 165,
+    "seed": 20261431,
+    "by_rule": {
+     "frozen_rule_E6": {
+      "triggers": 96,
+      "captured_onsets": 66,
+      "captured_share_of_onsets_with_rescue": {
+       "est": 0.4,
+       "ci95": [
+        0.32,
+        0.4848701298701298
+       ]
+      },
+      "triggers_per_captured_onset": {
+       "est": 1.4545454545454546,
+       "ci95": [
+        1.282325367647059,
+        1.701763717805151
+       ]
+      }
+     },
+     "a_customers_out_threshold": {
+      "triggers": 96,
+      "captured_onsets": 56,
+      "captured_share_of_onsets_with_rescue": {
+       "est": 0.3393939393939394,
+       "ci95": [
+        0.2648997673169859,
+        0.41614996589236347
+       ]
+      },
+      "triggers_per_captured_onset": {
+       "est": 1.7142857142857142,
+       "ci95": [
+        1.4477611940298507,
+        2.1778787878787873
+       ]
+      }
+     },
+     "b_baseline_only": {
+      "triggers": 96,
+      "captured_onsets": 72,
+      "captured_share_of_onsets_with_rescue": {
+       "est": 0.43636363636363634,
+       "ci95": [
+        0.3666428571428571,
+        0.5138140730509515
+       ]
+      },
+      "triggers_per_captured_onset": {
+       "est": 1.3333333333333333,
+       "ci95": [
+        1.1845833333333333,
+        1.5538513513513514
+       ]
+      }
+     },
+     "c_stage_always": {
+      "triggers": 508,
+      "captured_onsets": 165,
+      "captured_share_of_onsets_with_rescue": {
+       "est": 1.0,
+       "ci95": [
+        1.0,
+        1.0
+       ]
+      },
+      "triggers_per_captured_onset": {
+       "est": 3.0787878787878786,
+       "ci95": [
+        2.7318332003192336,
+        3.5508618727955397
+       ]
+      }
+     }
+    },
+    "paired_captured_difference_frozen_minus_comparator": {
+     "a_customers_out_threshold": {
+      "est": 10.0,
+      "ci95": [
+       -1.0,
+       21.0
+      ]
+     },
+     "b_baseline_only": {
+      "est": -6.0,
+      "ci95": [
+       -15.0,
+       3.0
+      ]
+     },
+     "c_stage_always": {
+      "est": -99.0,
+      "ci95": [
+       -129.0,
+       -72.0
+      ]
+     }
+    },
+    "frozen_rule_adds_value_beyond_outage_size": false,
+    "operational_rule_reported": "customers-out threshold (comparator a)"
+   }
+  },
+  "A1_8_calibration": {
+   "file": "experiments/derived/confirm/a1_8-calibration.json",
+   "sha256": "f03bce1ffec0f8f9ab8fdfaecd92707ca1628fe3fb7540a816a71af25a1f8e7a",
+   "switch_rule": {
+    "rule": "a block's decision rule uses the BCa interval if the percentile false-positive rate (share of placebo-onset replicates whose 95% interval excludes 0) exceeds 10% at any of the block's sizes; coverage below 0.90 is disclosed beside the block's result",
+    "decisions": {
+     "B2": {
+      "sizes": [
+       46,
+       47
+      ],
+      "false_positive_rate_percentile": {
+       "46": 0.1135,
+       "47": 0.103
+      },
+      "switch_to_bca": true,
+      "interval": "bca",
+      "coverage_percentile": {
+       "46": 0.8965,
+       "47": 0.893
+      },
+      "coverage_below_0.90_disclose": true,
+      "coverage_used_interval": {
+       "46": 0.8915,
+       "47": 0.881
+      }
+     },
+     "B1": {
+      "sizes": [
+       90
+      ],
+      "false_positive_rate_percentile": {
+       "90": 0.1205
+      },
+      "switch_to_bca": true,
+      "interval": "bca",
+      "coverage_percentile": {
+       "90": 0.899
+      },
+      "coverage_below_0.90_disclose": true,
+      "coverage_used_interval": {
+       "90": 0.8965
+      }
+     },
+     "pooled": {
+      "sizes": [
+       136,
+       137
+      ],
+      "false_positive_rate_percentile": {
+       "136": 0.1205,
+       "137": 0.1165
+      },
+      "switch_to_bca": true,
+      "interval": "bca",
+      "coverage_percentile": {
+       "136": 0.887,
+       "137": 0.8885
+      },
+      "coverage_below_0.90_disclose": true,
+      "coverage_used_interval": {
+       "136": 0.8925,
+       "137": 0.8945
+      }
+     }
+    }
+   },
+   "interval_config": {
+    "B1": "bca",
+    "B2": "percentile",
+    "pooled": "bca"
+   }
+  },
+  "A1_2_prediction_path": {
+   "window_local_hours": [
+    "2024-09-01",
+    "2024-12-28"
+   ],
+   "counties_compared": 505,
+   "check_window": {
+    "muL": {
+     "rows": 1430160,
+     "rows_finite_frozen": 1382016,
+     "finite_pattern_mismatches": 0,
+     "max_relative_difference": 0.0,
+     "share_bitwise_equal": 1.0
+    },
+    "muG": {
+     "rows": 1430160,
+     "rows_finite_frozen": 1382016,
+     "finite_pattern_mismatches": 0,
+     "max_relative_difference": 1.1916241215992329e-07,
+     "share_bitwise_equal": 0.9983560248217097
+    },
+    "muT": {
+     "rows": 1430160,
+     "rows_finite_frozen": 1400959,
+     "finite_pattern_mismatches": 0,
+     "max_relative_difference": 0.0,
+     "share_bitwise_equal": 1.0
+    }
+   },
+   "pass": true
+  },
+  "item1_L_refit": {
+   "attempts": [
+    {
+     "n_threads": 4,
+     "n_iter": 95,
+     "fit_secs": 51.2,
+     "rows": 33248256,
+     "rows_with_frozen_prediction": 31670016,
+     "finite_pattern_mismatches": 0,
+     "max_relative_difference": 0.0,
+     "share_bitwise_equal_float32": 1.0,
+     "by_year_max_relative_difference": {
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 0.0
+     },
+     "reproduces": true
+    }
+   ],
+   "pass": true,
+   "files": {
+    "L_model": {
+     "path": "experiments/derived/confirm/instruments/instrument_L.pkl",
+     "sha256": "64c5e792ab46e7dae626c0b9c004bfccb8c3047e6451e00d7ec5afa651347c13"
+    },
+    "L_cmean": {
+     "path": "experiments/derived/confirm/instruments/instrument_L_cmean.csv",
+     "sha256": "a5e2d6f811ff135afbb365bd1ac3dda0dcce57a487e1836ec54cc50aa377c52e"
+    },
+    "G_coefficients": {
+     "path": "experiments/derived/confirm/instruments/instrument_G.npz",
+     "sha256": "e682c81f6fa38a212daab591aeee9f7259a7976515a76dd9c3a303c8c6172a1c",
+     "recovery_report": "experiments/derived/confirm/prep/instrument-G.json"
+    }
+   }
+  },
+  "item10_nfirs_2025_layer": {
+   "exists": true,
+   "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/NFIRS_PDR_Light_Service_2025/FeatureServer/0/query",
+   "service": "NFIRS_PDR_Light_Service_2025",
+   "missing_required": [],
+   "schema_vs_2024": {
+    "only_2025": [],
+    "only_2024": [],
+    "type_changes": {}
+   }
+  },
+  "A2_2_development_primary_shifted": {
+   "shift": 0.18,
+   "basis": "A1.8 main-arm null mean at 147 events (offset-shift.json)",
+   "interval": "bca (as B1 and pooled)",
+   "est_shifted": 2.6275282266469175,
+   "ci95_bca_shifted": [
+    1.9724401833387348,
+    3.3738399030681183
+   ],
+   "p_two_sided_bca_inversion_shifted": 0.00230959688864589,
+   "ci95_percentile_shifted": [
+    2.0240990471524283,
+    3.4209185874043873
+   ],
+   "p_two_sided_percentile_inversion_shifted": 0.0009995002498750624,
+   "unshifted": {
+    "est": 2.8075282266469177,
+    "ci95_bca": [
+     2.1524401833387348,
+     3.5538399030681185
+    ],
+    "ci95_percentile": [
+     2.2040990471524284,
+     3.6009185874043874
+    ],
+    "p_two_sided_bca_inversion": 0.00230959688864589,
+    "p_two_sided_percentile_inversion": 0.0009995002498750624
+   }
+  },
+  "A2_1_interval_config": {
+   "B1": {
+    "arm": "main",
+    "interval": "bca",
+    "false_positive_rate_percentile": {
+     "90": 0.1205
+    },
+    "coverage_used_interval": {
+     "90": 0.8965
+    }
+   },
+   "B2": {
+    "arm": "sensitivity_validation_hours",
+    "interval": "percentile",
+    "false_positive_rate_percentile": {
+     "46": 0.096,
+     "47": 0.092
+    },
+    "coverage_used_interval": {
+     "46": 0.904,
+     "47": 0.922
+    }
+   },
+   "pooled": {
+    "arm": "main",
+    "interval": "bca",
+    "false_positive_rate_percentile": {
+     "136": 0.1205,
+     "137": 0.1165
+    },
+    "coverage_used_interval": {
+     "136": 0.8925,
+     "137": 0.8945
+    }
+   }
+  },
+  "A2_2_offset_shift_table": {
+   "46": 0.187,
+   "47": 0.192,
+   "90": 0.189,
+   "136": 0.183,
+   "137": 0.187,
+   "147": 0.18
+  }
+ },
+ "side_by_side": [
+  {
+   "quantity": "PRIMARY event_rho L per 100k customers out",
+   "development": "2.8075 [2.2041, 3.6009]",
+   "dry_run": "2.8075 [2.2041, 3.6009]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G total_excess",
+   "development": "885.5222 [619.4600, 1196.2402]",
+   "dry_run": "885.5222 [619.4600, 1196.2402]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G mean_per_event",
+   "development": "6.0240 [4.2140, 8.1377]",
+   "dry_run": "6.0240 [4.2140, 8.1377]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G per_100k_customers_out",
+   "development": "2.9564 [2.3905, 3.7187]",
+   "dry_run": "2.9564 [2.3905, 3.7187]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G per_100k_newly_out",
+   "development": "1.9645 [1.4666, 2.7975]",
+   "dry_run": "1.9645 [1.4666, 2.7975]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G level_shift_adjusted_per_100k_customers_out",
+   "development": "3.2155 [2.0516, 4.9233]",
+   "dry_run": "3.2155 [2.0516, 4.9233]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G pre-trend sum",
+   "development": "-17.6840 [-106.4229, 54.7469]",
+   "dry_run": "-17.6840 [-106.4229, 54.7469]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G pre-trend joint p",
+   "development": "0.2001",
+   "dry_run": "0.2001",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T total_excess",
+   "development": "777.8899 [522.0553, 1056.1593]",
+   "dry_run": "777.8899 [522.0553, 1056.1593]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T mean_per_event",
+   "development": "5.2918 [3.5514, 7.1848]",
+   "dry_run": "5.2918 [3.5514, 7.1848]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T per_100k_customers_out",
+   "development": "2.5970 [1.9708, 3.5095]",
+   "dry_run": "2.5970 [1.9708, 3.5095]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T per_100k_newly_out",
+   "development": "1.7257 [1.2329, 2.6345]",
+   "dry_run": "1.7257 [1.2329, 2.6345]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T level_shift_adjusted_per_100k_customers_out",
+   "development": "2.5502 [1.7903, 3.4960]",
+   "dry_run": "2.5502 [1.7903, 3.4960]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T pre-trend sum",
+   "development": "3.1946 [-44.2201, 46.7871]",
+   "dry_run": "3.1946 [-44.2201, 46.7871]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T pre-trend joint p",
+   "development": "0.3884",
+   "dry_run": "0.3884",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L total_excess",
+   "development": "840.9389 [585.6866, 1144.8568]",
+   "dry_run": "840.9389 [585.6866, 1144.8568]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L mean_per_event",
+   "development": "5.7207 [3.9843, 7.7881]",
+   "dry_run": "5.7207 [3.9843, 7.7881]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L per_100k_customers_out",
+   "development": "2.8075 [2.2041, 3.6009]",
+   "dry_run": "2.8075 [2.2041, 3.6009]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L per_100k_newly_out",
+   "development": "1.8656 [1.3630, 2.7125]",
+   "dry_run": "1.8656 [1.3630, 2.7125]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L level_shift_adjusted_per_100k_customers_out",
+   "development": "3.3112 [2.0210, 5.2008]",
+   "dry_run": "3.3112 [2.0210, 5.2008]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L pre-trend sum",
+   "development": "-34.3759 [-132.7158, 48.9428]",
+   "dry_run": "-34.3759 [-132.7158, 48.9428]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L pre-trend joint p",
+   "development": "0.1345",
+   "dry_run": "0.1345",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G total_excess",
+   "development": "927.5378 [665.0601, 1218.7691]",
+   "dry_run": "927.5378 [665.0601, 1218.7691]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G mean_per_event",
+   "development": "6.3098 [4.5242, 8.2909]",
+   "dry_run": "6.3098 [4.5242, 8.2909]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G per_100k_customers_out",
+   "development": "3.0966 [2.4507, 4.0545]",
+   "dry_run": "3.0966 [2.4507, 4.0545]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G per_100k_newly_out",
+   "development": "2.0577 [1.5134, 3.0411]",
+   "dry_run": "2.0577 [1.5134, 3.0411]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G level_shift_adjusted_per_100k_customers_out",
+   "development": "2.5984 [1.9416, 3.5570]",
+   "dry_run": "2.5984 [1.9416, 3.5570]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G pre-trend sum",
+   "development": "34.0007 [-4.0565, 67.3896]",
+   "dry_run": "34.0007 [-4.0565, 67.3896]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G pre-trend joint p",
+   "development": "0.0917",
+   "dry_run": "0.0917",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T total_excess",
+   "development": "830.3719 [594.6302, 1099.5828]",
+   "dry_run": "830.3719 [594.6302, 1099.5828]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T mean_per_event",
+   "development": "5.6488 [4.0451, 7.4802]",
+   "dry_run": "5.6488 [4.0451, 7.4802]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T per_100k_customers_out",
+   "development": "2.7722 [2.1517, 3.6903]",
+   "dry_run": "2.7722 [2.1517, 3.6903]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T per_100k_newly_out",
+   "development": "1.8422 [1.3350, 2.7524]",
+   "dry_run": "1.8422 [1.3350, 2.7524]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T level_shift_adjusted_per_100k_customers_out",
+   "development": "2.5250 [1.8261, 3.5126]",
+   "dry_run": "2.5250 [1.8261, 3.5126]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T pre-trend sum",
+   "development": "16.8720 [-24.0479, 55.8453]",
+   "dry_run": "16.8720 [-24.0479, 55.8453]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T pre-trend joint p",
+   "development": "0.3114",
+   "dry_run": "0.3114",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L total_excess",
+   "development": "863.0619 [607.3015, 1150.5787]",
+   "dry_run": "863.0619 [607.3015, 1150.5787]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L mean_per_event",
+   "development": "5.8712 [4.1313, 7.8271]",
+   "dry_run": "5.8712 [4.1313, 7.8271]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L per_100k_customers_out",
+   "development": "2.8814 [2.2359, 3.8486]",
+   "dry_run": "2.8814 [2.2359, 3.8486]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L per_100k_newly_out",
+   "development": "1.9147 [1.3923, 2.8722]",
+   "dry_run": "1.9147 [1.3923, 2.8722]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L level_shift_adjusted_per_100k_customers_out",
+   "development": "2.5676 [1.8963, 3.5413]",
+   "dry_run": "2.5676 [1.8963, 3.5413]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L pre-trend sum",
+   "development": "21.4131 [-11.6478, 53.9305]",
+   "dry_run": "21.4131 [-11.6478, 53.9305]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L pre-trend joint p",
+   "development": "0.0690",
+   "dry_run": "0.0690",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho G total_excess",
+   "development": "958.9430 [691.7865, 1256.6478]",
+   "dry_run": "958.9430 [691.7865, 1256.6478]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho G mean_per_event",
+   "development": "6.5234 [4.7060, 8.5486]",
+   "dry_run": "6.5234 [4.7060, 8.5486]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho G per_100k_customers_out",
+   "development": "3.2015 [2.4802, 4.2483]",
+   "dry_run": "3.2015 [2.4802, 4.2483]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho G per_100k_newly_out",
+   "development": "2.1274 [1.5451, 3.1709]",
+   "dry_run": "2.1274 [1.5451, 3.1709]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho G level_shift_adjusted_per_100k_customers_out",
+   "development": "2.3224 [1.6061, 3.3712]",
+   "dry_run": "2.3224 [1.6061, 3.3712]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho G pre-trend sum",
+   "development": "59.9967 [16.1495, 101.7243]",
+   "dry_run": "59.9967 [16.1495, 101.7243]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho G pre-trend joint p",
+   "development": "0.0510",
+   "dry_run": "0.0510",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho T total_excess",
+   "development": "850.6099 [610.7650, 1125.1918]",
+   "dry_run": "850.6099 [610.7650, 1125.1918]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho T mean_per_event",
+   "development": "5.7865 [4.1549, 7.6544]",
+   "dry_run": "5.7865 [4.1549, 7.6544]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho T per_100k_customers_out",
+   "development": "2.8398 [2.2118, 3.7760]",
+   "dry_run": "2.8398 [2.2118, 3.7760]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho T per_100k_newly_out",
+   "development": "1.8871 [1.3696, 2.8237]",
+   "dry_run": "1.8871 [1.3696, 2.8237]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho T level_shift_adjusted_per_100k_customers_out",
+   "development": "2.4051 [1.6580, 3.4430]",
+   "dry_run": "2.4051 [1.6580, 3.4430]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho T pre-trend sum",
+   "development": "29.6665 [-12.0559, 70.1182]",
+   "dry_run": "29.6665 [-12.0559, 70.1182]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho T pre-trend joint p",
+   "development": "0.2982",
+   "dry_run": "0.2982",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho L total_excess",
+   "development": "877.0226 [621.0905, 1167.7590]",
+   "dry_run": "877.0226 [621.0905, 1167.7590]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho L mean_per_event",
+   "development": "5.9661 [4.2251, 7.9439]",
+   "dry_run": "5.9661 [4.2251, 7.9439]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho L per_100k_customers_out",
+   "development": "2.9280 [2.2503, 3.9342]",
+   "dry_run": "2.9280 [2.2503, 3.9342]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho L per_100k_newly_out",
+   "development": "1.9457 [1.4025, 2.9181]",
+   "dry_run": "1.9457 [1.4025, 2.9181]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho L level_shift_adjusted_per_100k_customers_out",
+   "development": "2.3366 [1.6192, 3.3893]",
+   "dry_run": "2.3366 [1.6192, 3.3893]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho L pre-trend sum",
+   "development": "40.3587 [4.2805, 76.7816]",
+   "dry_run": "40.3587 [4.2805, 76.7816]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 pooled_rho L pre-trend joint p",
+   "development": "0.0538",
+   "dry_run": "0.0538",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G LOEO range",
+   "development": "2.8637-3.0999",
+   "dry_run": "2.8637-3.0999",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G without 1154",
+   "development": "3.0999 [2.4631, 3.8197]",
+   "dry_run": "3.0999 [2.4631, 3.8197]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G median event rate",
+   "development": "2.2531 [1.5862, 3.1557]",
+   "dry_run": "2.2531 [1.5862, 3.1557]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho G density T3-T1",
+   "development": "1.7053 [1.0105, 2.7958]",
+   "dry_run": "1.7053 [1.0105, 2.7958]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T LOEO range",
+   "development": "2.4330-2.7735",
+   "dry_run": "2.4330-2.7735",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T without 1154",
+   "development": "2.7081 [1.9871, 3.6021]",
+   "dry_run": "2.7081 [1.9871, 3.6021]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T median event rate",
+   "development": "2.0731 [1.4381, 2.8592]",
+   "dry_run": "2.0731 [1.4381, 2.8592]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho T density T3-T1",
+   "development": "1.3031 [0.3611, 2.6456]",
+   "dry_run": "1.3031 [0.3611, 2.6456]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L LOEO range",
+   "development": "2.7043-2.9631",
+   "dry_run": "2.7043-2.9631",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L without 1154",
+   "development": "2.9284 [2.2597, 3.6982]",
+   "dry_run": "2.9284 [2.2597, 3.6982]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L median event rate",
+   "development": "2.0731 [1.5103, 3.2225]",
+   "dry_run": "2.0731 [1.5103, 3.2225]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 event_rho L density T3-T1",
+   "development": "1.5009 [0.8079, 2.6136]",
+   "dry_run": "1.5009 [0.8079, 2.6136]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 sensitivity no_dq_rule event_rho G",
+   "development": "2.8475 [2.2859, 3.5034]",
+   "dry_run": "2.8475 [2.2859, 3.5034]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 sensitivity no_dq_rule event_rho L",
+   "development": "2.7088 [2.1195, 3.3858]",
+   "dry_run": "2.7088 [2.1195, 3.3858]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 sensitivity placebo_radius_150km event_rho G",
+   "development": "2.9007 [1.9900, 3.9385]",
+   "dry_run": "2.9007 [1.9900, 3.9385]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 sensitivity placebo_radius_150km event_rho L",
+   "development": "2.7529 [1.9676, 3.7619]",
+   "dry_run": "2.7529 [1.9676, 3.7619]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G LOEO range",
+   "development": "2.9079-3.2518",
+   "dry_run": "2.9079-3.2518",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G without 1154",
+   "development": "3.2518 [2.5295, 4.2070]",
+   "dry_run": "3.2518 [2.5295, 4.2070]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G median event rate",
+   "development": "2.2985 [1.7203, 3.1922]",
+   "dry_run": "2.2985 [1.7203, 3.1922]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho G density T3-T1",
+   "development": "1.9609 [1.1001, 3.3913]",
+   "dry_run": "1.9609 [1.1001, 3.3913]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T LOEO range",
+   "development": "2.5979-2.9445",
+   "dry_run": "2.5979-2.9445",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T without 1154",
+   "development": "2.9036 [2.2233, 3.8069]",
+   "dry_run": "2.9036 [2.2233, 3.8069]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T median event rate",
+   "development": "2.3604 [1.8634, 3.1495]",
+   "dry_run": "2.3604 [1.8634, 3.1495]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho T density T3-T1",
+   "development": "1.5214 [0.6888, 2.8766]",
+   "dry_run": "1.5214 [0.6888, 2.8766]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L LOEO range",
+   "development": "2.6844-3.0553",
+   "dry_run": "2.6844-3.0553",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L without 1154",
+   "development": "3.0166 [2.2792, 3.9693]",
+   "dry_run": "3.0166 [2.2792, 3.9693]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L median event rate",
+   "development": "2.1756 [1.4941, 2.8462]",
+   "dry_run": "2.1756 [1.4941, 2.8462]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 eb_rho L density T3-T1",
+   "development": "1.7347 [0.8713, 3.1603]",
+   "dry_run": "1.7347 [0.8713, 3.1603]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 sensitivity no_dq_rule eb_rho G",
+   "development": "2.9811 [2.3545, 3.7902]",
+   "dry_run": "2.9811 [2.3545, 3.7902]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 sensitivity no_dq_rule eb_rho L",
+   "development": "2.7763 [2.1656, 3.5824]",
+   "dry_run": "2.7763 [2.1656, 3.5824]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 sensitivity placebo_radius_150km eb_rho G",
+   "development": "2.8622 [1.8494, 3.9057]",
+   "dry_run": "2.8622 [1.8494, 3.9057]",
+   "identical": true
+  },
+  {
+   "quantity": "item3 sensitivity placebo_radius_150km eb_rho L",
+   "development": "2.6264 [1.9137, 3.5900]",
+   "dry_run": "2.6264 [1.9137, 3.5900]",
+   "identical": true
+  },
+  {
+   "quantity": "item5 rescue-unit-hours G per 100k",
+   "development": "2.6988 [1.9675, 3.7280]",
+   "dry_run": "2.6988 [1.9675, 3.7280]",
+   "identical": true
+  },
+  {
+   "quantity": "item5 rescue-unit-hours T per 100k",
+   "development": "2.4251 [1.6621, 3.4305]",
+   "dry_run": "2.4251 [1.6621, 3.4305]",
+   "identical": true
+  },
+  {
+   "quantity": "item5 rescue-unit-hours L per 100k",
+   "development": "2.6053 [1.8571, 3.6489]",
+   "dry_run": "2.6053 [1.8571, 3.6489]",
+   "identical": true
+  },
+  {
+   "quantity": "item5 staging in-sample primary O/E triggered",
+   "development": "0.9511 [0.6974, 1.2767]",
+   "dry_run": "0.9511 [0.6974, 1.2767]",
+   "identical": true
+  },
+  {
+   "quantity": "item5 staging in-sample primary share difference",
+   "development": "0.4472 [0.3495, 0.5396]",
+   "dry_run": "0.4472 [0.3495, 0.5396]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 event_rho Gm per 100k",
+   "development": "23.0191 [0.7637, 41.1038]",
+   "dry_run": "23.0191 [0.7637, 41.1038]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 event_rho Gm pre-trend joint p",
+   "development": "0.1221",
+   "dry_run": "0.1221",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 event_rho Tm per 100k",
+   "development": "21.3436 [4.7443, 36.1458]",
+   "dry_run": "21.3436 [4.7443, 36.1458]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 event_rho Tm pre-trend joint p",
+   "development": "0.3682",
+   "dry_run": "0.3682",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 eb_rho Gm per 100k",
+   "development": "21.6320 [4.7660, 37.1257]",
+   "dry_run": "21.6320 [4.7660, 37.1257]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 eb_rho Gm pre-trend joint p",
+   "development": "0.1407",
+   "dry_run": "0.1407",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 eb_rho Tm per 100k",
+   "development": "20.2004 [5.4869, 34.0745]",
+   "dry_run": "20.2004 [5.4869, 34.0745]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 eb_rho Tm pre-trend joint p",
+   "development": "0.4511",
+   "dry_run": "0.4511",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 pooled_rho Gm per 100k",
+   "development": "17.1724 [0.1146, 31.5567]",
+   "dry_run": "17.1724 [0.1146, 31.5567]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 pooled_rho Gm pre-trend joint p",
+   "development": "0.1714",
+   "dry_run": "0.1714",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 pooled_rho Tm per 100k",
+   "development": "17.1478 [2.3583, 31.2089]",
+   "dry_run": "17.1478 [2.3583, 31.2089]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321 pooled_rho Tm pre-trend joint p",
+   "development": "0.4848",
+   "dry_run": "0.4848",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 event_rho Gm per 100k",
+   "development": "2.3502 [-3.8642, 7.4761]",
+   "dry_run": "2.3502 [-3.8642, 7.4761]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 event_rho Gm pre-trend joint p",
+   "development": "0.0021",
+   "dry_run": "0.0021",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 event_rho Tm per 100k",
+   "development": "1.6601 [-3.7844, 6.5491]",
+   "dry_run": "1.6601 [-3.7844, 6.5491]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 event_rho Tm pre-trend joint p",
+   "development": "0.0029",
+   "dry_run": "0.0029",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 eb_rho Gm per 100k",
+   "development": "5.2577 [1.8836, 8.8532]",
+   "dry_run": "5.2577 [1.8836, 8.8532]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 eb_rho Gm pre-trend joint p",
+   "development": "0.0007",
+   "dry_run": "0.0007",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 eb_rho Tm per 100k",
+   "development": "4.3352 [0.7125, 8.0290]",
+   "dry_run": "4.3352 [0.7125, 8.0290]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 eb_rho Tm pre-trend joint p",
+   "development": "0.0032",
+   "dry_run": "0.0032",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 pooled_rho Gm per 100k",
+   "development": "5.6562 [2.7169, 9.1107]",
+   "dry_run": "5.6562 [2.7169, 9.1107]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 pooled_rho Gm pre-trend joint p",
+   "development": "0.0006",
+   "dry_run": "0.0006",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 pooled_rho Tm per 100k",
+   "development": "4.8656 [1.9740, 8.3414]",
+   "dry_run": "4.8656 [1.9740, 8.3414]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 311 pooled_rho Tm pre-trend joint p",
+   "development": "0.0039",
+   "dry_run": "0.0039",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 event_rho Gm per 100k",
+   "development": "27.9909 [5.4181, 46.4210]",
+   "dry_run": "27.9909 [5.4181, 46.4210]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 event_rho Gm pre-trend joint p",
+   "development": "0.0843",
+   "dry_run": "0.0843",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 event_rho Tm per 100k",
+   "development": "25.2643 [7.9894, 41.2737]",
+   "dry_run": "25.2643 [7.9894, 41.2737]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 event_rho Tm pre-trend joint p",
+   "development": "0.0685",
+   "dry_run": "0.0685",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 eb_rho Gm per 100k",
+   "development": "26.2021 [7.9297, 42.2002]",
+   "dry_run": "26.2021 [7.9297, 42.2002]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 eb_rho Gm pre-trend joint p",
+   "development": "0.0671",
+   "dry_run": "0.0671",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 eb_rho Tm per 100k",
+   "development": "24.5219 [8.5767, 39.7538]",
+   "dry_run": "24.5219 [8.5767, 39.7538]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 eb_rho Tm pre-trend joint p",
+   "development": "0.1039",
+   "dry_run": "0.1039",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 pooled_rho Gm per 100k",
+   "development": "22.4966 [5.0017, 37.3504]",
+   "dry_run": "22.4966 [5.0017, 37.3504]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 pooled_rho Gm pre-trend joint p",
+   "development": "0.0737",
+   "dry_run": "0.0737",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 pooled_rho Tm per 100k",
+   "development": "21.9928 [6.1222, 38.0856]",
+   "dry_run": "21.9928 [6.1222, 38.0856]",
+   "identical": true
+  },
+  {
+   "quantity": "item6 321_311 pooled_rho Tm pre-trend joint p",
+   "development": "0.1356",
+   "dry_run": "0.1356",
+   "identical": true
+  }
+ ],
+ "primary_endpoint": {
+  "quantity": "event_rho x L, per 100,000 customers out, k = -6..+72",
+  "development_item3_did_json": {
+   "est": 2.8075282266469177,
+   "ci95": [
+    2.2040990471524284,
+    3.6009185874043874
+   ]
+  },
+  "dry_run": {
+   "est": 2.8075282266469177,
+   "ci95": [
+    2.2040990471524284,
+    3.6009185874043874
+   ]
+  },
+  "development_4dp": "2.8075 [2.2041, 3.6009]",
+  "dry_run_4dp": "2.8075 [2.2041, 3.6009]",
+  "identical_to_4dp": true,
+  "identical_exact": true
+ },
+ "total_differences": 0,
+ "numeric_values_compared": 27663,
+ "status": "PASS",
+ "completed_utc": "2026-09-30T02:14:38Z",
+ "secs": 39.4
+}

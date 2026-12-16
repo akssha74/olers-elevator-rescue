@@ -1,0 +1,85 @@
+{
+ "label": "CONFIRM-v2 C2 sealed set S",
+ "created_utc": "2026-09-30T08:01:46Z",
+ "file": "derived/confirm-v2/C2/sealed-intervals.csv",
+ "sha256": "2e205a836f67a6f09218fd924132e7a370af0dc002e60ca2c77f25f1ecc9d95b",
+ "intervals": 122,
+ "by_source_reason": [
+  [
+   "cincinnati",
+   "C2-confirm",
+   "13"
+  ],
+  [
+   "cincinnati",
+   "C2-confirm-control",
+   "15"
+  ],
+  [
+   "everett",
+   "C2-confirm",
+   "1"
+  ],
+  [
+   "everett",
+   "C2-confirm-control",
+   "10"
+  ],
+  [
+   "montgomery",
+   "C2-confirm",
+   "2"
+  ],
+  [
+   "montgomery",
+   "C2-confirm-control",
+   "15"
+  ],
+  [
+   "nyc",
+   "C2-confirm",
+   "3"
+  ],
+  [
+   "nyc",
+   "C2-confirm-control",
+   "19"
+  ],
+  [
+   "ramsey",
+   "C2-confirm",
+   "4"
+  ],
+  [
+   "ramsey",
+   "C2-confirm-control",
+   "6"
+  ],
+  [
+   "seattle",
+   "C2-confirm",
+   "19"
+  ],
+  [
+   "seattle",
+   "C2-confirm-control",
+   "13"
+  ],
+  [
+   "sf",
+   "C2-confirm",
+   "1"
+  ],
+  [
+   "sf",
+   "C2-confirm-control",
+   "1"
+  ]
+ ],
+ "sealed_hours_total": 11834,
+ "inputs": {
+  "onsets.csv": "77960de44801c9b30e2fb574246f18eae9c5996e9ba4302766fe0e438c798d06",
+  "controls.csv": "d06e9dd2d53b8ebbdf2f4e735d8dd70059c657b1d27aad159ddff4bcb0e14d4f"
+ },
+ "rule": "no code counts, tabulates, prints or plots CAD elevator calls in any (fips, local hour) of S"
+}

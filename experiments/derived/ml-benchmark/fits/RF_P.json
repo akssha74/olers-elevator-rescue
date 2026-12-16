@@ -1,0 +1,28 @@
+{
+ "fit_secs": 284.2,
+ "inputs": [
+  "cmean",
+  "how",
+  "doy",
+  "holiday",
+  "trend",
+  "tmin",
+  "tmax",
+  "precip",
+  "wind",
+  "T",
+  "ai_lag7",
+  "ai_lag7_7d",
+  "ai_lag7_28d",
+  "miss_tmin",
+  "miss_tmax",
+  "miss_T"
+ ],
+ "n_estimators": 100,
+ "criterion": "poisson",
+ "max_samples": 0.1,
+ "min_samples_leaf": 200,
+ "max_features": 0.5,
+ "threads": 6,
+ "min_pred_floor": 1e-06
+}

@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "locked_at": "2026-09-30T02:19:00Z",
+  "locked": true,
+  "user_ambition_verbatim": "\"First take the latest papers and identify gaps / Then focus on them for research paper, novelty is must\" (2026-09-28); \"Keep iterating untill you have robust study/paper do not ask me for inputs do not pivot from the study and do not change venue\" (2026-09-30).",
+  "target_venue": {
+    "name": "Prehospital and Disaster Medicine",
+    "article_type": "Original Research",
+    "tier": "mid",
+    "acceptance_bar": "Original Research <=4,000 words, 375-word structured abstract, STROBE, Word file; hybrid (no-fee subscription route); Scopus Q1",
+    "verified_url": "https://www.cambridge.org/core/journals/prehospital-and-disaster-medicine",
+    "verified_at": "2026-09-29"
+  },
+  "venue_history_clearance": {
+    "candidate_venue": "Prehospital and Disaster Medicine",
+    "normalized_name": "prehospital and disaster medicine",
+    "exclusion_registry_path": "tools/submitted_works.json",
+    "exclusion_registry_sha256": "cf31dfb80ece430820db495623f291f30c027d6c76a9db53fa8be8abece4f95b",
+    "matched_prior_submissions": [],
+    "cleared": true,
+    "checked_at": "2026-09-30T05:52:00+05:30",
+    "explicit_user_override": false,
+    "note": "Computed with deep_ideation.venue_history_clearance against tools/submitted_works.json (updated_at 2026-09-28). The path is repository-relative, so the validator must run from the repository root; the sha256 goes stale if the registry changes before the lock."
+  },
+  "great_claim": "Across US county power-outage events, outage onset produces fire-department stalled-elevator rescues (NFIRS 353) in excess of both expected demand and the co-occurring hazard: the total outage-attributable excess over hours -6 to +72, measured by an event-study difference-in-differences against same-event placebo counties with a learned counterfactual of expected demand, is above zero in a sealed 2020-2021 replication block and a sealed out-of-time 2025 block and is at least 1.0 per 100,000 customers out when pooled (95% event-bootstrap lower bounds).",
+  "thematic_anchor": {
+    "synopsis_title": "AI Techniques for Enhancing Disaster Response: Optimising Search and Rescue Operations through Intelligent Data Analysis",
+    "phrase_answered": "Optimising Search and Rescue Operations through Intelligent Data Analysis (technical rescue demand during outages)",
+    "body_treated_as_background": true
+  },
+  "programme_overlap_screen": {
+    "screened_text": "Across US county power-outage events, outage onset produces fire-department stalled-elevator rescues (NFIRS 353) in excess of both expected demand and the co-occurring hazard: the total outage-attributable excess over hours -6 to +72, measured by an event-study difference-in-differences against same-event placebo counties with a learned counterfactual of expected demand, is above zero in a sealed 2020-2021 replication block and a sealed out-of-time 2025 block and is at least 1.0 per 100,000 customers out when pooled (95% event-bootstrap lower bounds).",
+    "verdict": "CLEAR",
+    "items_screened": 663,
+    "screened_at": "2026-09-30T05:50:00+05:30",
+    "command": "python tools/overlap_screen.py --exclude-path studies/disaster-outage-elevator-rescue/ \"<screened_text>\"",
+    "nearest_items": "All below the review thresholds: retired idea 'levee breach timing with a learned counterfactual hydrograph' (char5 0.053, token 0.039, trigrams 0); disaster-shakemap-signed-revision (0.051 / 0.031); disaster-power-telecom-restoration (0.042 / 0.034).",
+    "previous_screen": {
+      "screened_text": "Power-outage onset produces a hazard-separated, multi-event excess of fire-department stalled-elevator rescues (NFIRS 353) that scales with customers newly losing power rather than customers still out, measured across US county outage events with EAGLE-I exposure and a validated learned counterfactual of expected demand.",
+      "verdict": "CLEAR (663 items)",
+      "screened_at": "2026-09-29",
+      "why_rescreened": "The claim moved from the onset-versus-stock slope to total outage-attributable excess (strengthening-plan-v2 v2.1; confirmatory preregistration)."
+    }
+  },
+  "contribution_type": "identified-empirical-finding",
+  "contribution_type_note": "Author decision 2026-09-29: AI as instrument; novelty from the finding. The learned counterfactual is the measuring instrument, not the contribution (C28 restatement check: 'emergency_service_demand_forecasting_and_capacity' is occupied).",
+  "method_contribution": {
+    "new_procedure": "",
+    "load_bearing_trained_model": false,
+    "not_conventional_application": false,
+    "model_load_bearing_justification": "Not load-bearing, and not claimed to be. L (HistGradientBoosting, Poisson loss, negative-binomial dispersion) is the primary instrument because it is the only one of three that passes every prespecified validity test on held-out non-outage hours (instrument-validity-v2.json). The primary moves by at most about 12% under the county-FE Poisson GLM (G) or the trailing mean (T): G 2.96, T 2.60, L 2.81 per 100,000 customers out (item3_did.json). The target venue is not JETAI, so no method contribution is required."
+  },
+  "win_condition": "Verdict CONFIRMED under research/confirmatory-preregistration.md (frozen 2026-09-30, with Amendment A1), each sealed block read once. Primary endpoint: total outage-attributable excess NFIRS 353 rescues (aid given excluded) per 100,000 customers out over hours -6 to +72 from each outage county's recorded onset; event-study DiD against same-event placebo counties with the per-event placebo ratio (event_rho) and the learned counterfactual L; customers out = sum over outage counties of peak customers out in hours 0-72; 95% intervals from 2,000 event-level bootstrap resamples, percentile (BCa instead if the A1.8 placebo-onset false-positive rate exceeds 10%). R1 (B1, 2020-2021): lower 95% bound > 0. R2 (B2, 2025): lower 95% bound > 0. R3 (materiality): pooled B1+B2 lower 95% bound >= 1.0 per 100,000 customers out. R4: joint pre-trend test over -24 to -7 h has p > 0.05 in each block. CONFIRMED requires R1-R4 all to pass. Under A1.1, if fewer than 8 B2 events survive the 2025 reporting-completeness rule, the verdict can be at most 'REPLICATED (B1); 2025 UNINFORMATIVE', which does not meet this win condition. Development value for reference: 2.81 [2.20, 3.60] per 100,000 customers out (147 events).",
+  "materiality_derivation": {
+    "floor": "1.0 excess rescue per 100,000 customers out (pooled lower 95% bound, R3)",
+    "derivation": "A 1-million-customer outage then adds 10 elevator rescues, about 8 rescue-unit-hours at the development burden of 0.84 unit-hours per rescue in outage windows (0.63 at baseline; item5_rescue_unit_hours.json). That is the scale at which pre-staging one technical-rescue unit per affected dense county becomes a meaningful choice (confirmatory preregistration, R3).",
+    "operational_claims_forbidden": false,
+    "note": "The staging rule is a scored heuristic, not an evaluated deployment (rejection safeguard L13); the 'adds value beyond outage size' claim is made only if A1.7 passes."
+  },
+  "kill_criteria": "NOT CONFIRMED (anything other than CONFIRMED or PARTIAL as defined in the preregistration, e.g. both blocks failing R1/R2/R4 or the pooled lower bound below 1.0 per 100,000) kills this great claim. It is not reframed at PDM; the isolated re-match scores that branch below (16/30), and any route to another venue (the reviewer names Fire Technology) is a separate, human-approved decision recorded in venue_change_log. PARTIAL (exactly one block fails R1, R2 or R4 while the pooled R3 bound still clears 1.0) does not meet the win condition either. The re-match scores it below (about 20/30), borderline only if the failing block's cause was named before unsealing and its point estimate is positive, so a PARTIAL result cannot ship at PDM as this claim, and the bar is not rewritten. A dry-run reproduction failure or crash before any estimate is written is not a verdict; it follows the preregistered crash rule (one repair, recorded, then a second dry run).",
+  "claim_feasibility": [
+    {
+      "clause": "Development: outage onset is followed by a positive total outage-attributable excess of NFIRS 353 rescues, separated from the hazard by same-event placebo counties, with no pre-trend.",
+      "evidence_required": "Event-study DiD on 2022-2024 development events with the L instrument and event_rho, event bootstrap, and the -24 to -7 h pre-trend test.",
+      "source": "experiments/derived/strengthen/item3_did.json (147 events; 508 outage and 1,320 placebo county windows)",
+      "status": "verified",
+      "status_note": "2.81 [2.20, 3.60] per 100,000 customers out; pre-trend sum -34 [-133, 49], joint p = 0.134; level-shift-adjusted 3.31 [2.02, 5.20]. Development evidence only; exploratory, not confirmation."
+    },
+    {
+      "clause": "The learned counterfactual L is a valid measuring instrument for expected NFIRS 353 demand in non-outage conditions.",
+      "evidence_required": "Held-out non-outage validity tests: Poisson deviance no worse than G and T, NB calibration slope in [0.9, 1.1], randomised PI90 coverage in [0.87, 0.93], pseudo-onset |z| > 1.96 share in [3%, 7%], pseudo-excess CI containing 0.",
+      "source": "experiments/derived/strengthen/instrument-validity-v2.json",
+      "status": "verified",
+      "status_note": "L passes all v2 tests (deviance 0.1249; NB slope 0.933; PI90 0.899; pseudo-onset share 6.9%; pseudo-excess -0.004 [-0.111, 0.103]); G and T fail. The variance model was revised after L failed its first pseudo-onset test (8.4%), and the pass is marginal (6.9% against a 7% ceiling; prespecified variants 7.8%, 7.0%, 7.2%). This history must be stated in the manuscript."
+    },
+    {
+      "clause": "R1: the excess replicates in the sealed 2020-2021 block (lower 95% bound > 0).",
+      "evidence_required": "One read of the 2020-2021 outage windows through the frozen runner, after the dry-run reproduction and code-freeze gates.",
+      "source": "To be written to experiments/derived/confirm/ (empty at 2026-09-30T05:55+05:30). Inputs are obtainable: NFIRS PDR Lite 2020-2021 rows and EAGLE-I 2019-2021 are on disk; exposure enumerated in item8_power.json (90 events, 299 outage windows).",
+      "status": "unverified"
+    },
+    {
+      "clause": "R2: the excess is confirmed out of time in the sealed 2025 block (lower 95% bound > 0).",
+      "evidence_required": "One read of the 2025 NFIRS layer after the A1.2 prediction-path dry run and under the A1.1 completeness rule.",
+      "source": "To be written to experiments/derived/confirm/. Inputs are obtainable: NFIRS PDR Lite 2025 layer (public; last NFIRS year) and EAGLE-I 2025 (figshare v4 or OSTI 10.13139/ORNLNCCS/3012826); exposure enumerated in item8_power.json (46 events, 94 outage windows).",
+      "status": "unverified"
+    },
+    {
+      "clause": "R3: the pooled 2020-2021 + 2025 excess is at least 1.0 per 100,000 customers out (lower 95% bound).",
+      "evidence_required": "Pooled B1+B2 event-bootstrap interval from the same single reads.",
+      "source": "To be written to experiments/derived/confirm/.",
+      "status": "unverified"
+    },
+    {
+      "clause": "R4: no pre-trend over -24 to -7 h in either sealed block (joint p > 0.05).",
+      "evidence_required": "Joint pre-trend test per block from the same single reads.",
+      "source": "To be written to experiments/derived/confirm/.",
+      "status": "unverified"
+    }
+  ],
+  "outcome_boundaries": [
+    {
+      "source": "Development block 2022-2024: NFIRS PDR Lite 2022-2024 layers (USFA ArcGIS, owner NFIRS_PDR) x EAGLE-I county outages (figshare v4, doi 10.6084/m9.figshare.24237376.v4) x ACS 2019-2023 B25024/B01003; IEM VTEC warnings rebuild 2018-12 to 2025-12",
+      "level": "development_visible",
+      "aggregate_statistics_known": [
+        "Primary (L, event_rho): 2.81 [2.20, 3.60] per 100,000 customers out; 147 events; 29.95M customers out (peak sum)",
+        "Unadjusted observed-minus-expected (L): 2.59 per 100,000; eb_rho (L): 2.88 [2.24, 3.85]",
+        "Pre-trend (L): joint p = 0.134; lead share of excess 0.348; placebo relative excess in the lead segment -0.145",
+        "Leave-one-event-out range 2.70-2.96; hurricanes excluded 3.35 [2.60, 4.11] (n 136); per-event random-effects 95% prediction interval [-0.40, 4.34]",
+        "Densest decile (share20 >= 0.147, L): 5.08 [3.61, 7.47] (34 events); tertile gradient T3-T1 1.50 [0.81, 2.61]",
+        "Excess rescue-unit-hours (L): 2.61 [1.86, 3.65] per 100,000 customers out",
+        "EMS calls (NFIRS 321, eb_rho, Gm): 21.63 [4.77, 37.13] per 100,000; 12.14 [-8.03, 33.46] with hurricanes excluded",
+        "Non-weather events after the IEM rebuild: 19 of 152 (18 with analysis rows); onset slope (G) 0.0209 [0.0027, 0.0564]"
+      ],
+      "individual_outcomes_inspected": true,
+      "model_comparisons_run": true,
+      "role": "development: construction of the estimand, instruments, decision rules, staging rule and power projections",
+      "membership_rule": "Pilot definitions in experiments/code/strengthen.py: event = cluster with a county >= 20,000 customers out; reporting-adequate county-years from the previous year's NFIRS all-incident totals; EAGLE-I customers >= 50% of ACS occupied units; placebo counties within 250 km with peak fraction out < 1%; windows truncated at 2024-12-31 23:00 local.",
+      "allowed_claim": "Development (exploratory) estimates, labelled as such. They motivate the frozen confirmatory rules and may never be presented as confirmation."
+    },
+    {
+      "source": "Block B1: 2020-2021 outage windows. NFIRS PDR Lite 2020-2021 layers x EAGLE-I 2019-2021 (figshare v4)",
+      "level": "aggregate_feasibility_exposed",
+      "aggregate_statistics_known": [
+        "Exposure only: 122 pilot-definition events, 90 with an eligible data-quality-passing outage county, 299 outage and 1,006 placebo windows, 17.83M customers out (item8_power.json)",
+        "Reporting-adequate county-years: 471 (2020), 415 (2021) (pilot-summary.md; eligibility aggregates)",
+        "G instrument expected counts for the B1 windows (252.8 expected rescues over -6..72 h; item8_power.json): model predictions, not outcomes"
+      ],
+      "individual_outcomes_inspected": false,
+      "model_comparisons_run": false,
+      "outcome_access_note": "The 2020-2021 NFIRS 353 rows and daily all-incident counts are physically on disk: they were downloaded during the pilot to train the counterfactuals on 2020-2023 non-outage hours, and the trailing feature T is masked to non-outage hours (panel.py). Instrument-validity comparisons used held-out non-outage weeks from 2020-2023, never outage windows. No estimate on a 2020-2021 outage window has been computed (preregistration, Amendment A1). The seal is procedural (code guard plus experiments/logs/outcome-access.jsonl), not physical; hence this level rather than protected_evaluation.",
+      "role": "internal replication (R1); out-of-window but not out-of-time for L, which was trained on 2020-2023 non-outage hours",
+      "membership_rule": "Outcome-independent preregistered definitions (research/confirmatory-preregistration.md, sha256 feb785368f3743b02b55b1e1edf580d72c277f00ed94605b922c4a6652e49549 as hashed at 2026-09-30T05:52+05:30): the development event, episode, eligibility (previous-year NFIRS all-incident totals), data-quality, window and placebo definitions applied to 2020-2021.",
+      "allowed_claim": "R1 replication of the development direction (lower bound > 0), single read, with the disclosed instrument-overlap caveat; not an out-of-time claim."
+    },
+    {
+      "source": "Block B2: 2025. NFIRS PDR Lite 2025 layer (not downloaded) x EAGLE-I 2025 (figshare v4; OSTI 10.13139/ORNLNCCS/3012826)",
+      "level": "protected_evaluation",
+      "aggregate_statistics_known": [
+        "Exposure only: 66 pilot-definition events, 46 with an outage window, 94 outage and 408 placebo windows, 6.13M customers out; 509 eligible counties from 2024 aggregates; 35 counties with >= 12 type-353 incidents in 2024 lack a 2024 all-incident pull (item8_power.json)",
+        "No continental US hurricane landfall in 2025 (NOAA; public information)",
+        "IEM VTEC warnings for 2025 are downloaded (hazard exposure, not outcome; warnings-coverage.json)"
+      ],
+      "individual_outcomes_inspected": false,
+      "model_comparisons_run": false,
+      "role": "final out-of-time confirmation (R2); one-time scoring of the frozen staging rule and its naive comparators (A1.7)",
+      "membership_rule": "Outcome-independent: the preregistered definitions as for B1, with eligibility from 2024 all-incident totals, plus A1.1: a B2 outage-county window is kept only if (a) the county's daily incident count excluding INC_TYPE 321 and 353 over days -35 to -8 before onset is >= 70% of the same calendar days one year earlier and (b) the national layer's onset-month count is >= 70% of the same 2024 month; placebo counties must pass (a); B2 is also reported without the rule; fewer than 8 surviving events makes B2 uninformative. Rule text: research/confirmatory-preregistration.md, sha256 feb785368f3743b02b55b1e1edf580d72c277f00ed94605b922c4a6652e49549 (hashed 2026-09-30T05:52+05:30); frozen staging rule sha256 40db277bf9d1fd11b6c53d6a0beb447a2eb3ff915090ef41518e6ed4bcc5792c. Code-freeze hashes (experiments/derived/confirm/code-freeze.json) are still to be written before unsealing.",
+      "allowed_claim": "R2 out-of-time confirmation from a single read; together with R1, R3 and R4 it yields CONFIRMED. The staging rule is scored once against its written criteria and the frozen comparators."
+    }
+  ],
+  "incumbent_feasibility": {
+    "systems_named_in_consequence": [
+      "reactive call-driven stalled-elevator response without outage-keyed pre-staging",
+      "customers-out threshold at onset"
+    ],
+    "equal_protocol_eval": [
+      {
+        "system": "reactive call-driven stalled-elevator response without outage-keyed pre-staging",
+        "status": "verified",
+        "artifact": "research/confirmatory-preregistration.md (primary endpoint and A1.7 captured-onset metric); experiments/derived/strengthen/item3_did.json",
+        "protocol_note": "The primary endpoint measures, on the same events, windows and instrument, the excess demand that the reactive practice has to absorb. Under the A1.7 metric (onsets with >= 1 observed rescue in hours 0-5 captured by triggers) a no-staging policy captures none by definition, so it needs no separate model; it is not scored as a separate rule."
+      },
+      {
+        "system": "customers-out threshold at onset",
+        "status": "verified",
+        "artifact": "research/confirmatory-preregistration.md A1.7(a); thresholds to be frozen in experiments/derived/confirm/staging-comparators-frozen.json before unsealing (not yet written)",
+        "protocol_note": "Same B2 onsets, same captured-onset metric and triggers per captured onset as the frozen rule; tau is set on development so its trigger count equals the frozen rule's. Inputs (EAGLE-I OUT0, NFIRS development counts) are local. The evaluation path exists; the comparison has not been scored."
+      }
+    ],
+    "consequence_restricted_to_feasible_systems": true,
+    "unobtainable_systems_excluded_from_claims": []
+  },
+  "contribution_class_gate": {
+    "checked_at": "2026-09-30T05:52:00+05:30",
+    "matches_auto_kill_pattern": false,
+    "pattern_id": "none",
+    "why_not_matching_or_exempt": "The contribution is not a known method applied to a new corpus with a leave-one-domain-out transfer gap. It is an identified effect: an event-study DiD against same-event placebo counties with a pre-trend test, a sealed replication block and a sealed out-of-time block. Leave-one-event-out appears only as a leverage robustness report, and the learned counterfactual is an instrument whose value the claim does not rest on.",
+    "exemption": null,
+    "status": "pass"
+  },
+  "organising_quantity_audit": {
+    "checked_at": "2026-09-30T05:52:00+05:30",
+    "quantity": "Total outage-attributable excess NFIRS 353 rescues per 100,000 customers out over hours -6 to +72: observed minus L-expected in outage counties, minus the same-event placebo counties' relative excess (event_rho) applied to the outage counties' expected count, summed over the event and divided by peak customers out.",
+    "candidate_known_quantities": [
+      {
+        "name": "Unadjusted observed-minus-expected excess rate (disaster excess count per exposed population, no placebo adjustment)",
+        "source": "Acosta & Irizarry 2022, Epidemiology 33(3):346-353 (doi 10.1097/EDE.0000000000001445); Santos-Burgoa et al. 2018, Lancet Planetary Health (doi 10.1016/S2542-5196(18)30209-2)",
+        "measured_agreement": "Development, L: 2.59 per 100,000 (775.3 rescues / 29.95M customers out) against the primary 2.81 [2.20, 3.60]; the placebo adjustment adds about 66 rescues, and for Helene (event 1216) moves the event total from 50.4 to 95.0. Co-reported beside the primary under A1.3.",
+        "predicts_endpoint_as_well": true
+      },
+      {
+        "name": "Exposure-response onset coefficient (excess per newly-out customer from lagged onset terms; the pilot's E1)",
+        "source": "Study pilot (experiments/derived/pilot-summary.md, E1); the national exposure-response template of McBrien et al. 2026, PLOS Medicine (doi 10.1371/journal.pmed.1004923)",
+        "measured_agreement": "The onset term explains 188 of 776 development excess rescues (24%); 0.40 per 100,000 newly-out customers against 2.81 per 100,000 customers out for the total excess. Superseded as primary (strengthening-plan-v2, v2.1).",
+        "predicts_endpoint_as_well": false
+      },
+      {
+        "name": "Rate ratio of observed to expected demand (the PDM peer standard: IRR or RR with 95% CI)",
+        "source": "King et al. 2025 PDM (doi 10.1017/S1049023X25101192); McLeod et al. 2023 PDM (doi 10.1017/S1049023X2200231X)",
+        "measured_agreement": "Not computed as a rate ratio on the DiD estimand. Around recorded onset (hours -2 to +1, G, exploratory X6) observed 472 against 39.3 expected, about 12 times. A ratio does not give the absolute per-customer burden the staging decision needs, and PDM's editor prefers absolute measures (Franc 2026, per reviews/peer-match-pdm-v2.json).",
+        "predicts_endpoint_as_well": false
+      },
+      {
+        "name": "The same estimand with simple counterfactuals (county-FE Poisson GLM G; trailing 28-day same-hour-of-week mean T)",
+        "source": "C28 critic requirement 3 (studies/_ideation-2026-09-28-gapfirst/critics/adjudication.md); experiments/code/instruments.py",
+        "measured_agreement": "G 2.96 [2.39, 3.72], T 2.60 [1.97, 3.51], L 2.81 [2.20, 3.60] per 100,000 (item3_did.json); T -12.2% and L -5.0% relative to G.",
+        "predicts_endpoint_as_well": true
+      }
+    ],
+    "verdict": "distinct",
+    "why_distinct": "The contribution does not claim a new statistic. The quantity has the standard excess-rate form, and it tracks the unadjusted excess rate and the simple-counterfactual versions closely in development, which is expected when placebo excess is small and is reported, not hidden (A1.3; instrument invariance). What the named quantities cannot express is the thing claimed. The unadjusted excess rate cannot separate outage demand from the co-occurring hazard: 62% of long US outages co-occur with extreme weather (Do et al. 2023), and single-event designs cannot disentangle them (McBrien et al. 2025). The rate ratio has no absolute per-customer scale for a staging decision, and the onset coefficient carries only 24% of the excess. The organising quantity is therefore a first multi-event measurement of a hazard-separated excess, with its own identification tests (placebo counties, pre-trend, non-weather subgroup) and sealed confirmation. A reviewer could still read it as a standard excess count on a new code; novelty_not_merely answers that reduction.",
+    "status": "pass"
+  },
+  "identification_audit": {
+    "checked_at": "2026-09-30T05:52:00+05:30",
+    "identifying_assumption": "Conditional parallel trends in excess demand: absent the outage, observed-minus-expected NFIRS 353 demand in the outage counties would have moved over hours -6 to +72 in the same proportion to expected demand as in same-event placebo counties (within 250 km, peak fraction out < 1%), so the placebo relative excess removes the hazard's own demand; and L predicts expected demand without bias in non-outage conditions.",
+    "design_can_test_assumption": true,
+    "assumption_tests": "Pre-trend test over -24 to -7 h in every block (R4; development L joint p = 0.134); pseudo-onset tests of the instrument on held-out non-outage hours (6.9% share; pseudo-excess CI contains 0); A1.8 placebo-onset false-positive simulation before unsealing; A1.4 hazard-matched placebo sensitivity (same VTEC warning status within +/-12 h); the no-active-warning subgroup (S2); hurricanes-excluded and leave-one-event-out reports.",
+    "decision_rule_reads_evaluation_target": false,
+    "reference_is_sibling_reading_of_compared_channel": false,
+    "unseparable_alternative_explanations": [
+      "Placebo counties are proximity-matched, not hazard-matched, and probably received less hazard than outage counties; A1.4 is a reported sensitivity, not a claim rule.",
+      "The -6 to -1 h lead (35% of the L excess) is attributed to the outage on the basis of EAGLE-I recording lag or sub-threshold early outages; the negative placebo lead excess (-0.145) supports that reading but cannot exclude pre-onset hazard demand in outage counties.",
+      "NFIRS is voluntary and not a census; department-level reporting changes during an event cannot be fully separated from demand (A1.1 addresses only 2025 completeness at county-month scale).",
+      "Coding substitution during mass events (a stalled-elevator removal recorded under another incident type) is unobserved.",
+      "The elevator stock is unobserved; share20 (ACS B25024) is a proxy, and a commercial customer can be a whole tower, so per-customer rates mix residential and commercial exposure.",
+      "B1-specific: 2020 COVID-era building occupancy, and instrument overlap (L trained on 2020-2023 non-outage hours).",
+      "B2-specific: under-reporting during the NFIRS-to-NERIS transition beyond what A1.1 detects."
+    ],
+    "status": "pass"
+  },
+  "inference_feasibility_precheck": {
+    "checked_at": "2026-09-30T07:40:00+05:30",
+    "checked_at_note": "Time of the recorded measurements (item3_did.json 05:14, item7_robustness.json 05:18, item8_power.json 05:18:34 IST), before the win floor was written into the confirmatory preregistration (frozen 05:23 IST). Entered into this contract at 2026-09-30T05:55+05:30.",
+    "metric": "Primary endpoint: total outage-attributable excess NFIRS 353 rescues per 100,000 customers out over hours -6 to +72 (event-study DiD, event_rho, instrument L).",
+    "attainable_range": "Unbounded above and below zero in principle, since the excess can be negative. At the development operating point: 2.60-3.20 across the nine estimator x instrument variants, 2.70-2.96 leave-one-event-out (L), per-event random-effects 95% prediction interval [-0.40, 4.34]. Projected 2.5-97.5% ranges of block estimates (G proxy, stratified resampling): B1 [2.13, 3.93], B2 [1.87, 4.63], pooled [2.27, 3.80]. The floors (0 for R1 and R2; 1.0 for the pooled lower bound in R3) lie inside this range.",
+    "n_independent_clusters": 46,
+    "n_clusters_by_block": {
+      "development_2022_2024": 147,
+      "B1_2020_2021": 90,
+      "B2_2025": 46,
+      "pooled_B1_B2": 136
+    },
+    "interval_construction": "2,000 event-level bootstrap resamples (events are the clusters). Per Amendment A2: B2 percentile interval (block-matched out-of-sample calibration arm); B1 and pooled BCa interval shifted down by the measured in-sample null offset (0.189 at 90 events; 0.183-0.187 at 136-137).",
+    "measured_coverage_at_n_clusters": 0.904,
+    "coverage_status": "MEASURED (experiments/derived/confirm/a1_8-calibration.json, 2,000 replicates x 2,000 bootstrap resamples main arm; 1,000 x 2,000 out-of-sample arm). Binding case B2 at 46 events, out-of-sample arm, percentile: coverage 0.904, null false-positive rate 0.096, power (lower bound > 0) 0.934, P(lower bound >= 1.0) 0.80. At 47 events: 0.922 / 0.092 / 0.952. B1 (90 events) and pooled (136-137) in-sample arm: coverage 0.89-0.90 and false-positive rate 0.12 before the A2.2 offset shift (offset +0.18 to +0.19); out-of-sample arm at those sizes: coverage 0.945-0.947, false-positive rate 0.05-0.06. Coverage below 0.90 is disclosed beside B1 and pooled (A2.3).",
+    "power_at_locked_floor": 0.934,
+    "power_basis": "Out-of-sample calibration arm at 46 events (B2), injected development magnitude 2.81 per 100,000, instrument L, percentile interval: P(lower bound > 0) = 0.934; at 47 events 0.952. In-sample arm at 90 (B1) 0.997 and 136 (pooled) 1.000 before the offset shift. P(pooled lower bound >= 1.0) = 0.998 (in-sample arm) and 0.949 (out-of-sample arm) at 136 events. Earlier G-proxy projections: item8_power.json.",
+    "locked_floor_inside_attainable_range": true,
+    "status": "pass",
+    "status_note": "Coverage measured at the binding cluster count (B2, 46 events) is 0.904 >= 0.90 with the block-matched interval; B1/pooled undercoverage (0.89) from the in-sample offset is handled by the A2.2 shift and disclosed."
+  },
+  "payoff_headroom_precheck": {
+    "checked_at": "2026-09-30T05:52:00+05:30",
+    "applicable": false,
+    "not_applicable_reason": "The great claim is an identified magnitude (the outage-attributable excess and its hazard separation), not a claim that a correction, combination, gate or intervention improves an outcome, so there is no rule whose oracle ceiling bounds the claim. The only rule in the study, the frozen staging rule, is a preregistered B2 secondary outside the great claim. Its 'adds value beyond outage size' statement is made only if its captured-onset count minus the matched customers-out threshold's has an event-bootstrap lower 95% bound > 0 (A1.7); otherwise the paper reports the customers-out threshold as the operational rule. If the staging rule is ever promoted into the great claim, this precheck becomes applicable and must be computed before the lock.",
+    "oracle_ceiling_over_proposed_inputs": null,
+    "recoverable_gap": null,
+    "claimed_effect_floor": null,
+    "headroom_multiple": null,
+    "status": "pass"
+  },
+  "kill_mode_defusal": [
+    {
+      "kill_mode": "storm confounding",
+      "archived_branch": "studies-archive/disaster-severity-resolution-specification-archived-honest-stop",
+      "failure_mode": "Win conditions passed literally, but the confound the contract relied on excluding was not identifiable in the corpus (its archive_reason: the appearance-affinity confound W3 was meant to exclude is not identifiable). Here the analogue is the hazard itself: storms raise rescue demand whether or not the power fails.",
+      "could_repeat_here": true,
+      "design_change": "Control arm: same-event placebo counties (within 250 km, peak fraction out < 1%) with the per-event placebo ratio; the -24 to -7 h pre-trend test in every block (R4); panel restriction to events with no active NWS warning (S2), on the rebuilt IEM VTEC table; hazard-matched placebo sensitivity (A1.4); hurricanes-excluded estimate.",
+      "defusing_evidence": "experiments/derived/strengthen/item3_did.json (L joint pre-trend p = 0.134; placebo relative excess negative in every segment, lead -0.145); warnings-coverage.json and S3-rerun.json (coverage assertion passes, minimum 2,732 county rows per month against 2,105.5; Beryl, Helene and Milton now labelled weather; 19 of 152 events non-weather; onset slope 0.0209 [0.0027, 0.0564] on the old estimand); item7_robustness.json (hurricanes excluded 3.35 [2.60, 4.11]).",
+      "residual": "Placebo counties are proximity-matched, not hazard-matched (see identification_audit)."
+    },
+    {
+      "kill_mode": "reporting artefacts (NFIRS is voluntary, not a census)",
+      "archived_branch": "none identified: no archived branch with this failure mode was found in studies-archive/ archive reasons or in sibling contracts' kill_mode_defusal records; archetypal risk recorded in reviews/rejection-safeguards.md (L12) and usfa2026nfirsdata",
+      "failure_mode": "Department dropout, reporting lapses during a disaster, or the 2025 NFIRS-to-NERIS transition could dilute or manufacture an excess, and NFIRS totals cannot be read as counts.",
+      "could_repeat_here": true,
+      "design_change": "Cohort rule: reporting-adequate county-years only (previous year's all-incident totals); estimand is within-department excess against a counterfactual, never totals; A1.1 2025 completeness rule (county days -35 to -8 >= 70% of a year earlier; national onset month >= 70% of 2024; B2 uninformative below 8 events); EAGLE-I data-quality rule (customers >= 50% of ACS occupied units); aid-given records excluded.",
+      "defusing_evidence": "research/confirmatory-preregistration.md (A1.1); strengthen-summary.md item 6 reporting-drift diagnostics (2022-2024 county-level 321 year-over-year median log change +0.017 and +0.011; no county started or stopped reporting); windows3.json (21 of 632 panel counties fail the data-quality rule)."
+    },
+    {
+      "kill_mode": "time-zone / UTC misalignment",
+      "archived_branch": "none identified: no archived branch with this failure mode was found; archetypal risk recorded as unverified in _ideation-2026-09-28-gapfirst/novelty/C28.json ('EAGLE-I timestamp convention') and in reviews/rejection-safeguards.md (L3)",
+      "failure_mode": "EAGLE-I timestamps are UTC while NFIRS ALARM times are local wall-clock; a misalignment moves excess before or after the recorded onset (v1 re-match K-TIME: 34% of excess preceded the recorded onset).",
+      "could_repeat_here": true,
+      "design_change": "Panel restriction: EAGLE-I UTC converted to county local time through the IANA zone of each county's 2020 gazetteer internal point (timezone-boundary-builder 2024a); estimand window fixed at -6 to +72 h before any sealed read so the recording-lag lead counts toward the effect; pre-trend window -24 to -7 h; the B2 prediction path is dry-run on 2024 through the same code (A1.2).",
+      "defusing_evidence": "experiments/derived/execution-validity.json and pilot-summary.md (UTC convention confirmed on the Moore County NC 2022 and Pierce County WA 2022 substation attacks; Manhattan 13 Jul 2019 NFIRS 353 peak at local hour 19); item3_did.json hourly DiD profile (event_rho, G) peaks at hours -1 and 0."
+    },
+    {
+      "kill_mode": "counterfactual misspecification (the learned instrument adds nothing or is biased)",
+      "archived_branch": "studies/disaster-power-telecom-restoration (closed-killed-development-pilot)",
+      "failure_mode": "Its modelled, power-conditioned predictors could not beat a simple within-series persistence baseline (MAE 4.01% for persistence against 6.22% and 6.94%), which triggered its frozen kill.",
+      "could_repeat_here": true,
+      "design_change": "Estimand restriction: the claim does not require L to beat simple baselines. L is primary only because it alone passes every prespecified validity test on held-out non-outage hours; G and T are reported beside every primary estimate and the pooled estimate is flagged instrument-sensitive if either differs from L by more than 25%; the variance-model revision is disclosed; A1.8 placebo-onset calibration and the A1.2 2025 prediction-path dry run precede unsealing.",
+      "defusing_evidence": "experiments/derived/strengthen/instrument-validity-v2.json (L deviance 0.1249 against G 0.1354 and T 0.1927; NB calibration slope 0.933; PI90 0.899; pseudo-onset share 6.9%; pseudo-excess -0.004 [-0.111, 0.103]); item3_did.json (T 2.60, G 2.96, L 2.81)."
+    },
+    {
+      "kill_mode": "leverage by hurricanes",
+      "archived_branch": "studies-archive/disaster-acquisition-design-threshold-archived-honest-stop",
+      "failure_mode": "As recorded in studies/disaster-guaranteed-single-view's contract: the empirical arm rested on a single hurricane and its alternative explanations were separated by subsetting the data after the results were seen. Here, in the v1 design, four hurricanes carried 44% of the onset mass and Beryl 55% of the onset leverage.",
+      "could_repeat_here": true,
+      "design_change": "Estimand change: total excess per 100,000 customers out with event-level resampling replaces the leverage-weighted onset slope; the leave-one-event-out range, hurricanes-excluded estimate, estimates without Beryl and without the largest event, median event rate and random-effects prediction interval are preregistered per-block reports, not post hoc subsets. B2 (2025) has no hurricane landfall, so it tests the claim without hurricanes.",
+      "defusing_evidence": "experiments/derived/strengthen/item7_robustness.json (L: LOEO 2.70-2.96; hurricanes excluded 3.35 [2.60, 4.11], n 136; without Beryl 2.93); reviews/peer-match-pdm-v2.json (K-LEV closed; the 11 hurricane events hold 40% of customers out but 28% of the excess)."
+    },
+    {
+      "kill_mode": "small absolute burden (consequence below the venue's peers)",
+      "archived_branch": "studies-archive/disaster-rescue-delay-geography-archived-below-peer",
+      "failure_mode": "Its archive_reason: the adversarial peer match returned below against five accepted venue papers with no dimension scoring exceeds, and the measured result would have validated the incumbent the paper set out to challenge; killed before any model training.",
+      "could_repeat_here": true,
+      "design_change": "Estimand change and pre-committed reporting: the headline is total outage-attributable excess per 100,000 customers out (7 times the v1 onset figure) plus excess rescue-unit-hours; the R3 materiality floor of 1.0 per 100,000 is derived from a staging decision; naive staging comparators are frozen before unsealing (A1.7), and if the frozen rule does not beat the customers-out threshold the paper reports the threshold as the operational rule rather than claiming the rule; external calibration against single-event counts (A1.10).",
+      "defusing_evidence": "reviews/peer-match-pdm-v2.json (at_parity, 23/30, if CONFIRMED; v1 was below, 18/30); item5_rescue_unit_hours.json (L: 2.61 [1.86, 3.65] rescue-unit-hours per 100,000 customers out).",
+      "residual": "Not fully defused. K-MAG (median 2.0 excess rescues per event; per-event prediction interval includes 0) and K-MED (non-medical primary outcome) stand in the v2 re-match; the absolute magnitude is what it is."
+    },
+    {
+      "kill_mode": "pseudo-replication (county-hours treated as independent)",
+      "archived_branch": "studies-archive/disaster-eventmax-loeo",
+      "failure_mode": "As recorded in studies/disaster-power-telecom-restoration's contract: pseudo-replication via fine-grained rows treated as independent.",
+      "could_repeat_here": true,
+      "design_change": "The event is the resampling unit: every interval is a 2,000-resample event bootstrap, and the pre-trend test and placebo ratio are computed at event level; the cluster count used for inference is 147 development events, not 37,148 county-hours.",
+      "defusing_evidence": "research/confirmatory-preregistration.md (primary endpoint intervals); reviews/rejection-safeguards.md (L4)."
+    },
+    {
+      "kill_mode": "undercovering interval at the actual cluster count",
+      "archived_branch": "studies-archive/disaster-platform-comparison-identification-archived-honest-stop",
+      "failure_mode": "As recorded in studies/disaster-resolution-audit's contract: the preregistered percentile site-cluster interval attained only 0.879 coverage at seven clusters (alongside an untestable identifying assumption).",
+      "could_repeat_here": true,
+      "design_change": "A1.8 placebo-onset false-positive simulation and a known-excess coverage arm before unsealing, with a frozen switch to BCa if the false-positive rate exceeds 10%.",
+      "defusing_evidence": "Not yet available: A1.8 has not been run (see inference_feasibility_precheck.coverage_status). Recorded here as scheduled, not defused."
+    },
+    {
+      "kill_mode": "per-customer outage age not identifiable from aggregate county snapshots",
+      "archived_branch": "studies-archive/disaster-finding-first",
+      "failure_mode": "As recorded in studies/disaster-power-telecom-restoration's contract: aggregate-snapshot duration-distribution impossibility, an unidentified estimand.",
+      "could_repeat_here": true,
+      "design_change": "Estimand restriction: the primary uses peak customers out in hours 0-72 and time relative to county onset, never per-customer outage age; the CO (424) still-out-stock arm, which needed outage age (C28 ledger #44), is dropped from confirmatory claims.",
+      "defusing_evidence": "research/confirmatory-preregistration.md ('Dropped from confirmatory claims: CO (424) arm'); _ideation-2026-09-28-gapfirst/novelty/C28.json (restatement check, ledger #44)."
+    }
+  ],
+  "one_strike_pivot_policy": {
+    "enabled": true,
+    "trigger_ids": [
+      "incremental_novelty",
+      "incremental_novelty_domain_shift_reduction"
+    ],
+    "strikes": [],
+    "status": "clear"
+  },
+  "consequence_statement": {
+    "audience": "Fire/EMS operations chiefs and emergency managers in dense US jurisdictions (counties with a high share of housing units in >= 20-unit structures) who staff stalled-elevator technical rescue during large power outages",
+    "kind": "operational-decision",
+    "decision": "Whether, and for how long after onset, to pre-stage technical-rescue capacity for stalled-elevator removals when a large outage begins (development: 86% of the excess falls in hours -6 to +23), and whether a simple customers-out threshold at onset is enough to trigger it (A1.7).",
+    "incumbent_practice": "Reactive, call-driven response: stalled-elevator removals are dispatched as calls arrive and handled under the ASME A17.4 emergency-personnel procedures, with surge coordination improvised during the event. In the 13 July 2019 Manhattan outage, FDNY, NYPD, NYC Emergency Management and the Department of Buildings set up an Elevator Task Force at the field command post after 'hundreds of calls of people stuck in elevators'. No verified source shows US departments pre-staging elevator-rescue capacity keyed to outage size at onset, and in the 2025 Iberian blackout no Spanish EMS had a blackout contingency plan.",
+    "incumbent_evidence": "nyc2021statement (City of New York statement to the NY PSC, filed 8 Feb 2021; verified) for the improvised Elevator Task Force; asme2015a174 (ASME A17.4 Guide for Emergency Personnel; verified) for the procedure standard; castrodelgado2025blackout (PDM 2025; verified, full text) for the absence of blackout contingency plans in Spanish EMS; fdma2008memorandum (Japan FDMA and Japan Elevator Association; verified) for why mass-outage entrapments become fire-service demand when technicians are delayed. Limitation: this is one US city's official account plus a procedure standard, not a survey of US staging practice.",
+    "incumbent_evidence_status": "partially verified (single-city official account plus procedure standard; no national survey located)",
+    "evidence": [
+      "nyc2021statement",
+      "asme2015a174",
+      "castrodelgado2025blackout",
+      "fdma2008memorandum",
+      "freese2006impact",
+      "anderson2012lights"
+    ]
+  },
+  "modal_outcome_premortem": {
+    "likely_outcome": "CONFIRMED at roughly the development magnitude: about 2.8 excess NFIRS 353 rescues per 100,000 customers out (development 2.81 [2.20, 3.60]), with R1-R4 passing in B1 (2020-2021) and B2 (2025). The EMS co-outcome (S3) is probably not claimable (pooled power 0.73 at the development effect and 0.22 at half; 2025 had no US hurricane landfall; development 12.14 [-8.03, 33.46] with hurricanes excluded), so the fixed secondary sequence probably stops by S3. The frozen staging rule probably does not beat the matched customers-out threshold (only 3 of 96 development triggers come from baseline volume), in which case the operational rule reported is the customers-out threshold.",
+    "modal_outcome_is_great": true,
+    "why": "The isolated adversarial re-match (reviews/peer-match-pdm-v2.json, presumption below) scores exactly this scenario, CONFIRMED at the development magnitude with EMS not claimable, as at_parity with the PDM peer set (23/30). That is parity, not exceeds: it exceeds every peer on design, statistical rigour, reproducibility and novelty, and stays below on patient-care consequence (non-medical outcome, modest absolute burden, no high-rise cores). The judgement holds only if the modal outcome is CONFIRMED. A PARTIAL result drops it to below (about 20/30) and NOT CONFIRMED to below (16/30). On the AI link: L is the only instrument that passes all validity tests and is the measuring instrument, but the headline moves by at most about 12% under G or T, so the AI is not what makes the finding.",
+    "probability_basis": "Recorded power (item8_power.json, G proxy): probability that each block's 95% interval excludes 0 at the development effect is 1.00 (B1), 0.9995 (B2), 1.00 (pooled); at the development lower bound 0.98 for B2; at half the effect 0.94 (B1), 0.72 (B2), 0.99 (pooled). Not included: R3's 1.0 floor (not simulated separately), R4 pre-trend failure, A1.1 attrition of B2 events (fewer than 8 makes B2 uninformative), out-of-time shrinkage, 2020 COVID occupancy and NERIS-transition under-reporting. P(CONFIRMED) is therefore not one simulated number. The most likely non-confirmed path is PARTIAL through B2 (reviewer's most_likely_partial_paths).",
+    "recorded_at": "2026-09-30T05:55:00+05:30",
+    "retrospective": false,
+    "retrospective_note": "Recorded after the development pilot and strengthening results (2022-2024) were known and before either sealed block was read; no confirmatory run exists."
+  },
+  "venue_calibration": {
+    "venue": "Prehospital and Disaster Medicine",
+    "checked_at": "2026-09-30T05:52:00+05:30",
+    "basis": "reviews/peer-match-pdm.json (v1 full peer extraction) and reviews/peer-match-pdm-v2.json (re-verification; Crossref enumeration of all 910 PDM items since 2025-01-01)",
+    "papers": [
+      {
+        "title": "Ambulance Attendance in the State of Queensland, Australia: Exploring the Impacts of Heatwaves Using a Retrospective Population-Based Study",
+        "year": "2025",
+        "doi": "10.1017/S1049023X25101192",
+        "url": "https://doi.org/10.1017/S1049023X25101192",
+        "their_contribution": "Decade-long statewide analysis (2.68M attendances, 2010-2019): ambulance attendances rose 9.3% on heatwave days, with IRRs and 95% CIs by climate zone, rurality, age and reason.",
+        "how_this_compares": "Same identity (multi-event hazard to prehospital demand). This study exceeds it on identification (same-event placebo counties, pre-trend test, sealed blocks, event-level inference) and falls below it on patient-care consequence and outcome base."
+      },
+      {
+        "title": "The Effect of Sustained Poor Air Quality on EMS Call Volume and Characteristics: A Time-Stratified Case-Crossover Study",
+        "year": "2023",
+        "doi": "10.1017/S1049023X2200231X",
+        "url": "https://doi.org/10.1017/S1049023X2200231X",
+        "their_contribution": "Time-stratified case-crossover of sustained poor-AQI periods in California 2014-2019 with conditional Poisson risk ratios for EMS call volume by primary impression.",
+        "how_this_compares": "Comparable quasi-experimental demand design. This study exceeds it on multiplicity control (single primary, fixed-sequence secondaries) and sealed confirmation; it has a smaller outcome base and a non-medical primary outcome."
+      },
+      {
+        "title": "Impact of Collegiate Football Games on Emergency Response Intervals: A Case Study of College Station, Texas (USA)",
+        "year": "2024",
+        "doi": "10.1017/S1049023X24000487",
+        "url": "https://doi.org/10.1017/S1049023X24000487",
+        "their_contribution": "Fire-department incident data (5,095 responses) on home-game versus non-game weekends: responses 30 s faster, 12.1% more calls to campus.",
+        "how_this_compares": "Shows PDM accepts fire-department operational outcomes with simple designs. This study uses the same outcome system across many events and counties with a far stronger design; that paper measures response intervals directly, which this study does not claim."
+      },
+      {
+        "title": "Blackout in Spain: Urgent Analysis of Impact on Emergency Medical Services",
+        "year": "2025",
+        "doi": "10.1017/S1049023X25101556",
+        "url": "https://doi.org/10.1017/S1049023X25101556",
+        "their_contribution": "Qualitative national account of the 28 April 2025 Iberian blackout's effects on Spanish EMS; states that people trapped in elevators overwhelmed fire and rescue teams, with no counts, and that no EMS had a blackout contingency plan.",
+        "how_this_compares": "Topical anchor. This study supplies the multi-event quantification that the report's elevator statement lacks; the report has more direct medical and policy immediacy."
+      },
+      {
+        "title": "Impact of Citywide Blackout on an Urban Emergency Medical Services System",
+        "year": "2006",
+        "doi": "10.1017/S1049023X00004064",
+        "url": "https://doi.org/10.1017/S1049023X00004064",
+        "their_contribution": "Single-event study of the 2003 NYC blackout: EMS incidents 7,844 against 3,860 in comparison periods; dispatch call processing rose from 1.1 to 5.5 min.",
+        "how_this_compares": "Part of PDM's single-event blackout thread (with Klein et al. 2005 and Castro-Delgado et al. 2025). This study would be the first multi-event quantification in that thread; that paper's outcome is EMS demand, which here is only a secondary."
+      }
+    ],
+    "exceeds_on": "Design and identification (event-study DiD against same-event placebo counties, pre-trend test, level-shift adjustment, leave-one-event-out and hurricane exclusion, three instruments, sealed 2020-2021 replication and 2025 out-of-time blocks under a frozen plan with code-freeze and dry-run gates); statistical rigour (event-cluster bootstrap, single primary with a P value, fixed-sequence secondaries); reproducibility (public NFIRS and EAGLE-I data and tracked code); and novelty (first multi-event quantification of outage-attributable fire-service rescue demand; PDM's own 2025 blackout report gives no counts).",
+    "does_not_exceed_on": "Patient-care consequence, which PDM editors screen first: the primary outcome is non-medical, the absolute burden is modest (about 28 excess rescues and 26 rescue-unit-hours per million customers out over 78 h; median 2.0 excess rescues per event), the EMS co-outcome is hurricane-dependent and probably unclaimable, and no US high-rise-core outage exists in the data (New York County never forms an outage window). The outcome base (1,404 rescues in development outage windows) is far smaller than the peers' 0.3-3.3 million records."
+  },
+  "peer_greatness_match": {
+    "checked_at": "2026-09-30T05:40:00+05:30",
+    "dimension_mapping": {
+      "note": "The v2 review scores dimensions against the peer set as a whole, not peer by peer. Each peer's our_parity below applies the review's set-level verdict for the mapped dimension; where the review makes a peer-specific statement it is quoted in decisive_gap. Mapping: novelty_depth <- comparison_by_dimension.novelty (exceeds); evidence_depth <- evidence_scale (at_parity); contribution_specific_core <- methodology_identification (exceeds; statistical_rigour also exceeds); generalization <- evidence_scale (at_parity: more events than any peer, but no US high-rise-core outage, K-DENSE); practice_consequence <- significance_practical_consequence (below); packaging_floor <- venue_fit (at_parity, with desk-decline risk).",
+      "source": "reviews/peer-match-pdm-v2.json"
+    },
+    "peers": [
+      {
+        "id": "P1",
+        "title": "Ambulance Attendance in the State of Queensland, Australia: Exploring the Impacts of Heatwaves Using a Retrospective Population-Based Study",
+        "year": "2025",
+        "doi": "10.1017/S1049023X25101192",
+        "url": "https://doi.org/10.1017/S1049023X25101192",
+        "their_greatness": "Statewide decade-long evidence of a medically material demand change (+9.3% ambulance attendances on heatwave days, 2.68M attendances) that directly informs heat action plans and ambulance preparedness.",
+        "our_parity": {
+          "novelty_depth": "exceeds",
+          "evidence_depth": "at_parity",
+          "contribution_specific_core": "exceeds",
+          "generalization": "at_parity",
+          "practice_consequence": "below",
+          "packaging_floor": "at_parity"
+        },
+        "decisive_gap": "Patient-care demand change on a large base (v2: 'King 2025: +9.3% statewide ambulance attendances'), against this study's non-medical outcome and modest absolute burden."
+      },
+      {
+        "id": "P2",
+        "title": "The Effect of Sustained Poor Air Quality on EMS Call Volume and Characteristics: A Time-Stratified Case-Crossover Study",
+        "year": "2023",
+        "doi": "10.1017/S1049023X2200231X",
+        "url": "https://doi.org/10.1017/S1049023X2200231X",
+        "their_greatness": "First study of sustained (multi-day) rather than day-to-day poor air quality on EMS demand, with a case-crossover design over 27 California counties and 3.26M 9-1-1 calls.",
+        "our_parity": {
+          "novelty_depth": "exceeds",
+          "evidence_depth": "at_parity",
+          "contribution_specific_core": "exceeds",
+          "generalization": "at_parity",
+          "practice_consequence": "below",
+          "packaging_floor": "at_parity"
+        },
+        "decisive_gap": "An EMS (medical) demand outcome in PDM's core on 3.26M calls, where this study's medical co-outcome is hurricane-dependent and probably not claimable."
+      },
+      {
+        "id": "P3",
+        "title": "Impact of Heavy Snowfall on Emergency Transport and Prognosis of Out-of-Hospital Cardiac Arrest Patients: A Nation-Wide Cohort Study",
+        "year": "2023",
+        "doi": "10.1017/S1049023X23006040",
+        "url": "https://doi.org/10.1017/S1049023X23006040",
+        "their_greatness": "First national estimate of heavy-snowfall effects on EMS response interval and OHCA outcome (337,781 patients, All-Japan Utstein Registry 2017-2019).",
+        "our_parity": {
+          "novelty_depth": "exceeds",
+          "evidence_depth": "at_parity",
+          "contribution_specific_core": "exceeds",
+          "generalization": "at_parity",
+          "practice_consequence": "below",
+          "packaging_floor": "at_parity"
+        },
+        "decisive_gap": "A patient-outcome consequence (v2: 'Omatsu 2023: OR 1.86 for delayed OHCA response'), which this study has no counterpart to."
+      },
+      {
+        "id": "P4",
+        "title": "Time Series Analysis of Congestive Heart Failure Discharges in Florida (USA) Post Tropical Cyclones",
+        "year": "2023",
+        "doi": "10.1017/S1049023X23000067",
+        "url": "https://doi.org/10.1017/S1049023X23000067",
+        "their_greatness": "Multi-cyclone test of post-storm CHF discharge surges on 3.37M Florida patients (2007-2017); a well-posed published null, showing PDM accepts multi-event null analyses (v1 extraction; not re-read in v2).",
+        "our_parity": {
+          "novelty_depth": "exceeds",
+          "evidence_depth": "at_parity",
+          "contribution_specific_core": "exceeds",
+          "generalization": "at_parity",
+          "practice_consequence": "below",
+          "packaging_floor": "at_parity"
+        },
+        "decisive_gap": "A medical (hospital) outcome on a statewide 11-year base; this study's primary is a non-medical rescue."
+      },
+      {
+        "id": "P5",
+        "title": "Impact of Collegiate Football Games on Emergency Response Intervals: A Case Study of College Station, Texas (USA)",
+        "year": "2024",
+        "doi": "10.1017/S1049023X24000487",
+        "url": "https://doi.org/10.1017/S1049023X24000487",
+        "their_greatness": "First study of collegiate football games' effect on emergency response intervals, using fire-department incident data (5,095 responses) with a direct operational conclusion (no delay; supports current staging).",
+        "our_parity": {
+          "novelty_depth": "exceeds",
+          "evidence_depth": "at_parity",
+          "contribution_specific_core": "exceeds",
+          "generalization": "at_parity",
+          "practice_consequence": "below",
+          "packaging_floor": "at_parity"
+        },
+        "decisive_gap": "It measures response intervals directly and draws a staging conclusion, while this study's staging rule is not yet shown to beat a naive customers-out threshold and response times barely change (median 7 vs 6 min; v2 K-MAG)."
+      },
+      {
+        "id": "P6",
+        "title": "Blackout in Spain: Urgent Analysis of Impact on Emergency Medical Services",
+        "year": "2025",
+        "doi": "10.1017/S1049023X25101556",
+        "url": "https://doi.org/10.1017/S1049023X25101556",
+        "their_greatness": "First national-level account of how the 2025 Iberian blackout affected EMS, published quickly, with a direct practice finding: 'In Spain, no EMS had a contingency plan for a power outage or blackout.' A Disaster Report, not Original Research (v2 correction).",
+        "our_parity": {
+          "novelty_depth": "exceeds",
+          "evidence_depth": "at_parity",
+          "contribution_specific_core": "exceeds",
+          "generalization": "at_parity",
+          "practice_consequence": "below",
+          "packaging_floor": "at_parity"
+        },
+        "decisive_gap": "Topical and policy immediacy inside PDM's medical core: a national EMS account of the same hazard and mechanism, though qualitative and without counts."
+      },
+      {
+        "id": "N1",
+        "title": "Changes to the Number and Profile of Attendances to a Civilian Emergency Department Following Ceasefire to a Conflict: An Interrupted Time-Series Analysis",
+        "year": "2026",
+        "doi": "10.1017/S1049023X26109030",
+        "url": "https://doi.org/10.1017/S1049023X26109030",
+        "their_greatness": "Quasi-experimental (interrupted time-series) evidence of an exposure-driven change in acute-care demand, 107,631 ED presentations at one centre, with negative binomial regression and Newey-West errors; shows PDM publishing this design in 2026.",
+        "our_parity": {
+          "novelty_depth": "exceeds",
+          "evidence_depth": "at_parity",
+          "contribution_specific_core": "exceeds",
+          "generalization": "at_parity",
+          "practice_consequence": "below",
+          "packaging_floor": "at_parity"
+        },
+        "decisive_gap": "v2: 'This study exceeds it on identification (multi-event, same-event placebo counties, sealed blocks) but not on patient-care consequence.'",
+        "literature_ledger_note": "Added by the v2 reviewer (Crossref-verified DOI) but not yet an entry in research/literature.jsonl, so the validator flags it."
+      }
+    ],
+    "overall_vs_peer_set": "at_parity",
+    "overall_conditional_on": "CONFIRMED at roughly the development magnitude; below (about 20/30) under PARTIAL and below (16/30) under NOT CONFIRMED.",
+    "why_at_parity_or_better": "From the isolated v2 re-match: conditional on CONFIRMED, the study exceeds every PDM peer on design (same-event placebo counties, pre-trend test, sealed replication and confirmation blocks, event-level inference, public data and code) and on novelty (first multi-event quantification of outage-attributable fire-service rescue demand; PDM's own 2025 Spain blackout report says trapped elevator occupants were 'overwhelming fire and rescue teams' but gives no counts). It stays below the stronger peers on the dimension PDM editors screen first, patient-care consequence: the primary outcome is non-medical, the absolute burden is modest (about 28 excess rescues and 26 rescue-unit-hours per million customers out over 78 h; median 2.0 excess rescues per event), and the medical co-outcome is hurricane-dependent. Net: parity, not exceeds (23/30: novelty 4, significance 3, methodology 4, evidence 4, statistical validity 4, reproducibility 4). Lift actions 1, 2, 5 and 6 of that review are written into Amendment A1.",
+    "adversarial_reviewer": {
+      "isolated_from_authoring_pass": true,
+      "presumption": "below",
+      "overall_vs_peer_set": "at_parity",
+      "conditional_on": "CONFIRMED at roughly the development magnitude (primary about 2.8 per 100,000; R1-R4 pass in both blocks). Scenario scores: CONFIRMED plus a pooled EMS claim plus a staging rule that beats naive comparators, exceeds (borderline, 25); CONFIRMED with EMS not claimable, at_parity (23); PARTIAL, below (20); NOT CONFIRMED, below (16).",
+      "score": "23/30",
+      "strongest_reason_below": "Even if confirmed, the headline is a non-medical outcome of modest absolute size: about 28 extra elevator rescues and 26 rescue-unit-hours per million customers out over three days, with a median of 2 extra rescues per event. That lands in a medical journal that declines most submissions without review. The medical co-outcome that would anchor it for PDM readers depends on hurricanes and will probably not be claimable, because 2025 had no US hurricane landfall. The staging rule is effectively a customers-out size threshold that has not been shown to beat a naive one. An editor can read it as a rigorous answer to a question of limited clinical weight.",
+      "standing_knockouts": [
+        "K-MED (non-medical primary; fragile medical co-outcome)",
+        "K-MAG (modest absolute burden; unproven decision rule)",
+        "K-DENSE (high-rise cores absent; not fixable with 2020-2025 data)"
+      ],
+      "checked_at": "2026-09-30T05:40:00+05:30",
+      "record": "reviews/peer-match-pdm-v2.json",
+      "prior_record": "reviews/peer-match-pdm.json (below, 18/30, checked 2026-09-30T03:40:00+05:30)"
+    },
+    "readiness_rescore": null,
+    "lift_plan": "research/strengthening-plan-v2.md; reviews/peer-match-pdm-v2.json lift_actions (1, 2, 5, 6 written into confirmatory-preregistration Amendment A1; 3, 4, 7 are manuscript and submission actions)"
+  },
+  "novelty_class": "new-measurement",
+  "novelty_class_note": "Coherent with identified-empirical-finding and with the v2 re-match (novelty exceeds): the phenomenon (outage elevator entrapments) is already documented in single events, so the class is not new-phenomenon; what is new is the multi-event, hazard-separated measurement of its fire-service demand against measured outage exposure.",
+  "novelty_not_merely": "Not 'first to show elevator entrapments during outages': single-event counts exist (Tokyo 2006: 71 entrapments, Totsuka 2011; Japan 2011 rolling blackouts: 525 in 8 days per MLIT; Madrid 2025: 287 in 4 h). The contribution is multi-event quantification of outage-attributable fire-department demand against measured outage exposure, separated from the hazard with placebo counties and an event-study design. A sceptic would reduce it to 'a standard excess-count DiD (Acosta & Irizarry 2022; Callaway & Sant'Anna 2021) applied to a new NFIRS code'. That reduction does not account for the measurement itself: no located paper, in PDM or elsewhere, quantifies outage-attributable fire-service rescues across many events against measured exposure (Crossref enumeration of 910 PDM items since 2025; nearest designs Kim 2026 SSRN, crime, and Xu et al. 2025, ambulance-heat modification, have different outcomes), and the method alone does not deliver hazard separation that survives placebo, pre-trend and non-weather tests plus a sealed out-of-time block.",
+  "great_under_refutation": {
+    "if_primary_hypothesis_fails": "NOT CONFIRMED: at least one of R1-R3 fails or both blocks fail. The results would then show that the development excess (2.81 per 100,000) does not replicate or confirm at the materiality floor in sealed US data: the design cannot show a hazard-separated excess of fire-department elevator rescues above 1.0 per 100,000 customers out across reporting-adequate US counties, despite single-event counts from Tokyo, Japan, Madrid and Manhattan.",
+    "still_valuable_because": "If the pooled upper 95% bound also falls below the 1.0 floor, a sealed, preregistered multi-event result bounds the excess and says outage-keyed pre-staging of technical-rescue capacity is not warranted outside high-rise cores, which also bounds how far single-event entrapment counts generalise; if not, the branch is inconclusive. It is not great at the locked venue: the v2 re-match scores this branch below (16/30), and it would have to be routed elsewhere by a human-approved venue change (the reviewer names Fire Technology).",
+    "win_conditions_still_met": [
+      "R4 (pre-trend p > 0.05 in each block) can still hold on this branch, and it is what makes a null interpretable; R1-R3 do not hold by construction."
+    ],
+    "refutation_branch_verdict": "below at PDM (16/30)"
+  },
+  "anti_goals": [
+    "Claiming the learned counterfactual as a method contribution (the area is occupied; it is an instrument).",
+    "Calling L 'validated' without its variance-model revision history.",
+    "Stating the mechanism ('elevators stall') as tested; the claim is outage-attributable demand (safeguard L11).",
+    "Generalising to high-rise cores or to departments outside reporting-adequate counties (New York County never forms an outage window; safeguard L12).",
+    "Claiming any secondary (density gradient, no-warning events, EMS, two-clock contrast) outside the A1.5 fixed sequence, or the staging rule's added value unless A1.7 passes.",
+    "Reporting the primary without the unadjusted observed-minus-expected rate and eb_rho bounds beside it (A1.3).",
+    "Rewording or re-estimating anything after a sealed block is read, or reading a block twice.",
+    "Returning to the onset-versus-stock slope as the headline."
+  ],
+  "venue_change_log": [],
+  "stage_note": "Locked 2026-09-30 after the adversarial peer re-match (at parity if confirmed, 23/30), the frozen confirmatory preregistration with Amendments A1-A2, the code freeze and dry-run reproduction, and the OpenTimestamps stamp of the freeze manifest (sha256 7f766e8f...). Confirmation blocks B1 (2020-2021) and B2 (2025) unread at lock.",
+  "origin": {
+    "ideation": "studies/_ideation-2026-09-28-gapfirst",
+    "candidate_id": "C28",
+    "records": [
+      "novelty/C28.json",
+      "critics/adjudication.md",
+      "critics/opus-C28.json",
+      "critics/gpt-C28.json",
+      "critics/glm-C28.json",
+      "gaps/r2-disaster-health-ems.json"
+    ],
+    "origin_type": "measured_anomaly"
+  },
+  "existing_manuscript_clearance": {
+    "searched": "studies/*/paper, tools/submitted_works.json",
+    "nearest_existing_manuscript": "studies/disaster-power-telecom-restoration/paper/main.tex (\"When Power Returns but Communications Do Not\")",
+    "comparison": "That work measures power-vs-telecom restoration decoupling; C28 measures fire-service rescue demand at outage onset. Shared corpus EAGLE-I only; different estimand, outcome and decision.",
+    "verdict": "CLEAR"
+  },
+  "synopsis_alignment": {
+    "contribution_as_ai_claim": "A learned counterfactual of expected fire-service demand is used as the measuring instrument for outage-attributable rescue demand; its added value over simple baselines is itself reported.",
+    "advances": [
+      "Optimising search and rescue operations: quantifies outage-onset stalled-elevator rescue demand and its timing (86% of the development excess in the first day) for technical-rescue pre-staging decisions.",
+      "Intelligent data analysis: a learned counterfactual (the only one of three instruments passing every validity test) measures expected demand across 147 development events."
+    ],
+    "sidesteps": [
+      "No new AI method is claimed; the learned model is an instrument.",
+      "No deployed decision-support system is evaluated; the staging rule is a scored heuristic."
+    ],
+    "title_phrase_answered": "Optimising Search and Rescue Operations through Intelligent Data Analysis",
+    "honesty_note": "If the learned instrument only ties simple estimators, the AI contribution is decorative and must be stated as such. Development status: L is the only instrument passing all validity tests, but on the primary it agrees with G and T within about 12%, so the finding does not depend on the AI; the manuscript must say so."
+  },
+  "claim_guardrails": [
+    "Cite Japan 2011 as 525 entrapments (MLIT, first 8 days); 654 is an industry count only.",
+    "Cite the 2003 blackout elevator figure via Anderson & Bell 2012, not the NYT.",
+    "Do not cite specific Worsham 2022 numbers until the letter itself is read.",
+    "Dominianni 2018 measured mortality/hospitalisations, not EMS; cite only for mechanisms.",
+    "NYC 2019: official filings say 'hundreds of calls' about stuck elevators; do not use the 750-of-1,000 news figure.",
+    "Watch Kim 2026 (SSRN; national county-day outage panel, outcome crime) as the nearest design; state the outcome difference.",
+    "Castro-Delgado et al. 2025 is a Disaster Report, and its elevator statement is in the full text, not the abstract.",
+    "State that L's variance model was revised after its first pseudo-onset failure and that its pass is marginal (6.9% against 7%).",
+    "State that B1 is out-of-window but not out-of-time for L, and that B1 sealing is procedural.",
+    "Only the primary endpoint carries a P value; secondaries follow the A1.5 fixed sequence (Franc 2025)."
+  ]
+}

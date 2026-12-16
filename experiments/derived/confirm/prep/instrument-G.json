@@ -1,0 +1,62 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_g",
+ "method": "Its levels and weather standardisation depend only on the     training-row selection and exposure; its coefficients are recovered exactly by least squares of log(muG) on the     G design over 2022-2024 rows (G is log-linear), with two refinement passes. No outcome is read.",
+ "training_rows_for_levels_and_standardisation": 8257075,
+ "n_coefficients": 786,
+ "levels": {
+  "fips": 602,
+  "how": 168,
+  "month": 12
+ },
+ "wmean": {
+  "tmin": 9.126368522644043,
+  "tmax": 18.298166275024414,
+  "precip": 2.4277617931365967,
+  "wind": 17.03985023498535
+ },
+ "wsd": {
+  "tmin": 10.017508506774902,
+  "tmax": 10.400250434875488,
+  "precip": 5.967923164367676,
+  "wind": 6.750521183013916
+ },
+ "fit_rows_2022_2024": 15835008,
+ "check_all_2019_2024_rows": {
+  "rows_with_frozen_prediction": 31670016,
+  "finite_pattern_mismatches": 0,
+  "max_relative_difference": 1.1920865006231907e-07,
+  "share_bitwise_equal_float32": 0.9983094735411564,
+  "by_year_rows_and_max_relative_difference": {
+   "2019": [
+    5273520,
+    1.1920806741727574e-07
+   ],
+   "2020": [
+    5287968,
+    1.1920865006231907e-07
+   ],
+   "2021": [
+    5273520,
+    1.1918199671612228e-07
+   ],
+   "2022": [
+    5273520,
+    1.1920792530872859e-07
+   ],
+   "2023": [
+    5273520,
+    1.1919206843735708e-07
+   ],
+   "2024": [
+    5287968,
+    1.1919216791334009e-07
+   ]
+  }
+ },
+ "criterion": "finite pattern identical and max relative difference <= 1e-6 (float32 storage precision)",
+ "pass": true,
+ "file": "experiments/scratch/confirm/frozen/instrument_G.npz",
+ "sha256": "e682c81f6fa38a212daab591aeee9f7259a7976515a76dd9c3a303c8c6172a1c",
+ "secs": 28.8
+}

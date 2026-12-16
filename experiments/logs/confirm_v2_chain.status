@@ -1,0 +1,22 @@
+2026-09-30T08:09:39Z dryrun_c1 start
+2026-09-30T08:09:54Z dryrun_c1 exit 0
+2026-09-30T08:09:54Z rehearsal_c1 start
+2026-09-30T08:10:10Z rehearsal_c1 exit 1
+2026-09-30T08:12:59Z dryrun_c1 start
+2026-09-30T08:13:28Z dryrun_c1 exit 0
+2026-09-30T08:13:28Z rehearsal_c1 start
+2026-09-30T08:13:59Z rehearsal_c1 exit 0
+2026-09-30T08:39:24Z rehearsal_c2 start
+2026-09-30T08:40:18Z rehearsal_c2 exit 1
+2026-09-30T09:10:47Z rehearsal_c2 start
+2026-09-30T09:11:29Z rehearsal_c2 exit 0
+2026-09-30T09:16:47Z freeze_v2 start
+2026-09-30T09:17:11Z freeze_v2 exit 0
+2026-09-30T09:17:11Z manifest_v2 start
+2026-09-30T09:17:36Z manifest_v2 exit 0
+2026-09-30T09:18:42Z unseal_C1 start
+2026-09-30T09:19:16Z unseal_C1 exit 0
+2026-09-30T09:19:16Z unseal_C2 start
+2026-09-30T09:20:23Z unseal_C2 exit 0
+2026-09-30T09:20:24Z verdict_v2 start
+2026-09-30T09:20:47Z verdict_v2 exit 0

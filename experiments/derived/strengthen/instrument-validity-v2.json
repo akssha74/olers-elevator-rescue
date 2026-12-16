@@ -1,0 +1,750 @@
+{
+ "spec": "derived/strengthen/notes.json item2_spec",
+ "status": "completed",
+ "tiers": {
+  "cmean_quartile_cuts": [
+   0.0015261897933669388,
+   0.0029876685002818704,
+   0.00868147355504334
+  ],
+  "n_counties": {
+   "0": 151,
+   "1": 150,
+   "2": 150,
+   "3": 151
+  },
+  "train_rows": {
+   "0": 1091762,
+   "1": 1904695,
+   "2": 2387481,
+   "3": 2873137
+  }
+ },
+ "n_train_rows_used": 8235023,
+ "n_train_windows": 77827,
+ "train_windows_by_tier": {
+  "0": 10076,
+  "1": 17324,
+  "2": 21935,
+  "3": 28492
+ },
+ "dispersion": {
+  "T": {
+   "hourly": {
+    "0": {
+     "alpha": 99.99406224617326,
+     "lr_vs_poisson": 2225.1993390156713,
+     "se_log_alpha": 0.1251634352008191,
+     "at_bound": true
+    },
+    "1": {
+     "alpha": 99.99406224617326,
+     "lr_vs_poisson": 8397.972241966083,
+     "se_log_alpha": 0.061606052851225036,
+     "at_bound": true
+    },
+    "2": {
+     "alpha": 99.99406224617326,
+     "lr_vs_poisson": 23216.756033209327,
+     "se_log_alpha": 0.030328581128658827,
+     "at_bound": true
+    },
+    "3": {
+     "alpha": 2.4432556625765445,
+     "lr_vs_poisson": 45753.34183164057,
+     "se_log_alpha": 0.008552056424429612,
+     "at_bound": false
+    }
+   },
+   "window": {
+    "0": {
+     "alpha": 9.096262507876313,
+     "lr_vs_poisson": 553.3732260027227,
+     "se_log_alpha": 0.09597965232316401,
+     "at_bound": false
+    },
+    "1": {
+     "alpha": 5.419432414110842,
+     "lr_vs_poisson": 1672.2930417261268,
+     "se_log_alpha": 0.050881798213303076,
+     "at_bound": false
+    },
+    "2": {
+     "alpha": 1.634355083919268,
+     "lr_vs_poisson": 2191.8116764282167,
+     "se_log_alpha": 0.0359885434204441,
+     "at_bound": false
+    },
+    "3": {
+     "alpha": 0.17378387277715854,
+     "lr_vs_poisson": 7754.736863987171,
+     "se_log_alpha": 0.025944239615454653,
+     "at_bound": false
+    }
+   },
+   "window_pooled": {
+    "alpha": 0.237967150053525,
+    "lr_vs_poisson": 8971.374400046654,
+    "se_log_alpha": 0.02487756258530443,
+    "at_bound": false
+   },
+   "quasi_poisson_window_phi": {
+    "0": 6.859009512346289,
+    "1": 8.446113786828992,
+    "2": 5.854188628270629,
+    "3": 2.7044106212310592
+   }
+  },
+  "G": {
+   "hourly": {
+    "0": {
+     "alpha": 27.151401443125977,
+     "lr_vs_poisson": 108.45521950233888,
+     "se_log_alpha": 0.2197705823636537,
+     "at_bound": false
+    },
+    "1": {
+     "alpha": 22.228591422830274,
+     "lr_vs_poisson": 585.4204922933859,
+     "se_log_alpha": 0.09251381304178546,
+     "at_bound": false
+    },
+    "2": {
+     "alpha": 10.48065305828038,
+     "lr_vs_poisson": 1437.2244850825518,
+     "se_log_alpha": 0.05184531946841522,
+     "at_bound": false
+    },
+    "3": {
+     "alpha": 0.299113998769971,
+     "lr_vs_poisson": 2840.672907567234,
+     "se_log_alpha": 0.023070439823254966,
+     "at_bound": false
+    }
+   },
+   "window": {
+    "0": {
+     "alpha": 0.673398473299449,
+     "lr_vs_poisson": 13.227215765509754,
+     "se_log_alpha": 0.3324448918461846,
+     "at_bound": false
+    },
+    "1": {
+     "alpha": 0.5531401494806816,
+     "lr_vs_poisson": 68.06164755647842,
+     "se_log_alpha": 0.1467428376038274,
+     "at_bound": false
+    },
+    "2": {
+     "alpha": 0.38354764483670195,
+     "lr_vs_poisson": 239.6790816210996,
+     "se_log_alpha": 0.07905233650291697,
+     "at_bound": false
+    },
+    "3": {
+     "alpha": 0.16191356330985837,
+     "lr_vs_poisson": 8373.19762465905,
+     "se_log_alpha": 0.025032440730045645,
+     "at_bound": false
+    }
+   },
+   "window_pooled": {
+    "alpha": 0.1691178272357149,
+    "lr_vs_poisson": 8594.691449884558,
+    "se_log_alpha": 0.024634901913575216,
+    "at_bound": false
+   },
+   "quasi_poisson_window_phi": {
+    "0": 1.0212643565323452,
+    "1": 1.1041314816459826,
+    "2": 1.1526307567250595,
+    "3": 1.7310045287078666
+   }
+  },
+  "L": {
+   "hourly": {
+    "0": {
+     "alpha": 12.35547227786418,
+     "lr_vs_poisson": 73.75504219423601,
+     "se_log_alpha": 0.2383140293867199,
+     "at_bound": false
+    },
+    "1": {
+     "alpha": 17.07039163172651,
+     "lr_vs_poisson": 519.901868082372,
+     "se_log_alpha": 0.09426417371794163,
+     "at_bound": false
+    },
+    "2": {
+     "alpha": 8.08695804532257,
+     "lr_vs_poisson": 1225.7436231355532,
+     "se_log_alpha": 0.053824143874064104,
+     "at_bound": false
+    },
+    "3": {
+     "alpha": 0.15122697622709075,
+     "lr_vs_poisson": 872.6991085186601,
+     "se_log_alpha": 0.03859807859662451,
+     "at_bound": false
+    }
+   },
+   "window": {
+    "0": {
+     "alpha": 0.5222557885986576,
+     "lr_vs_poisson": 9.03216931404313,
+     "se_log_alpha": 0.3900644038289985,
+     "at_bound": false
+    },
+    "1": {
+     "alpha": 0.5035572630953143,
+     "lr_vs_poisson": 59.10269535792031,
+     "se_log_alpha": 0.15565042991123096,
+     "at_bound": false
+    },
+    "2": {
+     "alpha": 0.30816143166594123,
+     "lr_vs_poisson": 167.3472669513867,
+     "se_log_alpha": 0.09214689196007976,
+     "at_bound": false
+    },
+    "3": {
+     "alpha": 0.07111564423560239,
+     "lr_vs_poisson": 2290.8766497744946,
+     "se_log_alpha": 0.038414322086360315,
+     "at_bound": false
+    }
+   },
+   "window_pooled": {
+    "alpha": 0.07546717844119298,
+    "lr_vs_poisson": 2391.428091087844,
+    "se_log_alpha": 0.03783266798624044,
+    "at_bound": false
+   },
+   "quasi_poisson_window_phi": {
+    "0": 0.9006229142119258,
+    "1": 1.0529007709882392,
+    "2": 1.103890700685747,
+    "3": 1.396052132851505
+   }
+  }
+ },
+ "n_val_rows_common": 3460378,
+ "n_val_rows_common_pilot_definition": 3460378,
+ "val_rows_dropped_no_tier": 0,
+ "T": {
+  "poisson_deviance": 0.19265773085428858,
+  "calibration_slope_poisson_glm": 0.4871893699732058,
+  "calibration_slope_nb_glm": 0.4841842913120269,
+  "pi90_coverage_randomized_poisson": 0.889951906988196,
+  "pi90_coverage_randomized_nb": 0.8912222884320731,
+  "mean_log_score_poisson": 0.11920457454978206,
+  "mean_log_score_nb": 0.11272913094467499,
+  "mean_pred": 0.028077788452727678
+ },
+ "G": {
+  "poisson_deviance": 0.13540580060526264,
+  "calibration_slope_poisson_glm": 0.8568965500135285,
+  "calibration_slope_nb_glm": 0.8649167149798598,
+  "pi90_coverage_randomized_poisson": 0.8999054438561337,
+  "pi90_coverage_randomized_nb": 0.9002721667979625,
+  "mean_log_score_poisson": 0.0905786094252691,
+  "mean_log_score_nb": 0.08919408356177613,
+  "mean_pred": 0.03330468253278285
+ },
+ "L": {
+  "poisson_deviance": 0.12490209028427039,
+  "calibration_slope_poisson_glm": 0.9302105774273601,
+  "calibration_slope_nb_glm": 0.9331754245290331,
+  "pi90_coverage_randomized_poisson": 0.8990457111910896,
+  "pi90_coverage_randomized_nb": 0.8991384756231834,
+  "mean_log_score_poisson": 0.08532675426477296,
+  "mean_log_score_nb": 0.0848909680435722,
+  "mean_pred": 0.026601009878219516
+ },
+ "val_mean_y": 0.02607114020491403,
+ "pseudo_onset_fallback_draws": 101,
+ "pseudo_onsets": {
+  "T": {
+   "poisson": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.128,
+    "mean_pseudo_excess": -0.20509525449827198,
+    "ci95": [
+     -0.3320752486012809,
+     -0.07811526039526304
+    ]
+   },
+   "nb_window_tier": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.104,
+    "mean_pseudo_excess": -0.20509525449827198,
+    "ci95": [
+     -0.3320752486012809,
+     -0.07811526039526304
+    ],
+    "share_by_tier": {
+     "0": [
+      0.09090909090909091,
+      99
+     ],
+     "1": [
+      0.11510791366906475,
+      278
+     ],
+     "2": [
+      0.13945578231292516,
+      294
+     ],
+     "3": [
+      0.0668693009118541,
+      329
+     ]
+    },
+    "diagnostic_share_by_subset": {
+     "heldout_weeks_2020_2023": [
+      0.0859375,
+      256,
+      0.3224103838316151
+     ],
+     "year_2024": [
+      0.11021505376344086,
+      744,
+      0.6023333775901542
+     ],
+     "matched_county": [
+      0.10901001112347053,
+      899,
+      0.5802351717071462
+     ],
+     "fallback_county": [
+      0.0594059405940594,
+      101,
+      0.08952150320043305
+     ]
+    },
+    "share_z_gt_1.96": 0.103,
+    "share_z_lt_-1.96": 0.001
+   },
+   "sens_a_hourly_alpha_independent_hours": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.098,
+    "mean_pseudo_excess": -0.20509525449827198,
+    "ci95": [
+     -0.3320752486012809,
+     -0.07811526039526304
+    ]
+   },
+   "sens_b_quasi_poisson_window_phi": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.079,
+    "mean_pseudo_excess": -0.20509525449827198,
+    "ci95": [
+     -0.3320752486012809,
+     -0.07811526039526304
+    ]
+   },
+   "sens_c_nb_window_pooled": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.104,
+    "mean_pseudo_excess": -0.20509525449827198,
+    "ci95": [
+     -0.3320752486012809,
+     -0.07811526039526304
+    ]
+   },
+   "post_hoc_discreteness_diagnostics": {
+    "note": "Not pre-specified and not a decision input. The |z| > 1.96 share has nominal level 5% only for large window means; expected_share_* is the share the same 1,000 windows would show if the stated model were exactly true; pit_share_* is an exact-level (5%) randomized-PIT window test.",
+    "window_mean_M_quartiles": [
+     0.02328634756122483,
+     0.513820810825564,
+     1.5533130036201328
+    ],
+    "expected_share_if_poisson_true": 0.03973419237872214,
+    "expected_share_if_nb_window_tier_true": 0.03825994634857299,
+    "observed_share_poisson_z": 0.128,
+    "observed_share_nb_window_tier_z": 0.104,
+    "pit_share_poisson": 0.133,
+    "pit_share_nb_window_tier": 0.113
+   }
+  },
+  "G": {
+   "poisson": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.074,
+    "mean_pseudo_excess": -0.12432349256773886,
+    "ci95": [
+     -0.2734301579857832,
+     0.024783172850305485
+    ]
+   },
+   "nb_window_tier": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.058,
+    "mean_pseudo_excess": -0.12432349256773886,
+    "ci95": [
+     -0.2734301579857832,
+     0.024783172850305485
+    ],
+    "share_by_tier": {
+     "0": [
+      0.10101010101010101,
+      99
+     ],
+     "1": [
+      0.0539568345323741,
+      278
+     ],
+     "2": [
+      0.07482993197278912,
+      294
+     ],
+     "3": [
+      0.03343465045592705,
+      329
+     ]
+    },
+    "diagnostic_share_by_subset": {
+     "heldout_weeks_2020_2023": [
+      0.0546875,
+      256,
+      -0.07352308182848105
+     ],
+     "year_2024": [
+      0.05913978494623656,
+      744,
+      0.029420623013283458
+     ],
+     "matched_county": [
+      0.05784204671857619,
+      899,
+      0.010356219042315285
+     ],
+     "fallback_county": [
+      0.0594059405940594,
+      101,
+      -0.06181392421039297
+     ]
+    },
+    "share_z_gt_1.96": 0.056,
+    "share_z_lt_-1.96": 0.002
+   },
+   "sens_a_hourly_alpha_independent_hours": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.069,
+    "mean_pseudo_excess": -0.12432349256773886,
+    "ci95": [
+     -0.2734301579857832,
+     0.024783172850305485
+    ]
+   },
+   "sens_b_quasi_poisson_window_phi": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.059,
+    "mean_pseudo_excess": -0.12432349256773886,
+    "ci95": [
+     -0.2734301579857832,
+     0.024783172850305485
+    ]
+   },
+   "sens_c_nb_window_pooled": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.063,
+    "mean_pseudo_excess": -0.12432349256773886,
+    "ci95": [
+     -0.2734301579857832,
+     0.024783172850305485
+    ]
+   },
+   "post_hoc_discreteness_diagnostics": {
+    "note": "Not pre-specified and not a decision input. The |z| > 1.96 share has nominal level 5% only for large window means; expected_share_* is the share the same 1,000 windows would show if the stated model were exactly true; pit_share_* is an exact-level (5%) randomized-PIT window test.",
+    "window_mean_M_quartiles": [
+     0.23780071985675022,
+     0.48346491740085185,
+     1.2500661265221424
+    ],
+    "expected_share_if_poisson_true": 0.0538892506985163,
+    "expected_share_if_nb_window_tier_true": 0.05328528526746214,
+    "observed_share_poisson_z": 0.074,
+    "observed_share_nb_window_tier_z": 0.058,
+    "pit_share_poisson": 0.067,
+    "pit_share_nb_window_tier": 0.05
+   }
+  },
+  "L": {
+   "poisson": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.084,
+    "mean_pseudo_excess": -0.004069518219446763,
+    "ci95": [
+     -0.11087894050428848,
+     0.10273990406539496
+    ]
+   },
+   "nb_window_tier": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.069,
+    "mean_pseudo_excess": -0.004069518219446763,
+    "ci95": [
+     -0.11087894050428848,
+     0.10273990406539496
+    ],
+    "share_by_tier": {
+     "0": [
+      0.1111111111111111,
+      99
+     ],
+     "1": [
+      0.06115107913669065,
+      278
+     ],
+     "2": [
+      0.09183673469387756,
+      294
+     ],
+     "3": [
+      0.0425531914893617,
+      329
+     ]
+    },
+    "diagnostic_share_by_subset": {
+     "heldout_weeks_2020_2023": [
+      0.05078125,
+      256,
+      -0.09058198343239239
+     ],
+     "year_2024": [
+      0.07526881720430108,
+      744,
+      0.11298492023185461
+     ],
+     "matched_county": [
+      0.06896551724137931,
+      899,
+      0.070072140977839
+     ],
+     "fallback_county": [
+      0.06930693069306931,
+      101,
+      -0.021020414309602595
+     ]
+    },
+    "share_z_gt_1.96": 0.068,
+    "share_z_lt_-1.96": 0.001
+   },
+   "sens_a_hourly_alpha_independent_hours": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.078,
+    "mean_pseudo_excess": -0.004069518219446763,
+    "ci95": [
+     -0.11087894050428848,
+     0.10273990406539496
+    ]
+   },
+   "sens_b_quasi_poisson_window_phi": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.07,
+    "mean_pseudo_excess": -0.004069518219446763,
+    "ci95": [
+     -0.11087894050428848,
+     0.10273990406539496
+    ]
+   },
+   "sens_c_nb_window_pooled": {
+    "n": 1000,
+    "share_abs_z_gt_1.96": 0.072,
+    "mean_pseudo_excess": -0.004069518219446763,
+    "ci95": [
+     -0.11087894050428848,
+     0.10273990406539496
+    ]
+   },
+   "post_hoc_discreteness_diagnostics": {
+    "note": "Not pre-specified and not a decision input. The |z| > 1.96 share has nominal level 5% only for large window means; expected_share_* is the share the same 1,000 windows would show if the stated model were exactly true; pit_share_* is an exact-level (5%) randomized-PIT window test.",
+    "window_mean_M_quartiles": [
+     0.20125917959376238,
+     0.4338678441999946,
+     1.188883549766615
+    ],
+    "expected_share_if_poisson_true": 0.0552713968115252,
+    "expected_share_if_nb_window_tier_true": 0.054647416725015246,
+    "observed_share_poisson_z": 0.084,
+    "observed_share_nb_window_tier_z": 0.069,
+    "pit_share_poisson": 0.08,
+    "pit_share_nb_window_tier": 0.061
+   }
+  }
+ },
+ "reproduction_pilot_vs_recomputed": {
+  "T": {
+   "deviance": [
+    0.19265773094883745,
+    0.19265773085428858
+   ],
+   "calibration_slope": [
+    0.48718936979908406,
+    0.4871893699732058
+   ],
+   "pi90_coverage_randomized": [
+    0.889951906988196,
+    0.889951906988196
+   ],
+   "pseudo_share": [
+    0.128,
+    0.128
+   ],
+   "pseudo_mean_excess": [
+    -0.2050952541574636,
+    -0.20509525449827198
+   ]
+  },
+  "G": {
+   "deviance": [
+    0.13540580060191154,
+    0.13540580060526264
+   ],
+   "calibration_slope": [
+    0.8568965500380415,
+    0.8568965500135285
+   ],
+   "pi90_coverage_randomized": [
+    0.8999054438561337,
+    0.8999054438561337
+   ],
+   "pseudo_share": [
+    0.074,
+    0.074
+   ],
+   "pseudo_mean_excess": [
+    -0.12432349235420725,
+    -0.12432349256773886
+   ]
+  },
+  "L": {
+   "deviance": [
+    0.12490209027846466,
+    0.12490209028427039
+   ],
+   "calibration_slope": [
+    0.9302105775289847,
+    0.9302105774273601
+   ],
+   "pi90_coverage_randomized": [
+    0.8990457111910896,
+    0.8990457111910896
+   ],
+   "pseudo_share": [
+    0.084,
+    0.084
+   ],
+   "pseudo_mean_excess": [
+    -0.0040695177575769785,
+    -0.004069518219446763
+   ]
+  }
+ },
+ "reproduction_ok": true,
+ "tests_v2": {
+  "T": {
+   "test1_poisson_deviance_le_others": false,
+   "test2_calibration_slope_nb_0.9_1.1": false,
+   "test2_pi90_coverage_nb_0.87_0.93": true,
+   "test3_pseudo_onset_share_nb_3_7pct": false,
+   "test3_pseudo_excess_ci_contains_0": false
+  },
+  "G": {
+   "test1_poisson_deviance_le_others": false,
+   "test2_calibration_slope_nb_0.9_1.1": false,
+   "test2_pi90_coverage_nb_0.87_0.93": true,
+   "test3_pseudo_onset_share_nb_3_7pct": true,
+   "test3_pseudo_excess_ci_contains_0": true
+  },
+  "L": {
+   "test1_poisson_deviance_le_others": true,
+   "test2_calibration_slope_nb_0.9_1.1": true,
+   "test2_pi90_coverage_nb_0.87_0.93": true,
+   "test3_pseudo_onset_share_nb_3_7pct": true,
+   "test3_pseudo_excess_ci_contains_0": true
+  }
+ },
+ "calibration_slope_poisson_glm_pass": {
+  "T": false,
+  "G": false,
+  "L": true
+ },
+ "calibration_slope_pass_disagreement": {
+  "T": false,
+  "G": false,
+  "L": false
+ },
+ "passes_all_v2": {
+  "T": false,
+  "G": false,
+  "L": true
+ },
+ "L_passes_all_v2": true,
+ "primary_instrument_v2": "L",
+ "primary_instrument_pilot": "G",
+ "summary_table": {
+  "T": {
+   "poisson_deviance": 0.19265773085428858,
+   "calibration_slope_nb (decision)": 0.4841842913120269,
+   "calibration_slope_poisson (pilot)": 0.4871893699732058,
+   "pi90_coverage_nb (decision)": 0.8912222884320731,
+   "pi90_coverage_poisson (pilot)": 0.889951906988196,
+   "pseudo_share_nb_window_tier (decision)": 0.104,
+   "pseudo_share_poisson (pilot)": 0.128,
+   "pseudo_share_sensitivities_a_b_c": [
+    0.098,
+    0.079,
+    0.104
+   ],
+   "pseudo_excess_mean": -0.20509525449827198,
+   "pseudo_excess_ci95": [
+    -0.3320752486012809,
+    -0.07811526039526304
+   ],
+   "passes_all_v2": false
+  },
+  "G": {
+   "poisson_deviance": 0.13540580060526264,
+   "calibration_slope_nb (decision)": 0.8649167149798598,
+   "calibration_slope_poisson (pilot)": 0.8568965500135285,
+   "pi90_coverage_nb (decision)": 0.9002721667979625,
+   "pi90_coverage_poisson (pilot)": 0.8999054438561337,
+   "pseudo_share_nb_window_tier (decision)": 0.058,
+   "pseudo_share_poisson (pilot)": 0.074,
+   "pseudo_share_sensitivities_a_b_c": [
+    0.069,
+    0.059,
+    0.063
+   ],
+   "pseudo_excess_mean": -0.12432349256773886,
+   "pseudo_excess_ci95": [
+    -0.2734301579857832,
+    0.024783172850305485
+   ],
+   "passes_all_v2": false
+  },
+  "L": {
+   "poisson_deviance": 0.12490209028427039,
+   "calibration_slope_nb (decision)": 0.9331754245290331,
+   "calibration_slope_poisson (pilot)": 0.9302105774273601,
+   "pi90_coverage_nb (decision)": 0.8991384756231834,
+   "pi90_coverage_poisson (pilot)": 0.8990457111910896,
+   "pseudo_share_nb_window_tier (decision)": 0.069,
+   "pseudo_share_poisson (pilot)": 0.084,
+   "pseudo_share_sensitivities_a_b_c": [
+    0.078,
+    0.07,
+    0.072
+   ],
+   "pseudo_excess_mean": -0.004069518219446763,
+   "pseudo_excess_ci95": [
+    -0.11087894050428848,
+    0.10273990406539496
+   ],
+   "passes_all_v2": true
+  }
+ },
+ "secs": 39.5
+}

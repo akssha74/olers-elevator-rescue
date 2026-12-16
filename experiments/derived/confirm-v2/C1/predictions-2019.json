@@ -1,0 +1,87 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_predict c1",
+ "method": "CONFIRM-v2 C1 prep (exposure/eligibility; no 353/321), task 2: 2019 predictions of the frozen instruments T, G, L through the B2 code path, with 2019 weather. Exposure panel: the body of confirm.prep_b2 (hard-wired there to the B2 counties, hours, EAGLE-I years and holiday years), here with those as arguments: county local hours via confirm.local_exposure of the EAGLE-I UTC hourly means (common.load_hourly, gap carry-forward unchanged); fraction out = out / MCC; non-outage = fraction < 0.5% at every hour within +/- 72 h; how, month, doy, holiday (holidays.US of the block's years), trend (years since 2019-01-01); weather by county-day. G = instruments.predict_g with the frozen coefficients (confirm.load_g). T and L = confirm.build_b2_panel itself, run with its module constants B2_EXPOSURE, B2_P0, B2_END, B2_PREDG pointed at this exposure panel, its hours and G predictions, and ai_daily reading the daily all-incident pulls of the block's layer years; saved L model and training means (confirm.load_l). build_b2_panel also writes a panel file holding y (type-353 counts per hour, the T input); that path is a symlink to /dev/null while the call runs, so y never reaches disk, and y is not summarised. Steps (argv) check2024 A1.2-type check (confirm.prep_a12): the path on local hours 2024-06-01 .. 2024-12-31 for every development-panel county (EAGLE-I 2024, 2024 type-353 rows of a development year, 2024 all-incident pulls, frozen weather table) must reproduce predictions.parquet (muL, muG, muT) with an identical finite pattern and max relative difference <= 1e-6 on local hours [2024-09-01, 2024-12-28). frozen2019 the path on C1 hours with the frozen inputs (frozen weather table, i.e. 2019 weather missing as in the development panel), compared with predictions.parquet and panel.parquet (exposure, calendar, T and all-incident lag columns; never y) on every 2019 local hour: shows which differences the C1 predictions carry besides weather. c1 the C1 predictions: C1 hours 2019-01-01 .. 2020-01-07 (local), every development-panel county, weather = v2_c1_weather.py for 2019 days and the frozen table for 2020 days. EAGLE-I 2019 + 2020; 2019 all-incident pulls (scratch/allinc; the frozen L feature definition, incl. 353 and 321, lag >= 7 days); T lags from 2019-01-01 only (no 2018 layer), all-incident lags zero-filled before 2019-01-01, as frozen.",
+ "eaglei_gap_hours": 52,
+ "path": {
+  "counties": 632,
+  "hours_per_county": 8928,
+  "local_hours": [
+   "2019-01-01 00:00:00",
+   "2020-01-07 23:00:00"
+  ],
+  "ai_layer_years": [
+   2019,
+   2020
+  ],
+  "predictions": "experiments/scratch/confirm-v2/C1/panel_2019/predictions.parquet",
+  "exposure": "experiments/scratch/confirm-v2/C1/panel_2019/exposure.parquet",
+  "pred_G": "experiments/scratch/confirm-v2/C1/panel_2019/pred_G.parquet",
+  "y_panel_file": "not written (symlink to /dev/null during build_b2_panel)",
+  "build_b2_panel_secs": 52.8,
+  "secs": 60.8
+ },
+ "finite_share_2019": {
+  "muT": 0.9440209380960638,
+  "muTf": 0.9019343173804982,
+  "muG": 0.9525316455696202,
+  "muL": 0.9525316455696202
+ },
+ "weather_missing_share_2019_hours": {
+  "tmin": 0.00949367088607595,
+  "tmax": 0.00949367088607595,
+  "precip": 0.0,
+  "wind": 0.0
+ },
+ "change_vs_frozen_2019_predictions": {
+  "muG": {
+   "rows_both_finite": 5273520,
+   "finite_pattern_mismatches_vs_frozen": 0,
+   "ratio_to_frozen_2019_quantiles_5_50_95": [
+    0.9248519446483292,
+    1.0061505275204996,
+    1.0676980635607414
+   ],
+   "sum_ratio_to_frozen": 1.0028573881142473
+  },
+  "muL": {
+   "rows_both_finite": 5273520,
+   "finite_pattern_mismatches_vs_frozen": 0,
+   "ratio_to_frozen_2019_quantiles_5_50_95": [
+    0.7284926606023365,
+    0.9713691996677707,
+    1.2059413985965868
+   ],
+   "sum_ratio_to_frozen": 0.9599914808874649
+  },
+  "muT": {
+   "rows_both_finite": 170529,
+   "finite_pattern_mismatches_vs_frozen": 0,
+   "ratio_to_frozen_2019_quantiles_5_50_95": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "sum_ratio_to_frozen": 1.0
+  }
+ },
+ "change_note": "the frozen 2019 G/L predictions had no 2019 weather (G imputed training means, L took its missing-value branches); see predict-frozen-inputs-2019.json for the other differences",
+ "files": {
+  "predictions.parquet": {
+   "path": "experiments/scratch/confirm-v2/C1/panel_2019/predictions.parquet",
+   "sha256": "dfd065d16f38a9fbd9d9fca53e738d3cc81dd2c9da42ccd67d10128334c55716"
+  },
+  "exposure.parquet": {
+   "path": "experiments/scratch/confirm-v2/C1/panel_2019/exposure.parquet",
+   "sha256": "31bd0462c7f6e32a38daa5d567edaaf8c5c13a569ac1063ddd38a529f641d5fa"
+  },
+  "pred_G.parquet": {
+   "path": "experiments/scratch/confirm-v2/C1/panel_2019/pred_G.parquet",
+   "sha256": "99df48499916be7d65224aceaa4444cbbc44694d7e6397e47f40724e1d3e7c99"
+  }
+ },
+ "L_model_sha256": "64c5e792ab46e7dae626c0b9c004bfccb8c3047e6451e00d7ec5afa651347c13",
+ "G_coefficients_sha256": "e682c81f6fa38a212daab591aeee9f7259a7976515a76dd9c3a303c8c6172a1c",
+ "L_cmean_sha256": "a5e2d6f811ff135afbb365bd1ac3dda0dcce57a487e1836ec54cc50aa377c52e",
+ "secs": 126.8
+}

@@ -1,0 +1,23 @@
+{
+ "pilot_events": 226,
+ "pilot_events_by_year": {
+  "2022": 57,
+  "2023": 77,
+  "2024": 92
+ },
+ "events_with_eligible_outage_county": 152,
+ "events_with_eligible_outage_county_by_year": {
+  "2022": 35,
+  "2023": 59,
+  "2024": 58
+ },
+ "eligible_outage_county_windows": 564,
+ "pilot_episode_counties": 840,
+ "eligible_county_years": {
+  "2020": 471,
+  "2021": 415,
+  "2022": 422,
+  "2023": 516,
+  "2024": 498
+ }
+}

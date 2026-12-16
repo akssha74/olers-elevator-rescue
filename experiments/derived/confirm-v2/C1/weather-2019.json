@@ -1,0 +1,250 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_weather",
+ "method": "CONFIRM-v2 C1 prep (exposure/eligibility; no 353/321), task 1: Open-Meteo daily covariates for 2019. Same reader and aggregation as the frozen 2020-2024 build and confirm.prep_weather (weather_om.fetch_source, read_point, cell, daily): ERA5-Land temperature_2m and snow_depth, ERA5 precipitation and 10 m wind, nearest grid cell, hourly UTC values aggregated to the county's local calendar day. weather_om.sources() starts at 2020 (2019 was never needed), so this wrapper lists the yearly files itself: year_2019 and year_2020 for all five inputs. year_2020 completes the local day 2019-12-31 (UTC hours up to 2020-01-01 10:00) and is the verification of the reader path. Counties: every development-panel county (632; scratch/weather_need_eligible.csv, the county set and order of the frozen build). No 2018 context: the weather features of G and L are same-day values, and in every panel time zone the local day 2019-01-01 starts at or after 2019-01-01 05:00 UTC. Checks raw_2020 each year_2020 source array fetched here equals the frozen source cache scratch/weather_om/src_*_year_2020.npz (same counties, bitwise, NaN = NaN) daily_2020_01 daily tmin, tmax, precip, wind, snow_depth of local days 2020-01-01 .. 2020-01-31 equal scratch/weather_daily.parquet exactly for every county Output: scratch/confirm-v2/C1/weather_daily_2019.parquet (local days 2019-01-01 .. 2019-12-31), weather-2019.json.",
+ "counties": 632,
+ "sources": [
+  "year_2019",
+  "year_2020"
+ ],
+ "hours_per_source": {
+  "t2m_year_2019": 8760,
+  "t2m_year_2020": 8784,
+  "snow_year_2019": 8760,
+  "snow_year_2020": 8784,
+  "pr_year_2019": 8760,
+  "pr_year_2020": 8784,
+  "u10_year_2019": 8760,
+  "u10_year_2020": 8784,
+  "v10_year_2019": 8760,
+  "v10_year_2020": 8784
+ },
+ "check_raw_2020_vs_frozen_cache": {
+  "t2m": {
+   "same_counties": true,
+   "shape": [
+    632,
+    8784
+   ],
+   "bitwise_equal": true
+  },
+  "snow": {
+   "same_counties": true,
+   "shape": [
+    632,
+    8784
+   ],
+   "bitwise_equal": true
+  },
+  "pr": {
+   "same_counties": true,
+   "shape": [
+    632,
+    8784
+   ],
+   "bitwise_equal": true
+  },
+  "u10": {
+   "same_counties": true,
+   "shape": [
+    632,
+    8784
+   ],
+   "bitwise_equal": true
+  },
+  "v10": {
+   "same_counties": true,
+   "shape": [
+    632,
+    8784
+   ],
+   "bitwise_equal": true
+  }
+ },
+ "check_daily_2020_01_vs_weather_daily_parquet": {
+  "local_days": [
+   "2020-01-01",
+   "2020-01-31"
+  ],
+  "counties": 632,
+  "same_county_day_index": true,
+  "columns": {
+   "tmin": {
+    "rows": 19592,
+    "mismatches": 0,
+    "dtype_mine": "float32",
+    "dtype_frozen": "float32",
+    "nan_rows": 186
+   },
+   "tmax": {
+    "rows": 19592,
+    "mismatches": 0,
+    "dtype_mine": "float32",
+    "dtype_frozen": "float32",
+    "nan_rows": 186
+   },
+   "precip": {
+    "rows": 19592,
+    "mismatches": 0,
+    "dtype_mine": "float32",
+    "dtype_frozen": "float32",
+    "nan_rows": 0
+   },
+   "wind": {
+    "rows": 19592,
+    "mismatches": 0,
+    "dtype_mine": "float32",
+    "dtype_frozen": "float32",
+    "nan_rows": 0
+   },
+   "snow_depth": {
+    "rows": 19592,
+    "mismatches": 0,
+    "dtype_mine": "float32",
+    "dtype_frozen": "float32",
+    "nan_rows": 186
+   }
+  },
+  "examples": {
+   "36061": {
+    "date": "2020-01-15",
+    "tmin": [
+     1.9500000476837158,
+     1.9500000476837158
+    ],
+    "tmax": [
+     9.649999618530273,
+     9.649999618530273
+    ],
+    "precip": [
+     0.0,
+     0.0
+    ],
+    "wind": [
+     11.726277351379395,
+     11.726277351379395
+    ],
+    "snow_depth": [
+     0.0,
+     0.0
+    ]
+   },
+   "6037": {
+    "date": "2020-01-15",
+    "tmin": [
+     3.299999952316284,
+     3.299999952316284
+    ],
+    "tmax": [
+     17.450000762939453,
+     17.450000762939453
+    ],
+    "precip": [
+     0.0,
+     0.0
+    ],
+    "wind": [
+     8.089993476867676,
+     8.089993476867676
+    ],
+    "snow_depth": [
+     0.0,
+     0.0
+    ]
+   },
+   "17031": {
+    "date": "2020-01-15",
+    "tmin": [
+     -1.4500000476837158,
+     -1.4500000476837158
+    ],
+    "tmax": [
+     1.7000000476837158,
+     1.7000000476837158
+    ],
+    "precip": [
+     1.2000000476837158,
+     1.2000000476837158
+    ],
+    "wind": [
+     25.60306167602539,
+     25.60306167602539
+    ],
+    "snow_depth": [
+     0.019999999552965164,
+     0.019999999552965164
+    ]
+   },
+   "48201": {
+    "date": "2020-01-15",
+    "tmin": [
+     19.700000762939453,
+     19.700000762939453
+    ],
+    "tmax": [
+     25.049999237060547,
+     25.049999237060547
+    ],
+    "precip": [
+     0.20000000298023224,
+     0.20000000298023224
+    ],
+    "wind": [
+     17.727943420410156,
+     17.727943420410156
+    ],
+    "snow_depth": [
+     0.0,
+     0.0
+    ]
+   },
+   "15003": {
+    "date": "2020-01-15",
+    "tmin": [
+     NaN,
+     NaN
+    ],
+    "tmax": [
+     NaN,
+     NaN
+    ],
+    "precip": [
+     0.30000001192092896,
+     0.30000001192092896
+    ],
+    "wind": [
+     30.147716522216797,
+     30.147716522216797
+    ],
+    "snow_depth": [
+     NaN,
+     NaN
+    ]
+   }
+  },
+  "pass": true
+ },
+ "frozen_table_2019_12_31_partial_day": {
+  "note": "the frozen table's 2019-12-31 row holds only UTC hours from 2020-01-01 (its sources start at 2020); this build's 2019-12-31 row is the full local day and replaces it for C1",
+  "counties_with_different_tmax": 613
+ },
+ "rows": 230680,
+ "first_date": "2019-01-01",
+ "last_date": "2019-12-31",
+ "days_per_county": {
+  "min": 365,
+  "max": 365
+ },
+ "missing_share_2019": {
+  "tmin": 0.009494,
+  "tmax": 0.009494,
+  "precip": 0.0,
+  "wind": 0.0,
+  "snow_depth": 0.009494
+ },
+ "counties_with_missing_tmin_2019": 6,
+ "bytes_downloaded": 121349533,
+ "file": "experiments/scratch/confirm-v2/C1/weather_daily_2019.parquet",
+ "sha256": "9e9343ece001b3d82cd64c79aa377cdfa5c6cffa50ae48a5a6cd1d312d6c2a46",
+ "secs": 939.3
+}

@@ -1,0 +1,31 @@
+#!/bin/zsh
+# CONFIRM-v2 runner steps, each a ledger record (run_id confirm_v2_<step>). From experiments/, long steps detached:
+#   tmux new-session -d -s v2run "zsh code/run_confirm_v2.sh dryrun_c1 rehearsal_c1"
+# unseal_C1 and unseal_C2 run once each, after freeze_v2, manifest_v2 and the OpenTimestamps stamp of the manifest.
+cd ${0:A:h}/..
+PY=<HOME>/Projects/paper-activities/.venv/bin/python
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 PYTHONUNBUFFERED=1
+typeset -A PURPOSE CMD
+PURPOSE=(dryrun_c1 "dry run: the C1 analysis on development 2022-2024 with the development seeds; must reproduce dev-secondaries and D3 exactly"
+         rehearsal_c1 "rehearsal: the C1 path on the real C1 windows with synthetic outcomes (null and injected x = 0.94); real outcome readers disabled"
+         rehearsal_c2 "rehearsal: the C2 path on the C2-confirm units with synthetic outcomes (null and injected at the development A_CAD); CAD readers disabled"
+         freeze_v2 "freeze: sha256 of the v2 preregistration, code, C1 and C2 inputs -> derived/confirm-v2/code-freeze.json"
+         manifest_v2 "manifest for OpenTimestamps -> derived/confirm-v2/freeze-manifest-v2.txt"
+         unseal_C1 "UNSEAL C1 (2019 NFIRS type 353, C1 window hours), once, under the frozen and time-stamped v2 preregistration"
+         unseal_C2 "UNSEAL C2 (city dispatch sealed set S), once, under the frozen and time-stamped v2 preregistration"
+         verdict_v2 "v2 verdict from C1 and C2 by the preregistered labels")
+CMD=(dryrun_c1 "code/confirm_v2.py dryrun_c1"
+     rehearsal_c1 "code/confirm_v2.py rehearsal_c1"
+     rehearsal_c2 "code/confirm_v2.py rehearsal_c2"
+     freeze_v2 "code/confirm_v2.py freeze_v2"
+     manifest_v2 "code/confirm_v2.py manifest_v2"
+     unseal_C1 "code/confirm_v2.py unseal_C1 --unseal"
+     unseal_C2 "code/confirm_v2.py unseal_C2 --unseal"
+     verdict_v2 "code/confirm_v2.py verdict_v2")
+for s in "$@"; do
+  echo "$(date -u +%FT%TZ) $s start" >> logs/confirm_v2_chain.status
+  $PY code/ledger.py confirm_v2_$s logs/confirm_v2_$s.log "CONFIRM-v2: ${PURPOSE[$s]}" -- $PY -u ${=CMD[$s]}
+  rc=$?
+  echo "$(date -u +%FT%TZ) $s exit $rc" >> logs/confirm_v2_chain.status
+  if [[ $rc -ne 0 ]]; then exit $rc; fi
+done

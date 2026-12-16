@@ -1,0 +1,301 @@
+{
+ "label": "REHEARSAL on SYNTHETIC outcomes (code-path test of the sealed steps). Not data; no sealed outcome read.",
+ "step": "rehearsal",
+ "method": "Sealed code paths on SYNTHETIC outcomes: B1 block (mock panel y, 353 rows and time fields, 311/321 aggregates,     drift), B2 panel build (mock 2025 rows and all-incident counts, development-only L stand-in) and B2 block with     staging scoring, pooled B1 + B2 and the verdict. Exposure, events, eligibility, windows and weather are the real     frozen prep. Also the NFIRS query builders on development years. No sealed outcome is read.",
+ "started_utc": "2026-09-30T02:14:40Z",
+ "scripts": {
+  "common.py": "ad52908d65c9af17626145c3fc6a42761c424a6720e18d304b57325a509a5ca8",
+  "confirm.py": "307b7f21362e59a9fa17de615386ffa7f0cb6898808641d18d045bc5030ca371",
+  "estimate.py": "32030bb16bdf18744d35a09a2034224671a5cb095238d91233856ed262e1d7ec",
+  "events.py": "a255d2995f72473a3ca6e2cac2f30d4dcd4b0b2dbf7a54138869e4dc8c84feb7",
+  "exploratory.py": "bfaf80d62b29273f4a1c11928c9724153db9196c7ea16a2dbd88f8eed68884af",
+  "instruments.py": "82d8137aa2c197b9c230f68f3c1d09cabd8a2da86ad6f2cc32ab5dc4cee99ea4",
+  "ledger.py": "f3a2160bf5c892f71db459314184fb5abc7f9d10624cbbac65b64d0573e0f189",
+  "nfirs.py": "0dbb5cdaf8fec82505ac919ace98a623ac9a3fbe13b7a4c301db278e286df543",
+  "nfirs_county.py": "fba36dd30373edc744b767d924a58fb2bd3ab759d6681c14ea690ea21a2c5ccf",
+  "poisson.py": "2e29d73c3d1007bb78e3e721f356d3481694770b286453f38269b47a0370081a",
+  "pull_allinc.py": "9e3dc9138a7d083d2ca440895ec7063d7c63f2677e584f916ec57e99fa9a2844",
+  "pull_nfirs_rows.py": "c8d4d4b04f7cda6b978af48807d1913809812ba340fdd2ba129c6189c06b0f6b",
+  "run_confirm.sh": "383ae2973931012cf23a32b4a02d4ad140e7e7939f7080a01747e043f5b9bef8",
+  "strengthen.py": "7d89c9d66074e3f90701407726c635c3c1d7833a3e59da7a4fbe2b31663a89f8",
+  "strengthen_pull.py": "44549576b4e4bdf29654d21d2751c953629c2a753ff78822ec4d66232d51dece",
+  "weather_om.py": "68e0d375395a61c32812df42f1f18f25bf8719f582e6b6ea802e52ec68526270"
+ },
+ "B1": {
+  "ok": true,
+  "pooled_inputs_reproduce": true,
+  "steps_secs": {
+   "windows": 2.4,
+   "did": 2.1,
+   "ruh": 1.5,
+   "med": 7.3
+  },
+  "primary": {
+   "est": -0.18244739563982992,
+   "ci95": [
+    -0.5416386757844999,
+    0.22240616094028712
+   ]
+  },
+  "n_events": 90,
+  "windows_equal_frozen_prep": true
+ },
+ "B2": {
+  "ok": true,
+  "pooled_inputs_reproduce": true,
+  "steps_secs": {
+   "windows": 1.7,
+   "did": 1.2,
+   "ruh": 0.9,
+   "med": 3.5
+  },
+  "L_model": "experiments/derived/confirm/instruments/instrument_L.pkl",
+  "mock_completeness": {
+   "counties": 329,
+   "counties_at_30pct": 49
+  },
+  "completeness": {
+   "events_without_rule": 47,
+   "events_with_rule": 44,
+   "windows": 988,
+   "windows_kept": 876,
+   "national_months_failing_b": [
+    "2025-11"
+   ]
+  },
+  "B2_uninformative": false,
+  "primary_without_rule": {
+   "est": -13.968585884571015,
+   "ci95": [
+    -55.91619815845656,
+    0.614680731920603
+   ]
+  },
+  "primary_with_rule": {
+   "est": -0.7628428432727453,
+   "ci95": [
+    -4.10285735114035,
+    1.0110292897797162
+   ]
+  },
+  "rule_run_a1_reproduces": true,
+  "staging_scored": true,
+  "comparators_scored": true,
+  "windows_equal_frozen_prep": true
+ },
+ "pooled": {
+  "ok": true,
+  "verdict": "NOT CONFIRMED",
+  "intervals_used": {
+   "B1": "bca",
+   "B2": "percentile",
+   "pooled": "bca"
+  },
+  "primary_p_two_sided": 0.03642989148427689,
+  "fixed_sequence": {
+   "S1_density_gradient": {
+    "criterion_met": true,
+    "claim_made": true
+   },
+   "S2_no_active_warning": {
+    "criterion_met": false,
+    "claim_made": false
+   },
+   "S3_ems_321": {
+    "criterion_met": false,
+    "claim_made": false
+   },
+   "S4_two_clock": {
+    "criterion_met": false,
+    "claim_made": false
+   }
+  },
+  "no_active_warning_n": 26,
+  "B2_without_rule_reported": true,
+  "staging_keys": [
+   "staging_rule_B2",
+   "staging_comparators_B2",
+   "staging_rule_B2_without_completeness_rule",
+   "staging_comparators_B2_without_completeness_rule"
+  ]
+ },
+ "A2_shift_pipeline": {
+  "B1": {
+   "events": 90,
+   "shift": 0.189,
+   "expected_shift": 0.189,
+   "interval": "bca",
+   "ci95_rule": [
+    -0.7589563220615569,
+    0.00032113347897258504
+   ],
+   "ci95_unshifted": [
+    -0.5699563220615569,
+    0.1893211334789726
+   ],
+   "p_rule": 0.05161073391490412,
+   "p_unshifted": 0.2825963129585556,
+   "ok": true
+  },
+  "B2": {
+   "events": 44,
+   "shift": 0.0,
+   "expected_shift": 0.0,
+   "interval": "percentile",
+   "ci95_rule": [
+    -4.10285735114035,
+    1.0110292897797162
+   ],
+   "ci95_unshifted": [
+    -4.10285735114035,
+    1.0110292897797162
+   ],
+   "p_rule": 0.5227386306846576,
+   "p_unshifted": 0.5227386306846576,
+   "ok": true
+  },
+  "pooled": {
+   "events": 134,
+   "shift": 0.1832608695652174,
+   "expected_shift": 0.1832608695652174,
+   "ci95_rule": [
+    -1.462268257321563,
+    -0.026990634048148388
+   ],
+   "ci95_unshifted": [
+    -1.2790073877563457,
+    0.156270235517069
+   ],
+   "p_rule": 0.03642989148427689,
+   "p_unshifted": 0.20027321723025615,
+   "ok": true,
+   "S2_shift": 0.1832608695652174,
+   "S2_ok": true,
+   "S3_disclosure": true
+  },
+  "pass": true
+ },
+ "pooled_b2_uninformative_path": {
+  "ok": true,
+  "verdict": "NOT CONFIRMED",
+  "expected_from_mock_B1": "NOT CONFIRMED",
+  "intervals_used": {
+   "B1": "bca",
+   "B2": null,
+   "pooled": "bca"
+  }
+ },
+ "verdict_logic": {
+  "uninformative_B1_passes": "REPLICATED (B1); 2025 UNINFORMATIVE",
+  "uninformative_B1_fails": "NOT CONFIRMED",
+  "all_pass": "CONFIRMED",
+  "B2_fails_R3_passes": "PARTIAL",
+  "sequence_S2_fails": {
+   "S1": {
+    "criterion_met": true,
+    "claim_made": true
+   },
+   "S2": {
+    "criterion_met": false,
+    "claim_made": false
+   },
+   "S3": {
+    "criterion_met": true,
+    "claim_made": false
+   },
+   "S4": {
+    "criterion_met": true,
+    "claim_made": false
+   }
+  },
+  "pass": true
+ },
+ "A2_shift_logic": {
+  "B1_R1_flip": {
+   "events": 90,
+   "shift": 0.189,
+   "ci95_bca_unshifted": [
+    0.1366428803187782,
+    0.447747426961243
+   ],
+   "ci95_bca_shifted": [
+    -0.05235711968122181,
+    0.258747426961243
+   ],
+   "p_unshifted": 0.0013532528739977016,
+   "p_shifted": 0.17562385291752547,
+   "rule_unshifted": true,
+   "rule_shifted": false,
+   "verdict_unshifted": "CONFIRMED",
+   "verdict_shifted": "PARTIAL",
+   "ok": true
+  },
+  "pooled_R3_flip": {
+   "events": 136,
+   "shift": 0.183,
+   "ci95_bca_unshifted": [
+    1.1713015279360948,
+    1.3308647693084301
+   ],
+   "ci95_bca_shifted": [
+    0.9883015279360947,
+    1.14786476930843
+   ],
+   "p_unshifted": 0.0011782504762274254,
+   "p_shifted": 0.0011782504762274254,
+   "rule_unshifted": true,
+   "rule_shifted": false,
+   "verdict_unshifted": "CONFIRMED",
+   "verdict_shifted": "NOT CONFIRMED",
+   "ok": true
+  },
+  "interpolation": {
+   "20": 0.187,
+   "46": 0.187,
+   "90": 0.189,
+   "113": 0.186,
+   "147": 0.18,
+   "200": 0.18
+  },
+  "pass": true
+ },
+ "query_checks": {
+  "med_aggregate_query": {
+   "file": "1073_2022011307_2022022207.json",
+   "rows": 1019,
+   "identical_to_development_pull": true
+  },
+  "drift_county_query": {
+   "identical_to_development_pull": true
+  },
+  "assign_353_offline_2024": {
+   "rows": 102275,
+   "reference_rows": 102275,
+   "diag": {
+    "rows": 103755,
+    "dropped_aid_given": 1480,
+    "kept": 102275,
+    "assigned_point": 101287,
+    "assigned_zip": 688,
+    "unassigned": 300,
+    "point_state_mismatch": 16,
+    "no_alarm": 0,
+    "alarm_date_ne_inc_date": 0
+   },
+   "fips_hour_identical": true,
+   "time_fields_identical": true
+  },
+  "pass": true
+ },
+ "guard_B1": "enforced",
+ "guard_B2": "enforced",
+ "sealed_functions": {
+  "pulls_b1": "B1",
+  "pulls_b2": "B2",
+  "open_layer_2025": "B2"
+ },
+ "guard_block_core": "enforced",
+ "status": "PASS",
+ "completed_utc": "2026-09-30T02:16:18Z",
+ "secs": 97.4
+}

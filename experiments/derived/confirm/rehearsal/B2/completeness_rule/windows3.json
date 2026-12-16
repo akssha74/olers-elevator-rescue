@@ -1,0 +1,129 @@
+{
+ "label": "REHEARSAL on SYNTHETIC outcomes (code-path test of the sealed steps). Not data; no sealed outcome read.",
+ "step": "windows3",
+ "share20_cutpoints": {
+  "q33": 0.04858490905807645,
+  "q67": 0.0817351017772102,
+  "q90": 0.146512310747634,
+  "n_counties": 572
+ },
+ "dq_rule": {
+  "counties_in_panel": 539,
+  "panel_counties_failing": 13,
+  "failing_counties": [
+   {
+    "fips": 37021,
+    "county": "Buncombe, NC",
+    "mcc": 32499.0,
+    "occupied_units": 102672.0,
+    "ratio": 0.3165322580645161
+   },
+   {
+    "fips": 37025,
+    "county": "Cabarrus, NC",
+    "mcc": 36290.0,
+    "occupied_units": 80370.0,
+    "ratio": 0.4515366430260047
+   },
+   {
+    "fips": 37035,
+    "county": "Catawba, NC",
+    "mcc": 8165.0,
+    "occupied_units": 65201.0,
+    "ratio": 0.12522814067268906
+   },
+   {
+    "fips": 37063,
+    "county": "Durham, NC",
+    "mcc": 6008.0,
+    "occupied_units": 138502.0,
+    "ratio": 0.04337843496844811
+   },
+   {
+    "fips": 37067,
+    "county": "Forsyth, NC",
+    "mcc": 27915.0,
+    "occupied_units": 155743.0,
+    "ratio": 0.17923759013246182
+   },
+   {
+    "fips": 37081,
+    "county": "Guilford, NC",
+    "mcc": 41756.0,
+    "occupied_units": 215807.0,
+    "ratio": 0.1934876996575644
+   },
+   {
+    "fips": 37097,
+    "county": "Iredell, NC",
+    "mcc": 35197.0,
+    "occupied_units": 73913.0,
+    "ratio": 0.47619498599705057
+   },
+   {
+    "fips": 37101,
+    "county": "Johnston, NC",
+    "mcc": 13828.0,
+    "occupied_units": 82293.0,
+    "ratio": 0.16803373312432407
+   },
+   {
+    "fips": 37119,
+    "county": "Mecklenburg, NC",
+    "mcc": 28172.0,
+    "occupied_units": 455494.0,
+    "ratio": 0.06184933281228732
+   },
+   {
+    "fips": 37129,
+    "county": "New Hanover, NC",
+    "mcc": 2544.0,
+    "occupied_units": 102376.0,
+    "ratio": 0.024849574118934126
+   },
+   {
+    "fips": 37135,
+    "county": "Orange, NC",
+    "mcc": 19163.0,
+    "occupied_units": 56456.0,
+    "ratio": 0.3394324783902508
+   },
+   {
+    "fips": 37183,
+    "county": "Wake, NC",
+    "mcc": 46622.0,
+    "occupied_units": 445636.0,
+    "ratio": 0.10461901641698607
+   },
+   {
+    "fips": 37191,
+    "county": "Wayne, NC",
+    "mcc": 18042.0,
+    "occupied_units": 46888.0,
+    "ratio": 0.3847892851049309
+   }
+  ],
+  "outage_windows_excluded": 3,
+  "outage_windows_total": 100,
+  "outage_events_losing_all_counties": 0,
+  "placebo_windows_excluded": 9,
+  "placebo_windows_total": 440,
+  "candidate_county_years_excluded": 11,
+  "candidate_county_years_total": 329,
+  "candidate_counties_excluded": 11
+ },
+ "n_outage_windows_dq": 97,
+ "n_events_with_outage_dq": 47,
+ "n_placebo_windows_dq": 431,
+ "n_events_with_placebo_dq": 47,
+ "placebo_rejected_peakfrac_ge_1pct": 448,
+ "item6_intervals": {
+  "n": 378,
+  "counties": 300,
+  "hours": 542978.0,
+  "by_year": {
+   "2025": 378
+  }
+ },
+ "secs": 1.3
+}

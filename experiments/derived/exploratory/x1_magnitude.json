@@ -1,0 +1,168 @@
+{
+ "label": "EXPLORATORY. Development data only (2022-2024 pilot events; 2020-2021 and 2025 exposure-only in X7). Informs the confirmatory preregistration; not confirmatory evidence.",
+ "step": "X1",
+ "n_rows": 37148,
+ "n_events": 150,
+ "sum_onset3": 141009849.37091064,
+ "newly_out_customers_in_windows": 46796956.456970215,
+ "sum_onset3_over_newly_out": 3.0132269285625264,
+ "choices": "excess per newly-out customer = 3 beta_on/1e4 (onset3 counts each newly-out customer in 3 consecutive hours); total onset-attributable excess = beta_on * sum(onset3)/1e4 over the analysis rows, CI from the event bootstrap of beta_on with exposure fixed",
+ "T": {
+  "beta_on_per_10k_onset3_per_h": 0.013007580897596295,
+  "beta_on_ci95": [
+   0.004853579599854588,
+   0.041951366735828874
+  ],
+  "excess_per_newly_out_customer": 3.902274269278889e-06,
+  "excess_per_million_newly_out": 3.9022742692788888,
+  "excess_per_million_ci95": [
+   1.4560738799563766,
+   12.585410020748663
+  ],
+  "total_onset_attributable_excess": 183.41970230499882,
+  "total_onset_attributable_excess_ci95": [
+   68.44025282852202,
+   591.5555904323061
+  ],
+  "decomposition_of_observed_excess": {
+   "observed_excess_sum": 788.4499954581261,
+   "intercept_part": 608.7379917927377,
+   "onset_part": 183.41970230499882,
+   "stock_part": -3.7076986396104665
+  },
+  "observed_excess_sum_ci95": [
+   584.569163839519,
+   1029.837375429645
+  ]
+ },
+ "G": {
+  "beta_on_per_10k_onset3_per_h": 0.013298953080401198,
+  "beta_on_ci95": [
+   0.005009558183010814,
+   0.04301912000122665
+  ],
+  "excess_per_newly_out_customer": 3.9896859241203594e-06,
+  "excess_per_million_newly_out": 3.9896859241203595,
+  "excess_per_million_ci95": [
+   1.5028674549032441,
+   12.905736000367996
+  ],
+  "total_onset_attributable_excess": 187.5283370658181,
+  "total_onset_attributable_excess_ci95": [
+   70.63970448011676,
+   606.6119631442099
+  ],
+  "decomposition_of_observed_excess": {
+   "observed_excess_sum": 776.2192786404793,
+   "intercept_part": 590.4258512326696,
+   "onset_part": 187.5283370658181,
+   "stock_part": -1.7349096580087073
+  },
+  "observed_excess_sum_ci95": [
+   571.7701421450082,
+   1016.5251864527469
+  ]
+ },
+ "L": {
+  "beta_on_per_10k_onset3_per_h": 0.013125735958569024,
+  "beta_on_ci95": [
+   0.004658716061318151,
+   0.04330829771720315
+  ],
+  "excess_per_newly_out_customer": 3.937720787570708e-06,
+  "excess_per_million_newly_out": 3.937720787570707,
+  "excess_per_million_ci95": [
+   1.3976148183954453,
+   12.992489315160944
+  ],
+  "total_onset_attributable_excess": 185.08580504001634,
+  "total_onset_attributable_excess_ci95": [
+   65.69248500683148,
+   610.6896537613369
+  ],
+  "decomposition_of_observed_excess": {
+   "observed_excess_sum": 790.0807723284415,
+   "intercept_part": 592.5098729179849,
+   "onset_part": 185.08580504001634,
+   "stock_part": 12.48509437044011
+  },
+  "observed_excess_sum_ci95": [
+   575.7556012154606,
+   1039.2063614923698
+  ]
+ },
+ "pilot_E1_G_ci_reproduced": true,
+ "observed_excess_by_window_segment": {
+  "pre_onset_-6_-1h": {
+   "county_hours": 3107,
+   "observed": 324.0,
+   "excess_T": 272.523809209466,
+   "excess_G": 265.11538363881033,
+   "excess_L": 268.4963811595626,
+   "excess_G_per_county_hour": 0.085328414431545,
+   "mean_muG": 0.018952242150366807,
+   "newly_out": 5566319.0
+  },
+  "0_23h": {
+   "county_hours": 12420,
+   "observed": 637.0,
+   "excess_T": 443.1238077878952,
+   "excess_G": 430.5720600348448,
+   "excess_L": 436.7665565500138,
+   "excess_G_per_county_hour": 0.03466763768396496,
+   "mean_muG": 0.016620607082540675,
+   "newly_out": 32027053.915283203
+  },
+  "24_47h": {
+   "county_hours": 12188,
+   "observed": 248.0,
+   "excess_T": 56.18095099925995,
+   "excess_G": 55.34454507744147,
+   "excess_L": 57.952484779209044,
+   "excess_G_per_county_hour": 0.0045409045846276225,
+   "mean_muG": 0.015806978579140016,
+   "newly_out": 7085013.041687012
+  },
+  "48h_plus": {
+   "county_hours": 9433,
+   "observed": 180.0,
+   "excess_T": 16.621427461504936,
+   "excess_G": 25.187289889382654,
+   "excess_L": 26.86534983965612,
+   "excess_G_per_county_hour": 0.002670125081032827,
+   "mean_muG": 0.01641182127749574,
+   "newly_out": 2118570.5
+  }
+ },
+ "extrapolation_all_pilot_events": {
+  "n_pilot_events": 226,
+  "n_episode_county_windows": 1615,
+  "newly_out_customers_all_episode_counties": 77372095.91444898,
+  "newly_out_customers_eligible_windows_utc_route": 48897649.081970215,
+  "newly_out_eligible_share": 0.6319804123703303,
+  "check_panel_route_newly_out_all_window_rows": 48960857.206970215,
+  "note": "assumes every episode county reports like a reporting-adequate county at the pooled rate; NFIRS is voluntary, so this is an NFIRS-reporting-equivalent upper-scope figure, not a national count",
+  "T": {
+   "implied_excess_all_pilot_episode_counties": 301.92713904713247,
+   "ci95": [
+    112.65948789850863,
+    973.7595512480327
+   ]
+  },
+  "G": {
+   "implied_excess_all_pilot_episode_counties": 308.69036198956746,
+   "ci95": [
+    116.28000486747763,
+    998.5438436670296
+   ]
+  },
+  "L": {
+   "implied_excess_all_pilot_episode_counties": 304.66971046024037,
+   "ci95": [
+    108.13638778034759,
+    1005.256129460086
+   ]
+  }
+ },
+ "secs": 22.4
+}

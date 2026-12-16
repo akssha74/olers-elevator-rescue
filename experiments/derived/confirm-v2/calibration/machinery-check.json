@@ -1,0 +1,112 @@
+{
+ "label": "V2 CALIBRATION, development 2022-2024 only (no 2019, B1 or B2 outcome read); sets the floor F and the interval type of the DRAFT v2 preregistration by its rule before freezing",
+ "written_utc": "2026-09-30T05:54:20Z",
+ "method": "(a) Replicate stream: the frozen primary estimate (event_rho, L, per 100k) and the D4 pre-trend Wald P value of the first k replicates at n = 47 equal D4's saved replicates. (b) Shift-0 data path: SR at the real development onsets from panel y and muL (the simulation's inputs) against D3.",
+ "stream": {
+  "main": [
+   {
+    "r": 0,
+    "primary_est": 0.5374561912901733,
+    "d4_primary_est": 0.5374561912901733,
+    "wald_p": 1.4579835801886709e-05,
+    "d4_wald_p": 1.4579835801886709e-05,
+    "exact": true
+   },
+   {
+    "r": 1,
+    "primary_est": -1.5443229762206758,
+    "d4_primary_est": -1.5443229762206758,
+    "wald_p": 1.6578961492541566e-07,
+    "d4_wald_p": 1.6578961492541566e-07,
+    "exact": true
+   },
+   {
+    "r": 2,
+    "primary_est": -0.0824898206227709,
+    "d4_primary_est": -0.0824898206227709,
+    "wald_p": 0.00674989105839785,
+    "d4_wald_p": 0.00674989105839785,
+    "exact": true
+   },
+   {
+    "r": 3,
+    "primary_est": 0.509958090516416,
+    "d4_primary_est": 0.509958090516416,
+    "wald_p": 0.034614003642730595,
+    "d4_wald_p": 0.034614003642730595,
+    "exact": true
+   },
+   {
+    "r": 4,
+    "primary_est": -0.32017869387152526,
+    "d4_primary_est": -0.32017869387152526,
+    "wald_p": 1.2821466059964592e-06,
+    "d4_wald_p": 1.2821466059964592e-06,
+    "exact": true
+   }
+  ],
+  "validation_hours": [
+   {
+    "r": 0,
+    "primary_est": 1.1018169565243223,
+    "d4_primary_est": 1.1018169565243223,
+    "wald_p": 0.0006734831552051013,
+    "d4_wald_p": 0.0006734831552051013,
+    "exact": true
+   },
+   {
+    "r": 1,
+    "primary_est": 0.42881904391621783,
+    "d4_primary_est": 0.42881904391621783,
+    "wald_p": 0.0009958414393496096,
+    "d4_wald_p": 0.0009958414393496096,
+    "exact": true
+   },
+   {
+    "r": 2,
+    "primary_est": 0.13559812631178264,
+    "d4_primary_est": 0.13559812631178264,
+    "wald_p": 0.004084844810948618,
+    "d4_wald_p": 0.004084844810948618,
+    "exact": true
+   },
+   {
+    "r": 3,
+    "primary_est": 0.15454095530967446,
+    "d4_primary_est": 0.15454095530967446,
+    "wald_p": 0.008020922665112673,
+    "d4_wald_p": 0.008020922665112673,
+    "exact": true
+   },
+   {
+    "r": 4,
+    "primary_est": -0.15048128841632735,
+    "d4_primary_est": -0.15048128841632735,
+    "wald_p": 0.0059866881620282975,
+    "d4_wald_p": 0.0059866881620282975,
+    "exact": true
+   }
+  ]
+ },
+ "shift0_data_path": {
+  "SR": 12.583969827754467,
+  "ci95_percentile": [
+   8.818800304182233,
+   18.187802767460585
+  ],
+  "totals_O_E_Opl_Epl": [
+   471.0,
+   38.358997787116095,
+   246.0,
+   252.11525225241712
+  ],
+  "d3_SR": 12.585810348048156,
+  "d3_ci95": [
+   8.829317333771899,
+   18.122581505718188
+  ],
+  "abs_diff_SR": 0.0018405202936886411,
+  "note": "usable hours here need only y and muL finite (A1.8 convention); D3's matrices need T, G and L finite"
+ },
+ "stream_reproduces_d4_a18": true
+}

@@ -1,0 +1,184 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_predict frozen2019",
+ "method": "C1 hours with the frozen inputs; compared with the development panel and predictions on 2019 hours.",
+ "counties": 632,
+ "eaglei_gap_hours": 52,
+ "path": {
+  "counties": 632,
+  "hours_per_county": 8928,
+  "local_hours": [
+   "2019-01-01 00:00:00",
+   "2020-01-07 23:00:00"
+  ],
+  "ai_layer_years": [
+   2019,
+   2020
+  ],
+  "predictions": "experiments/scratch/confirm-v2/C1/panel_2019_frozen_inputs/predictions.parquet",
+  "exposure": "experiments/scratch/confirm-v2/C1/panel_2019_frozen_inputs/exposure.parquet",
+  "pred_G": "experiments/scratch/confirm-v2/C1/panel_2019_frozen_inputs/pred_G.parquet",
+  "y_panel_file": "not written (symlink to /dev/null during build_b2_panel)",
+  "build_b2_panel_secs": 59.6,
+  "secs": 66.4
+ },
+ "features_vs_panel_parquet_2019": {
+  "out": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "frac": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "nonout": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "how": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "month": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "doy": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "holiday": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "trend": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "tmin": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "tmax": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "precip": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "wind": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "T": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "ai_lag7": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "ai_lag7_7d": {
+   "rows": 5536320,
+   "mismatches": 0,
+   "mismatches_from_2019_01_04": 0
+  },
+  "ai_lag7_28d": {
+   "rows": 5536320,
+   "mismatches": 45504,
+   "mismatches_from_2019_01_04": 0,
+   "mismatch_local_hours_first_last": [
+    "2019-01-01 00:00:00",
+    "2019-01-03 23:00:00"
+   ],
+   "mismatch_hours": 72
+  }
+ },
+ "predictions_vs_predictions_parquet_2019": {
+  "muT": {
+   "rows": 5536320,
+   "rows_finite_frozen": 5226402,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0,
+   "pass": true
+  },
+  "muTf": {
+   "rows": 5536320,
+   "rows_finite_frozen": 4993397,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0,
+   "pass": true
+  },
+  "muG": {
+   "rows": 5536320,
+   "rows_finite_frozen": 5273520,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 1.1920806741727574e-07,
+   "share_bitwise_equal": 0.9982787587797145,
+   "pass": true
+  },
+  "muL": {
+   "rows": 5536320,
+   "rows_finite_frozen": 5273520,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 4.870932907194324,
+   "share_bitwise_equal": 0.9917808219178083,
+   "pass": false
+  }
+ },
+ "predictions_vs_predictions_parquet_2019_from_01_04": {
+  "muT": {
+   "rows": 5490816,
+   "rows_finite_frozen": 5226402,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0,
+   "pass": true
+  },
+  "muTf": {
+   "rows": 5490816,
+   "rows_finite_frozen": 4993397,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0,
+   "pass": true
+  },
+  "muG": {
+   "rows": 5490816,
+   "rows_finite_frozen": 5230176,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 1.1920806741727574e-07,
+   "share_bitwise_equal": 0.9982788342113152,
+   "pass": true
+  },
+  "muL": {
+   "rows": 5490816,
+   "rows_finite_frozen": 5230176,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0,
+   "pass": true
+  }
+ },
+ "note": "panel.py reindexes the daily all-incident counts from 2018-12-01, so ai_lag7_28d (a 28-day mean of the 7-day lag) is NaN on 2019-01-01..03; confirm.ai_features reindexes from 60 days before the first hour with zeros, so the B2 path gives 0 there. Both zero-fill the missing 2018 days; only these 72 local hours differ, and they reach L only. C1 uses the B2 path unchanged.",
+ "secs": 157.3,
+ "pass_all_2019_hours": false,
+ "pass_from_2019_01_04": true
+}

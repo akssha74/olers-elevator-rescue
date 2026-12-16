@@ -1,0 +1,186 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "windows3",
+ "share20_cutpoints": {
+  "q33": 0.04858490905807645,
+  "q67": 0.0817351017772102,
+  "q90": 0.146512310747634,
+  "n_counties": 572
+ },
+ "dq_rule": {
+  "counties_in_panel": 632,
+  "panel_counties_failing": 21,
+  "failing_counties": [
+   {
+    "fips": 26021,
+    "county": "Berrien, MI",
+    "mcc": 12805.0,
+    "occupied_units": 63651.0,
+    "ratio": 0.20117515828502303
+   },
+   {
+    "fips": 29097,
+    "county": "Jasper, MO",
+    "mcc": 14537.0,
+    "occupied_units": 48367.0,
+    "ratio": 0.3005561643269171
+   },
+   {
+    "fips": 37001,
+    "county": "Alamance, NC",
+    "mcc": 925.0,
+    "occupied_units": 68441.0,
+    "ratio": 0.013515290542218845
+   },
+   {
+    "fips": 37021,
+    "county": "Buncombe, NC",
+    "mcc": 32499.0,
+    "occupied_units": 102672.0,
+    "ratio": 0.3165322580645161
+   },
+   {
+    "fips": 37025,
+    "county": "Cabarrus, NC",
+    "mcc": 36290.0,
+    "occupied_units": 80370.0,
+    "ratio": 0.4515366430260047
+   },
+   {
+    "fips": 37035,
+    "county": "Catawba, NC",
+    "mcc": 8165.0,
+    "occupied_units": 65201.0,
+    "ratio": 0.12522814067268906
+   },
+   {
+    "fips": 37063,
+    "county": "Durham, NC",
+    "mcc": 6008.0,
+    "occupied_units": 138502.0,
+    "ratio": 0.04337843496844811
+   },
+   {
+    "fips": 37067,
+    "county": "Forsyth, NC",
+    "mcc": 27915.0,
+    "occupied_units": 155743.0,
+    "ratio": 0.17923759013246182
+   },
+   {
+    "fips": 37081,
+    "county": "Guilford, NC",
+    "mcc": 41756.0,
+    "occupied_units": 215807.0,
+    "ratio": 0.1934876996575644
+   },
+   {
+    "fips": 37085,
+    "county": "Harnett, NC",
+    "mcc": 22060.0,
+    "occupied_units": 48639.0,
+    "ratio": 0.45354550874812394
+   },
+   {
+    "fips": 37087,
+    "county": "Haywood, NC",
+    "mcc": null,
+    "occupied_units": 26772.0,
+    "ratio": null
+   },
+   {
+    "fips": 37089,
+    "county": "Henderson, NC",
+    "mcc": 24.0,
+    "occupied_units": 50423.0,
+    "ratio": 0.0004759732661682169
+   },
+   {
+    "fips": 37097,
+    "county": "Iredell, NC",
+    "mcc": 35197.0,
+    "occupied_units": 73913.0,
+    "ratio": 0.47619498599705057
+   },
+   {
+    "fips": 37101,
+    "county": "Johnston, NC",
+    "mcc": 13828.0,
+    "occupied_units": 82293.0,
+    "ratio": 0.16803373312432407
+   },
+   {
+    "fips": 37119,
+    "county": "Mecklenburg, NC",
+    "mcc": 28172.0,
+    "occupied_units": 455494.0,
+    "ratio": 0.06184933281228732
+   },
+   {
+    "fips": 37129,
+    "county": "New Hanover, NC",
+    "mcc": 2544.0,
+    "occupied_units": 102376.0,
+    "ratio": 0.024849574118934126
+   },
+   {
+    "fips": 37135,
+    "county": "Orange, NC",
+    "mcc": 19163.0,
+    "occupied_units": 56456.0,
+    "ratio": 0.3394324783902508
+   },
+   {
+    "fips": 37159,
+    "county": "Rowan, NC",
+    "mcc": 16951.0,
+    "occupied_units": 57762.0,
+    "ratio": 0.29346283023441017
+   },
+   {
+    "fips": 37183,
+    "county": "Wake, NC",
+    "mcc": 46622.0,
+    "occupied_units": 445636.0,
+    "ratio": 0.10461901641698607
+   },
+   {
+    "fips": 37191,
+    "county": "Wayne, NC",
+    "mcc": 18042.0,
+    "occupied_units": 46888.0,
+    "ratio": 0.3847892851049309
+   },
+   {
+    "fips": 48441,
+    "county": "Taylor, TX",
+    "mcc": 18703.0,
+    "occupied_units": 54390.0,
+    "ratio": 0.34386835815407246
+   }
+  ],
+  "outage_windows_excluded": 27,
+  "outage_windows_total": 326,
+  "outage_events_losing_all_counties": 2,
+  "placebo_windows_excluded": 6,
+  "placebo_windows_total": 1012,
+  "candidate_county_years_excluded": 20,
+  "candidate_county_years_total": 605,
+  "candidate_counties_excluded": 15
+ },
+ "n_outage_windows_dq": 299,
+ "n_events_with_outage_dq": 90,
+ "n_placebo_windows_dq": 1006,
+ "n_events_with_placebo_dq": 99,
+ "placebo_rejected_peakfrac_ge_1pct": 837,
+ "item6_intervals": {
+  "n": 877,
+  "counties": 386,
+  "hours": 1336231.0,
+  "by_year": {
+   "2020": 525,
+   "2021": 352
+  }
+ },
+ "secs": 2.8
+}

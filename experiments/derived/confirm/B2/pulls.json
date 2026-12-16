@@ -1,0 +1,55 @@
+{
+ "label": "CONFIRMATORY block B2 (2025 events; final out-of-time confirmation), research/confirmatory-preregistration.md. Frozen development code (confirm.py -> strengthen.py).",
+ "t_utc": "2026-09-30T02:43:39Z",
+ "L_model": {
+  "path": "experiments/derived/confirm/instruments/instrument_L.pkl",
+  "sha256": "64c5e792ab46e7dae626c0b9c004bfccb8c3047e6451e00d7ec5afa651347c13"
+ },
+ "layer": {
+  "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/NFIRS_PDR_Light_Service_2025/FeatureServer/0/query",
+  "frozen_resolution": "experiments/derived/confirm/prep/nfirs-layer-2025.json",
+  "fields_checked": [
+   "AID",
+   "ALARM",
+   "ARRIVAL",
+   "EMS_APP",
+   "EMS_PER",
+   "FDID",
+   "INCIDENT_KEY",
+   "INC_DATE",
+   "INC_TYPE",
+   "LU_CLEAR",
+   "OBJECTID",
+   "OTH_APP",
+   "OTH_PER",
+   "PROP_USE",
+   "STATE",
+   "SUP_APP",
+   "SUP_PER",
+   "Score",
+   "Status",
+   "ZIP5"
+  ],
+  "fields_now": 81,
+  "fields_frozen": 81
+ },
+ "assign_353": {
+  "rows": 113988,
+  "dropped_aid_given": 1190,
+  "kept": 112798,
+  "assigned_point": 111556,
+  "assigned_zip": 708,
+  "unassigned": 534,
+  "point_state_mismatch": 7,
+  "no_alarm": 0,
+  "alarm_date_ne_inc_date": 0
+ },
+ "allinc_2025_counties": 488,
+ "completeness_2025": {
+  "county_queries": 329,
+  "national_queries": 1
+ },
+ "med_queries": 746,
+ "drift_county_queries": 342,
+ "counties": 300
+}

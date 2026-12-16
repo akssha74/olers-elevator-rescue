@@ -1,0 +1,422 @@
+--- scratch/confirm/strengthen.pre-confirm.py	2026-09-30 05:19:37
++++ code/strengthen.py	2026-09-30 05:44:56
+@@ -10,6 +10,9 @@
+ a 2020-2021 outage window is read. 2020-2021 and 2025 enter item 8 through EAGLE-I exposure (and instrument
+ predictions, which are not outcomes) only.
+ 
++Run directly, every step uses the development block. confirm.py reuses the steps for the confirmatory blocks through
++set_block() (years, panel, events, eligibility, output folders); the estimators are unchanged.
++
+ usage: strengthen.py {windows|did|dense|ruh|med|robust|power|summary}
+   windows  exposure-only: item-3 outage/placebo windows, DQ rule, item-6 pull intervals
+   did      item 3 event-study DiD (T, G, L)
+@@ -50,6 +53,29 @@
+ H0 = 26304                     # panel hour index of 2022-01-01 00:00 local
+ NH3 = NHP - H0                 # 2022-2024 local hours
+ T2022 = pd.Timestamp("2022-01-01 00:00")
++# Block configuration. The defaults are the development block; confirm.py calls set_block() to run the same steps on
++# another block of years. T2022 and NH3 are then the block's first local hour and length, H0 its offset in the panel.
++YEARS = (2022, 2023, 2024)
++T_END = pd.Timestamp("2025-01-01 00:00")      # exclusive end of the block's local hours
++P0 = pd.Timestamp("2019-01-01 00:00")         # local hour of panel row 0
++ACS_DIR = os.path.join(SCR, "strengthen")
++MED = os.path.join(XS, "med")
++DRIFT = os.path.join(XS, "drift")
++DRIFT_DIRS = None                             # None: (DRIFT,)
++DRIFT_YEARS = (2019, 2022, 2023, 2024)
++DRIFT_PAIRS = ((2019, 2022), (2022, 2023), (2023, 2024))
++DRIFT_COUNTIES = None                         # None: every county file found
++DRIFT_NOTE = "2020 and 2021 not queried (seal-conservative)"
++WEATHER = (os.path.join(SCR, "weather_daily.parquet"),)
++ROWS353 = (os.path.join(SCR, "nfirs", "rows_353.parquet"),)
++T353 = os.path.join(RAW, "nfirs", "nfirs_353t_{}.jsonl.gz")
++CUT = None                                    # frozen share20 cutpoints; None: computed from the development pool
++STAGING_FREEZE = True                         # item 5 freezes the staging rule (development block only)
++EVENTS = None                                 # callable -> (episodes, events with the block's 'pilot' flag)
++ELIGIBILITY = None                            # callable -> ({(fips, year): (eligible, eligible_v2)}, table)
++BLOCK_KEYS = ("OUT", "XS", "LABEL", "PANEL", "PRED", "NHP", "H0", "NH3", "T2022", "YEARS", "T_END", "P0", "MED",
++              "DRIFT", "DRIFT_DIRS", "DRIFT_YEARS", "DRIFT_PAIRS", "DRIFT_COUNTIES", "DRIFT_NOTE", "WEATHER", "ROWS353",
++              "T353", "CUT", "STAGING_FREEZE", "EVENTS", "ELIGIBILITY")
+ KS = np.arange(-24, 73)
+ SEGS = {"pre": (-24, -7), "lead": (-6, -1), "h0_23": (0, 23), "h24_47": (24, 47), "h48_72": (48, 72)}
+ SEGN = list(SEGS)
+@@ -90,6 +116,23 @@
+         os.replace(NOTES + ".tmp", NOTES)
+ 
+ 
++def set_block(**kw):
++    unknown = set(kw) - set(BLOCK_KEYS)
++    if unknown:
++        raise KeyError(f"not block settings: {sorted(unknown)}")
++    globals().update(kw)
++    os.makedirs(OUT, exist_ok=True)
++    os.makedirs(XS, exist_ok=True)
++
++
++def load_events():
++    return EVENTS() if EVENTS is not None else est.load_events()
++
++
++def eligibility():
++    return ELIGIBILITY() if ELIGIBILITY is not None else est.eligibility()
++
++
+ def ci(a):
+     a = np.asarray(a, float)
+     a = a[np.isfinite(a)]
+@@ -122,13 +165,14 @@
+     out = {}
+     for c in cols:
+         a = t.column(c).to_numpy().reshape(-1, NHP)
+-        out[c] = a if full else np.ascontiguousarray(a[:, H0:])
++        out[c] = a if full else np.ascontiguousarray(a[:, H0:H0 + NH3])
+     return out
+ 
+ 
+ def outcome353(fips):
+-    """NFIRS 353 counts for local hours 2022-01-01 .. 2024-12-31 only (row filter), shape (n_counties, NH3)."""
+-    t = pq.read_table(PANEL, columns=["fips", "hour", "y"], filters=[("hour", ">=", T2022)])
++    """NFIRS 353 counts for the block's local hours only (row filter; development 2022-01-01 .. 2024-12-31),
++    shape (n_counties, NH3)."""
++    t = pq.read_table(PANEL, columns=["fips", "hour", "y"], filters=[("hour", ">=", T2022), ("hour", "<", T_END)])
+     hr = t.column("hour").to_numpy()
+     assert len(hr) == len(fips) * NH3 and pd.Timestamp(hr.min()) == T2022, "outcome row filter failed"
+     f = t.column("fips").to_numpy().reshape(-1, NH3)
+@@ -138,7 +182,7 @@
+ 
+ def acs_occupied():
+     def sf(year):
+-        d = pd.read_csv(os.path.join(XS, f"acsdt5y{year}-b25002.dat"), sep="|", dtype=str)
++        d = pd.read_csv(os.path.join(ACS_DIR, f"acsdt5y{year}-b25002.dat"), sep="|", dtype=str)
+         d = d[d.GEO_ID.str.startswith("0500000US")].copy()
+         d["fips"] = d.GEO_ID.str[-5:].astype(int)
+         return d
+@@ -170,8 +214,8 @@
+ 
+ 
+ def local_index(ts_utc, tz):
+-    """UTC timestamp -> index into the 2022-2024 local-hour arrays (may be negative or >= NH3)."""
+-    return est.hidx(est.to_local(ts_utc, tz).floor("h")) - H0
++    """UTC timestamp -> index into the block's local-hour arrays (may be negative or >= NH3)."""
++    return int((est.to_local(ts_utc, tz).floor("h") - P0) / pd.Timedelta(hours=1)) - H0
+ 
+ 
+ # ----------------------------------------------------------------------------------------------- windows
+@@ -229,15 +273,15 @@
+     fips = panel_fips()
+     cix = {int(f): i for i, f in enumerate(fips)}
+     cty = counties().set_index("fips")
+-    elig, el = est.eligibility()
++    elig, el = eligibility()
+     elig_f = {}
+     for (f, yy), (ok, _) in elig.items():
+         if ok:
+             elig_f.setdefault(yy, set()).add(int(f))
+     dq = dq_table(fips)
+     pool = {f for yy in (2022, 2023, 2024) for f in elig_f.get(yy, ()) if f in cix and dq.dq_pass.get(f, False)}
+-    cut = share20_tiers(cty, pool)
+-    ep, ev = est.load_events()
++    cut = dict(CUT) if CUT is not None else share20_tiers(cty, pool)
++    ep, ev = load_events()
+     pv = ev[ev.pilot]
+     recs = []
+     for e in pv.itertuples():
+@@ -639,7 +683,7 @@
+ 
+ 
+ def event_meta(ids):
+-    ep, ev = est.load_events()
++    ep, ev = load_events()
+     e = ev.set_index("event_id")
+     return {int(i): {"start_utc": str(e.start.get(i)), "states": e.states.get(i), "max_peak": float(e.max_peak.get(i))}
+             for i in ids}
+@@ -689,7 +733,7 @@
+     mu = preds()
+     w = pd.read_parquet(os.path.join(XS, "windows3.parquet"))
+     cty = counties().set_index("fips")
+-    ep, ev = est.load_events()
++    ep, ev = load_events()
+     ws = select3(w)
+     X, S, ok, Y = window_values(ws, y, mu)
+     E = ws[ws.role == "O"].event_id.nunique()
+@@ -1010,14 +1054,14 @@
+ 
+ # ----------------------------------------------------------------------------------------------- item 5
+ def load_353_times(fips):
+-    """2022-2024 353 rows (pilot AID filter, county, local hour) joined to the item-5 time/apparatus pull."""
+-    r = pd.read_parquet(os.path.join(SCR, "nfirs", "rows_353.parquet"),
+-                        filters=[("layer", "in", [2022, 2023, 2024])]).dropna(subset=["fips", "hour"])
+-    r = r[(r.hour >= T2022) & (r.hour <= pd.Timestamp("2024-12-31 23:00"))].copy()
+-    parts = []
+-    for yy in (2022, 2023, 2024):
++    """The block's 353 rows (pilot AID filter, county, local hour) joined to the item-5 time/apparatus pull."""
++    r = pd.concat([pd.read_parquet(p, filters=[("layer", "in", list(YEARS))]) for p in ROWS353],
++                  ignore_index=True).dropna(subset=["fips", "hour"])
++    r = r[(r.hour >= T2022) & (r.hour < T_END)].copy()
++    parts = []
++    for yy in YEARS:
+         import gzip
+-        with gzip.open(os.path.join(RAW, "nfirs", f"nfirs_353t_{yy}.jsonl.gz"), "rt") as fh:
++        with gzip.open(T353.format(yy), "rt") as fh:
+             d = pd.DataFrame([json.loads(line) for line in fh])
+         d["layer"] = yy
+         parts.append(d)
+@@ -1071,7 +1115,7 @@
+     res["count_consistency_with_panel_y"] = {"cells_mismatch": int((C != y).sum()), "total_rows": float(C.sum()),
+                                              "panel_y_total": float(y.sum())}
+     # baseline mean unit-hours per rescue: non-outage hours outside every item-3 outage window
+-    nonout = exposure(("nonout",))["nonout"][:, H0:]
++    nonout = exposure(("nonout",))["nonout"][:, H0:H0 + NH3]
+     inwin = np.zeros_like(nonout)
+     for r in w[w.role == "O"].itertuples():
+         inwin[r.ci, max(0, r.t0 - 24):max(0, min(NH3, r.t0 + 73))] = True
+@@ -1120,16 +1164,45 @@
+         res[tag] = o
+         save(res, "item5_rescue_unit_hours.json")
+     # staging rule, frozen on development data
+-    res["staging_rule"] = staging_rule(ws, y, mu, fips, cut)
++    if STAGING_FREEZE:
++        res["staging_rule"] = staging_rule(ws, y, mu, fips, cut)
+     res["secs"] = round(time.time() - t0_, 1)
+     save(res, "item5_rescue_unit_hours.json")
+ 
+ 
++def staging_perf(O, pred, gi, n_ev, Wb, thr=1.0):
++    """Staging-rule performance of predictions pred at the county onsets O (columns event_id, obs6, B6); gi maps each
++    onset to its event 0..n_ev-1 and Wb holds event-bootstrap weights."""
++    trig = pred >= thr
++    o = {"n_county_onsets": int(len(O)), "n_triggered": int(trig.sum()),
++         "n_events_with_trigger": int(O.event_id[trig].nunique())}
++    for lab, msk in (("triggered", trig), ("not_triggered", ~trig)):
++        ob = np.bincount(gi, weights=O.obs6.values * msk, minlength=n_ev)
++        pr = np.bincount(gi, weights=pred * msk, minlength=n_ev)
++        hit = np.bincount(gi, weights=(O.obs6.values >= 1) * msk, minlength=n_ev)
++        n = np.bincount(gi, weights=msk.astype(float), minlength=n_ev)
++        with np.errstate(divide="ignore", invalid="ignore"):
++            o[lab] = {"n": int(msk.sum()), "observed_0_5h": float(ob.sum()), "predicted_0_5h": float(pr.sum()),
++                      "O_over_E": pk(ob.sum() / pr.sum() if pr.sum() else np.nan, (Wb @ ob) / (Wb @ pr)),
++                      "share_with_ge1_rescue": pk(hit.sum() / n.sum() if n.sum() else np.nan, (Wb @ hit) / (Wb @ n))}
++    ht = np.bincount(gi, weights=(O.obs6.values >= 1) * trig, minlength=n_ev)
++    nt = np.bincount(gi, weights=trig.astype(float), minlength=n_ev)
++    hn = np.bincount(gi, weights=(O.obs6.values >= 1) * ~trig, minlength=n_ev)
++    nn = np.bincount(gi, weights=(~trig).astype(float), minlength=n_ev)
++    with np.errstate(divide="ignore", invalid="ignore"):
++        o["share_difference_triggered_minus_not"] = pk(ht.sum() / max(nt.sum(), 1) - hn.sum() / max(nn.sum(), 1),
++                                                       (Wb @ ht) / (Wb @ nt) - (Wb @ hn) / (Wb @ nn))
++    ob_all = O.obs6.values
++    o["sensitivity_share_of_observed_0_5h_rescues_in_triggered"] = float(ob_all[trig].sum() / ob_all.sum())
++    o["triggered_by_baseline_alone"] = int((O.B6.values >= thr).sum())
++    return o
++
++
+ def staging_rule(ws, y, mu, fips, cut):
+     """Freeze E6 = B6_c + OUT0/1e5 x r_cell (trigger E6 >= 1) on development data; report development performance."""
+     import hashlib
+     w3 = pd.read_parquet(os.path.join(XS, "windows3.parquet"))
+-    nonout = exposure(("nonout",))["nonout"][:, H0:]
++    nonout = exposure(("nonout",))["nonout"][:, H0:H0 + NH3]
+     inwin = np.zeros_like(nonout)
+     for r in w3[w3.role == "O"].itertuples():
+         inwin[r.ci, max(0, r.t0 - 24):max(0, min(NH3, r.t0 + 73))] = True
+@@ -1190,29 +1263,7 @@
+     Wb = boot_weights(len(ev_u), SEED + 501)
+ 
+     def perf(pred, thr=1.0):
+-        trig = pred >= thr
+-        o = {"n_county_onsets": int(len(O)), "n_triggered": int(trig.sum()),
+-             "n_events_with_trigger": int(O.event_id[trig].nunique())}
+-        for lab, msk in (("triggered", trig), ("not_triggered", ~trig)):
+-            ob = np.bincount(gi, weights=O.obs6.values * msk, minlength=len(ev_u))
+-            pr = np.bincount(gi, weights=pred * msk, minlength=len(ev_u))
+-            hit = np.bincount(gi, weights=(O.obs6.values >= 1) * msk, minlength=len(ev_u))
+-            n = np.bincount(gi, weights=msk.astype(float), minlength=len(ev_u))
+-            with np.errstate(divide="ignore", invalid="ignore"):
+-                o[lab] = {"n": int(msk.sum()), "observed_0_5h": float(ob.sum()), "predicted_0_5h": float(pr.sum()),
+-                          "O_over_E": pk(ob.sum() / pr.sum() if pr.sum() else np.nan, (Wb @ ob) / (Wb @ pr)),
+-                          "share_with_ge1_rescue": pk(hit.sum() / n.sum() if n.sum() else np.nan, (Wb @ hit) / (Wb @ n))}
+-        ht = np.bincount(gi, weights=(O.obs6.values >= 1) * trig, minlength=len(ev_u))
+-        nt = np.bincount(gi, weights=trig.astype(float), minlength=len(ev_u))
+-        hn = np.bincount(gi, weights=(O.obs6.values >= 1) * ~trig, minlength=len(ev_u))
+-        nn = np.bincount(gi, weights=(~trig).astype(float), minlength=len(ev_u))
+-        with np.errstate(divide="ignore", invalid="ignore"):
+-            o["share_difference_triggered_minus_not"] = pk(ht.sum() / max(nt.sum(), 1) - hn.sum() / max(nn.sum(), 1),
+-                                                           (Wb @ ht) / (Wb @ nt) - (Wb @ hn) / (Wb @ nn))
+-        ob_all = O.obs6.values
+-        o["sensitivity_share_of_observed_0_5h_rescues_in_triggered"] = float(ob_all[trig].sum() / ob_all.sum())
+-        o["triggered_by_baseline_alone"] = int((O.B6.values >= thr).sum())
+-        return o
++        return staging_perf(O, pred, gi, len(ev_u), Wb, thr)
+     frozen = {"rule": "At a county's recorded EAGLE-I outage onset (first hour at or above the pilot episode threshold, "
+                       "local clock), predict E6 = B6_c + OUT0 / 100,000 x r_cell; stage an additional rescue-capable unit "
+                       "if E6 >= 1. Secondary (excess-only) rule: OUT0 / 100,000 x r_cell >= 1.",
+@@ -1272,8 +1323,6 @@
+ 
+ 
+ # ----------------------------------------------------------------------------------------------- item 6
+-MED = os.path.join(XS, "med")
+-DRIFT = os.path.join(XS, "drift")
+ MED_CODES = {"321": ["321"], "311": ["311"], "321_311": ["321", "311"]}
+ MED_INSTR = ["Gm", "Tm"]
+ 
+@@ -1399,8 +1448,8 @@
+ 
+ 
+ def weather_arrays(fips):
+-    w = pd.read_parquet(os.path.join(SCR, "weather_daily.parquet"))
+-    w = w[(w.date >= T2022) & (w.date <= pd.Timestamp("2024-12-31"))]
++    w = pd.concat([pd.read_parquet(p) for p in WEATHER], ignore_index=True)
++    w = w[(w.date >= T2022) & (w.date < T_END)]
+     cix = {int(f): i for i, f in enumerate(fips)}
+     arr = np.full((len(fips), NH3 // 24, 4), np.nan)
+     w = w[w.fips.isin(cix)]
+@@ -1411,18 +1460,22 @@
+     sys.path.insert(0, os.path.join(SCR, "pylib"))
+     import holidays
+     hol = set()
+-    for yy in (2022, 2023, 2024):
++    for yy in YEARS:
+         hol |= set(pd.Timestamp(x) for x in holidays.US(years=yy).keys())
+     days = pd.date_range(T2022, periods=NH3 // 24, freq="D")
+     return arr, np.array([dd in hol for dd in days])
+ 
+ 
+ def drift_tables():
++    dirs = DRIFT_DIRS or (DRIFT,)
++
++    def find(name):
++        return next((os.path.join(d, name) for d in dirs if os.path.exists(os.path.join(d, name))), None)
+     out = {}
+     nat = {}
+-    for yy in (2019, 2022, 2023, 2024):
+-        pm, pa = os.path.join(DRIFT, f"state_med_{yy}.json"), os.path.join(DRIFT, f"state_all_{yy}.json")
+-        if not (os.path.exists(pm) and os.path.exists(pa)):
++    for yy in DRIFT_YEARS:
++        pm, pa = find(f"state_med_{yy}.json"), find(f"state_all_{yy}.json")
++        if not (pm and pa):
+             continue
+         m = pd.DataFrame(json.load(open(pm)))
+         a = pd.DataFrame(json.load(open(pa)))
+@@ -1432,23 +1485,27 @@
+                    "share_321_of_all": float(piv["321"].sum() / a.n.sum()), "share_311_of_all": float(piv["311"].sum() / a.n.sum()),
+                    "ratio_311_to_321": float(piv["311"].sum() / piv["321"].sum()), "states_reporting_321": int((piv["321"] > 0).sum())}
+         out[yy] = piv
+-    res = {"national_by_year": nat, "years": sorted(out), "note": "2020 and 2021 not queried (seal-conservative)"}
+-    if 2022 in out and 2024 in out:
++    res = {"national_by_year": nat, "years": sorted(out), "note": DRIFT_NOTE}
++    if YEARS[0] in out and YEARS[-1] in out:
+         s = pd.concat({yy: out[yy]["321"] / out[yy]["all"] for yy in out}, axis=1)
+         res["state_share_321_by_year"] = {st: {int(k): float(v) for k, v in r.items() if np.isfinite(v)} for st, r in s.iterrows()}
+-    cy = []
+-    for fn in os.listdir(DRIFT):
+-        if fn.startswith("county_"):
+-            _, f, yy = fn[:-5].split("_")
+-            rows = json.load(open(os.path.join(DRIFT, fn)))
+-            d = {r["INC_TYPE"]: r["n"] for r in rows}
+-            cy.append({"fips": int(f), "year": int(yy), "n_321": d.get("321", 0), "n_311": d.get("311", 0)})
++    cy, seen = [], set()
++    for dd in dirs:
++        for fn in os.listdir(dd):
++            if fn.startswith("county_"):
++                _, f, yy = fn[:-5].split("_")
++                if (f, yy) in seen or (DRIFT_COUNTIES is not None and int(f) not in DRIFT_COUNTIES):
++                    continue
++                seen.add((f, yy))
++                rows = json.load(open(os.path.join(dd, fn)))
++                d = {r["INC_TYPE"]: r["n"] for r in rows}
++                cy.append({"fips": int(f), "year": int(yy), "n_321": d.get("321", 0), "n_311": d.get("311", 0)})
+     if cy:
+         cy = pd.DataFrame(cy)
+         p = cy.pivot_table(index="fips", columns="year", values="n_321").fillna(0)
+         q = cy.pivot_table(index="fips", columns="year", values="n_311").fillna(0)
+         cmp_ = {}
+-        for a_, b_ in ((2019, 2022), (2022, 2023), (2023, 2024)):
++        for a_, b_ in DRIFT_PAIRS:
+             if a_ in p and b_ in p:
+                 both = (p[a_] > 0) & (p[b_] > 0)
+                 lc = np.log(p.loc[both, b_] / p.loc[both, a_])
+@@ -1465,6 +1522,30 @@
+                                                   "counties_reporting_321": int((p[yy] > 0).sum()), "counties": int(len(p))}
+                                         for yy in p.columns}
+     return res
++
++
++def med_windows(ws, Y, nonout, wx, hol):
++    """Item-6 windows with >= 1 common row in k >= -6 (events keeping an outage window) and their excess and scale
++    matrices under Gm and Tm for the county x local-hour counts Y. Returns (windows, X, S, diagnostics)."""
++    cf, info = counterfactuals_med(ws, Y, nonout, wx, hol)
++    Yw0 = wmat(Y, ws.ci.values, ws.t0.values)
++    ok0 = np.isfinite(Yw0) & np.all([np.isfinite(v) for v in cf.values()], 0)
++    keep = ok0[:, KS >= -6].sum(1) > 0
++    wsc = ws[keep].reset_index(drop=True)
++    wsc = wsc[wsc.event_id.isin(wsc[wsc.role == "O"].event_id)].reset_index(drop=True)
++    sel = np.where(keep)[0][ws[keep].event_id.isin(wsc.event_id).values]
++    Yw, ok = Yw0[sel], ok0[sel]
++    X = {k: np.where(ok, Yw - cf[k][sel], np.nan) for k in MED_INSTR}
++    S = {k: np.where(ok, cf[k][sel], np.nan) for k in MED_INSTR}
++    isO = wsc.role.values == "O"
++    blk = {"counterfactual_info": info, "windows_kept_with_rows": {"outage": int(isO.sum()), "placebo": int((~isO).sum())},
++           "windows_dropped_no_rows": {"outage": int(((ws.role == "O").values & ~keep).sum()),
++                                       "placebo": int(((ws.role == "P").values & ~keep).sum())},
++           "n_events": int(wsc[isO].event_id.nunique()),
++           "n_rows_common_outage": int(ok[isO].sum()), "n_rows_common_placebo": int(ok[~isO].sum()),
++           "observed_outage_-6_72": float(np.nansum(np.where(ok, Yw, 0)[isO][:, KS >= -6])),
++           "counterfactual_mean_ratio_Tm_over_Gm_outage": float(np.nansum(S["Tm"][isO]) / np.nansum(S["Gm"][isO]))}
++    return wsc, X, S, blk
+ 
+ 
+ def item6():
+@@ -1474,7 +1555,7 @@
+     A, cover, lm = load_med(fips)
+     res = {"step": "item6_medical_co_outcome", "instruments": MED_INSTR, "pull_check": lm}
+     save(res, "item6_medical.json")
+-    nonout = exposure(("nonout",))["nonout"][:, H0:] & cover
++    nonout = exposure(("nonout",))["nonout"][:, H0:H0 + NH3] & cover
+     wx, hol = weather_arrays(fips)
+     w = pd.read_parquet(os.path.join(XS, "windows3.parquet"))
+     ws = select3(w)
+@@ -1484,24 +1565,7 @@
+     arrays = {}
+     for code, parts in MED_CODES.items():
+         Y = sum(A[c] for c in parts)
+-        cf, info = counterfactuals_med(ws, Y, nonout, wx, hol)
+-        Yw0 = wmat(Y, ws.ci.values, ws.t0.values)
+-        ok0 = np.isfinite(Yw0) & np.all([np.isfinite(v) for v in cf.values()], 0)
+-        keep = ok0[:, KS >= -6].sum(1) > 0
+-        wsc = ws[keep].reset_index(drop=True)
+-        wsc = wsc[wsc.event_id.isin(wsc[wsc.role == "O"].event_id)].reset_index(drop=True)
+-        sel = np.where(keep)[0][ws[keep].event_id.isin(wsc.event_id).values]
+-        Yw, ok = Yw0[sel], ok0[sel]
+-        X = {k: np.where(ok, Yw - cf[k][sel], np.nan) for k in MED_INSTR}
+-        S = {k: np.where(ok, cf[k][sel], np.nan) for k in MED_INSTR}
+-        isO = wsc.role.values == "O"
+-        blk = {"counterfactual_info": info, "windows_kept_with_rows": {"outage": int(isO.sum()), "placebo": int((~isO).sum())},
+-               "windows_dropped_no_rows": {"outage": int(((ws.role == "O").values & ~keep).sum()),
+-                                           "placebo": int(((ws.role == "P").values & ~keep).sum())},
+-               "n_events": int(wsc[isO].event_id.nunique()),
+-               "n_rows_common_outage": int(ok[isO].sum()), "n_rows_common_placebo": int(ok[~isO].sum()),
+-               "observed_outage_-6_72": float(np.nansum(np.where(ok, Yw, 0)[isO][:, KS >= -6])),
+-               "counterfactual_mean_ratio_Tm_over_Gm_outage": float(np.nansum(S["Tm"][isO]) / np.nansum(S["Gm"][isO]))}
++        wsc, X, S, blk = med_windows(ws, Y, nonout, wx, hol)
+         ws_all, ws = ws, wsc
+         W = boot_weights(ws[ws.role == "O"].event_id.nunique(), SEED + 600)
+         for mode in ESTIMATORS:
+@@ -1514,8 +1578,8 @@
+             if mode in ("event_rho", "eb_rho"):
+                 b["kappa"] = {SEGN[s]: {nm: float(f["kappa"][s, m]) for m, nm in enumerate(MED_INSTR)} for s in range(len(SEGN))}
+                 for stag, col, labels in (("share20_tertile", "tier", TIERS[:3]), ("onset_band", "band", BANDS),
+-                                          ("event_year", "year", ["2022", "2023", "2024"])):
+-                    st = ws[col].astype(int).values - (2022 if col == "year" else 0)
++                                          ("event_year", "year", [str(yy) for yy in YEARS])):
++                    st = ws[col].astype(int).values - (YEARS[0] if col == "year" else 0)
+                     fq = did_fit(ws, X, S, W, strata=st, nq=len(labels), mode=mode)
+                     b[stag] = {lab: did_report(fq, MED_INSTR, q) for q, lab in enumerate(labels)}
+             blk[mode] = b
+@@ -1538,7 +1602,7 @@
+     res["drift"] = drift_tables()
+     res["baseline_mean_hourly_by_year_outage_and_placebo_counties"] = {
+         c: {str(yy): float(np.nanmean(np.where(nonout, A[c], np.nan)[:, (pd.date_range(T2022, periods=NH3, freq="h").year == yy)]))
+-            for yy in (2022, 2023, 2024)} for c in ("321", "311")}
++            for yy in YEARS} for c in ("321", "311")}
+     res["secs"] = round(time.time() - t0_, 1)
+     save(res, "item6_medical.json")
+ 

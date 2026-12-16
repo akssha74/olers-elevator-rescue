@@ -1,0 +1,53 @@
+{
+  "what": "OpenTimestamps stamp of experiments/derived/confirm/freeze-manifest.txt before either confirmation block was unsealed",
+  "manifest_sha256": "7f766e8ff3a6d2b62a05c3dd9fae92140ccc383ffd5cb7063280f1f867907142",
+  "proof_file": "experiments/derived/confirm/freeze-manifest.txt.ots",
+  "stamped_utc": "2026-09-30T02:17:58Z",
+  "client": "opentimestamps-client v0.7.2",
+  "calendars": [
+    "a.pool.opentimestamps.org",
+    "b.pool.opentimestamps.org",
+    "a.pool.eternitywall.com",
+    "ots.btc.catallaxy.com"
+  ],
+  "status": "complete: Bitcoin block header attestations (ots upgrade 2026-09-30); calendar pending attestations also retained in the proof",
+  "data_sent": "the 32-byte SHA-256 digest only (no file content)",
+  "upgraded_utc": "2026-09-30T10:08:21Z",
+  "bitcoin_attestations": [
+    {
+      "height": 969240,
+      "block_hash": "0000000000000000000218b9da8aeb3ee86e22f16ee783a68bcd15df40bbf1c5",
+      "block_time_utc": "2026-09-30T02:35:33Z",
+      "merkle_root": "33456e83db466c1f7b15f7b54314142dc3b431cf9e0310786b5def5267408b20",
+      "merkle_root_in_proof": true
+    },
+    {
+      "height": 969242,
+      "block_hash": "000000000000000000014e77d24ec004cae8ad78ff547a2a852f8873fda5a77e",
+      "block_time_utc": "2026-09-30T02:40:57Z",
+      "merkle_root": "53bf6713026d197ae7852beb238f2c427d77049c30ce4ecf33550668ab888055",
+      "merkle_root_in_proof": true
+    },
+    {
+      "height": 969244,
+      "block_hash": "0000000000000000000105c6a4a635f3f75e932a855a5f07eb00b0fa2400b8dc",
+      "block_time_utc": "2026-09-30T03:00:43Z",
+      "merkle_root": "54052b87c416d8067de2f09eb509cf47404b07726675014e5714ed4f537a7ceb",
+      "merkle_root_in_proof": true
+    },
+    {
+      "height": 969251,
+      "block_hash": "000000000000000000018ccb26be10fcbb0ef605cc3962eb9ac1828bb8bd6003",
+      "block_time_utc": "2026-09-30T03:54:10Z",
+      "merkle_root": "551333b56c893496528cf3db8e0358bc746b6b497be6d5a5ea5652eddc88e5b1",
+      "merkle_root_in_proof": true
+    }
+  ],
+  "verification": "Merkle roots in the proof (ots info) equal those of the attested blocks, whose headers were read from https://blockstream.info/api (no local Bitcoin node). The earliest attested block time is the trustless upper bound on when the manifest existed; the calendar submission time (stamped_utc) rests on the calendar operators and the local clock.",
+  "calendars_in_proof": [
+    "alice.btc.calendar.opentimestamps.org",
+    "bob.btc.calendar.opentimestamps.org",
+    "btc.calendar.catallaxy.com",
+    "finney.calendar.eternitywall.com"
+  ]
+}

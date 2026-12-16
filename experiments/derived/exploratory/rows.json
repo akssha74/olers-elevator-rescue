@@ -1,0 +1,20 @@
+{
+ "label": "EXPLORATORY. Development data only (2022-2024 pilot events; 2020-2021 and 2025 exposure-only in X7). Informs the confirmatory preregistration; not confirmatory evidence.",
+ "step": "rows",
+ "n_rows_total": 40480,
+ "n_rows_ok": 37148,
+ "n_rows_ok6": 37148,
+ "n_events_ok": 150,
+ "n_counties_ok": 283,
+ "n_windows": 564,
+ "years_of_rows_note": "rows are the 2022-2024 pilot analysis windows only",
+ "onset3_recompute_max_abs_diff": 0.0,
+ "onset3_recompute_max_rel_diff": 0.0,
+ "band_split_sums_to_onset3_max_abs_diff": 0.0,
+ "E1_G_beta_on_reproduced": 0.013298953080400903,
+ "E1_G_beta_on_pilot": 0.013298953080401198,
+ "E1_G_reproduced": true,
+ "uc_missing_rows_ok": 0,
+ "outcome_access": "y read only at these pilot analysis-window rows (full column loaded once, indexed, discarded)",
+ "secs": 8.1
+}

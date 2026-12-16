@@ -1,0 +1,223 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_a12",
+ "method": "Amendment A1.2: the 2024 L (and G, T) predictions rebuilt from raw inputs through the exact B2 code path     (build_b2_panel: exposure panel, 353 rows -> T, daily all-incident counts -> lagged features, Open-Meteo weather,     calendar, saved L model and frozen G coefficients) must equal the frozen 2024 predictions (predictions.parquet)     to <= 1e-6 relative error with an identical finite pattern, for every B2 county in the development panel, local     hours [a, b): a is 12 weeks after the B2 panel start (T lags warm), b is 72 h before the development panel's     end-of-data edge (see prep_shadow). The other 2024 hours are reported.",
+ "L_model": {
+  "path": "experiments/derived/confirm/instruments/instrument_L.pkl",
+  "sha256": "64c5e792ab46e7dae626c0b9c004bfccb8c3047e6451e00d7ec5afa651347c13"
+ },
+ "G_coefficients": {
+  "path": "experiments/derived/confirm/instruments/instrument_G.npz",
+  "sha256": "e682c81f6fa38a212daab591aeee9f7259a7976515a76dd9c3a303c8c6172a1c"
+ },
+ "window_local_hours": [
+  "2024-09-01",
+  "2024-12-28"
+ ],
+ "b2_counties": 539,
+ "counties_compared": 505,
+ "counties_with_L_training_mean": 488,
+ "panel_build": {
+  "panel": "experiments/scratch/confirm/a1_2/panel.parquet",
+  "predictions": "experiments/scratch/confirm/a1_2/predictions.parquet",
+  "counties": 539,
+  "hours_per_county": 13896,
+  "y_total_2025": 0.0,
+  "finite_share_2025": {
+   "muT": 0.9833559949509069,
+   "muG": 0.9053803339517625,
+   "muL": 0.9053803339517625
+  },
+  "all_three_finite_share_2025": 0.889782151964148,
+  "secs": 15.7
+ },
+ "check_window": {
+  "muL": {
+   "rows": 1430160,
+   "rows_finite_frozen": 1382016,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0
+  },
+  "muG": {
+   "rows": 1430160,
+   "rows_finite_frozen": 1382016,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 1.1916241215992329e-07,
+   "share_bitwise_equal": 0.9983560248217097
+  },
+  "muT": {
+   "rows": 1430160,
+   "rows_finite_frozen": 1400959,
+   "finite_pattern_mismatches": 0,
+   "max_relative_difference": 0.0,
+   "share_bitwise_equal": 1.0
+  }
+ },
+ "by_month_2024_informative": {
+  "2024-06": {
+   "muL": {
+    "rows": 363600,
+    "rows_finite_frozen": 351360,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 4.022117402855881,
+    "share_bitwise_equal": 0.45666268214936245
+   },
+   "muG": {
+    "rows": 363600,
+    "rows_finite_frozen": 351360,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1919216791334009e-07,
+    "share_bitwise_equal": 0.9983350409836066
+   },
+   "muT": {
+    "rows": 363600,
+    "rows_finite_frozen": 355987,
+    "finite_pattern_mismatches": 192326,
+    "max_relative_difference": 3.0,
+    "share_bitwise_equal": 0.9590983801883161
+   }
+  },
+  "2024-07": {
+   "muL": {
+    "rows": 375720,
+    "rows_finite_frozen": 363072,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 3.843300884210139,
+    "share_bitwise_equal": 0.9126371628767848
+   },
+   "muG": {
+    "rows": 375720,
+    "rows_finite_frozen": 363072,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1916610409556938e-07,
+    "share_bitwise_equal": 0.9982978582760444
+   },
+   "muT": {
+    "rows": 375720,
+    "rows_finite_frozen": 365628,
+    "finite_pattern_mismatches": 31951,
+    "max_relative_difference": 7.0,
+    "share_bitwise_equal": 0.996065056926309
+   }
+  },
+  "2024-08": {
+   "muL": {
+    "rows": 375720,
+    "rows_finite_frozen": 363072,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 3.020597666829393,
+    "share_bitwise_equal": 0.9824332363828662
+   },
+   "muG": {
+    "rows": 375720,
+    "rows_finite_frozen": 363072,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.191896392693792e-07,
+    "share_bitwise_equal": 0.9982179843116517
+   },
+   "muT": {
+    "rows": 375720,
+    "rows_finite_frozen": 362684,
+    "finite_pattern_mismatches": 5857,
+    "max_relative_difference": 3.999999925494195,
+    "share_bitwise_equal": 0.9970826198690121
+   }
+  },
+  "2024-09": {
+   "muL": {
+    "rows": 363600,
+    "rows_finite_frozen": 351360,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0
+   },
+   "muG": {
+    "rows": 363600,
+    "rows_finite_frozen": 351360,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1872215077701753e-07,
+    "share_bitwise_equal": 0.9983122723132969
+   },
+   "muT": {
+    "rows": 363600,
+    "rows_finite_frozen": 352070,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0
+   }
+  },
+  "2024-10": {
+   "muL": {
+    "rows": 375720,
+    "rows_finite_frozen": 363072,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0
+   },
+   "muG": {
+    "rows": 375720,
+    "rows_finite_frozen": 363072,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.190600920075724e-07,
+    "share_bitwise_equal": 0.998435572007756
+   },
+   "muT": {
+    "rows": 375720,
+    "rows_finite_frozen": 367530,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0
+   }
+  },
+  "2024-11": {
+   "muL": {
+    "rows": 363600,
+    "rows_finite_frozen": 351360,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0
+   },
+   "muG": {
+    "rows": 363600,
+    "rows_finite_frozen": 351360,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1883251804789552e-07,
+    "share_bitwise_equal": 0.9983378870673952
+   },
+   "muT": {
+    "rows": 363600,
+    "rows_finite_frozen": 358663,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0
+   }
+  },
+  "2024-12": {
+   "muL": {
+    "rows": 375720,
+    "rows_finite_frozen": 363072,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0
+   },
+   "muG": {
+    "rows": 375720,
+    "rows_finite_frozen": 363072,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1916241215992329e-07,
+    "share_bitwise_equal": 0.9983226467477525
+   },
+   "muT": {
+    "rows": 375720,
+    "rows_finite_frozen": 370546,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0
+   }
+  }
+ },
+ "criterion": "muL, muG and muT: identical finite pattern and max relative difference <= 1e-6 in the window",
+ "pass": true,
+ "secs": 18.8
+}

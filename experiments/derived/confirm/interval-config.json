@@ -1,0 +1,115 @@
+{
+ "label": "Interval used by each block's decision rule, decided from a1_8-calibration.json before unsealing (Amendment A2.1: block-matched calibration arm)",
+ "source": "experiments/derived/confirm/a1_8-calibration.json",
+ "source_sha256": "f03bce1ffec0f8f9ab8fdfaecd92707ca1628fe3fb7540a816a71af25a1f8e7a",
+ "rule": "Amendment A2.1: each block's A1.8 switch rule reads the calibration arm matching its relation to L's training rows - B1 and pooled the main (in-sample) arm, B2 the validation-hours (out-of-sample) arm. A block uses BCa if that arm's percentile false-positive rate exceeds 10% at any of its sizes; coverage below 0.90 of the interval used is disclosed (A2.3).",
+ "interval_by_block": {
+  "B1": "bca",
+  "B2": "percentile",
+  "pooled": "bca"
+ },
+ "coverage_disclosure": {
+  "B1": true,
+  "B2": false,
+  "pooled": true
+ },
+ "decisions": {
+  "B1": {
+   "arm": "main",
+   "sizes": [
+    90
+   ],
+   "false_positive_rate_percentile": {
+    "90": 0.1205
+   },
+   "false_positive_rate_bca": {
+    "90": 0.1245
+   },
+   "switch_to_bca": true,
+   "interval": "bca",
+   "false_positive_rate_used_interval": {
+    "90": 0.1245
+   },
+   "coverage_used_interval": {
+    "90": 0.8965
+   },
+   "power_lower_gt_0_used_interval": {
+    "90": 0.99
+   },
+   "null_mean_estimate": {
+    "90": 0.18902493627259276
+   },
+   "coverage_below_0.90_disclose": true
+  },
+  "B2": {
+   "arm": "sensitivity_validation_hours",
+   "sizes": [
+    46,
+    47
+   ],
+   "false_positive_rate_percentile": {
+    "46": 0.096,
+    "47": 0.092
+   },
+   "false_positive_rate_bca": {
+    "46": 0.119,
+    "47": 0.108
+   },
+   "switch_to_bca": false,
+   "interval": "percentile",
+   "false_positive_rate_used_interval": {
+    "46": 0.096,
+    "47": 0.092
+   },
+   "coverage_used_interval": {
+    "46": 0.904,
+    "47": 0.922
+   },
+   "power_lower_gt_0_used_interval": {
+    "46": 0.934,
+    "47": 0.952
+   },
+   "null_mean_estimate": {
+    "46": -0.0034839336033179345,
+    "47": 0.02765979914839868
+   },
+   "coverage_below_0.90_disclose": false
+  },
+  "pooled": {
+   "arm": "main",
+   "sizes": [
+    136,
+    137
+   ],
+   "false_positive_rate_percentile": {
+    "136": 0.1205,
+    "137": 0.1165
+   },
+   "false_positive_rate_bca": {
+    "136": 0.116,
+    "137": 0.1135
+   },
+   "switch_to_bca": true,
+   "interval": "bca",
+   "false_positive_rate_used_interval": {
+    "136": 0.116,
+    "137": 0.1135
+   },
+   "coverage_used_interval": {
+    "136": 0.8925,
+    "137": 0.8945
+   },
+   "power_lower_gt_0_used_interval": {
+    "136": 0.9995,
+    "137": 0.9985
+   },
+   "null_mean_estimate": {
+    "136": 0.18305512903150467,
+    "137": 0.18725173837488696
+   },
+   "coverage_below_0.90_disclose": true
+  }
+ },
+ "superseded": "A1.8 decisions stored in a1_8-calibration.json['switch_rule'] (main arm for every block)",
+ "decided_utc": "2026-09-30T02:13:48Z"
+}

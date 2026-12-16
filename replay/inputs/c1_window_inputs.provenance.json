@@ -1,0 +1,34 @@
+{
+ "derive_script_sha256": "e65e63dad71f9e89201e5439c35ff8d239fc7955c88f8438a0ef9e6099773f8e",
+ "hours_per_window": 97,
+ "notes": [
+  "y counts every assigned type-353 row (AID-filtered upstream) per county and local hour; hours without rows are 0. muL is the float32 prediction written as its float64 value (repr); empty = not finite.",
+  "Row counts: 284 windows x 97 hours; 284 windows x 4 shifted hours."
+ ],
+ "outputs": {
+  "c1_window_hours_2019.csv": {
+   "rows": 27548,
+   "sha256": "1282863fb11a1ace5fb8bd0733951e3e0530d7daec835700ac22a45114b3071f"
+  },
+  "c1_window_shift7d_2019.csv": {
+   "rows": 1136,
+   "sha256": "4c0976c5fe32aae8af0191470de8ffb676b622695cbecd878b0dadf62efe9100"
+  }
+ },
+ "shift_hours": -168,
+ "software": {
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "pyarrow": "21.0.0",
+  "python": "3.12.13"
+ },
+ "sources_sha256": {
+  "experiments/derived/confirm-v2/C1/predictions-2019-index.json": "8e00ffc5423c88f4f503aaa056baa2320e2b9adae6cf31580fb01c9d55297897",
+  "experiments/derived/confirm-v2/C1/windows.csv": "a9955f0887973192782b0596a8704f1ae1e19b8e445a87e461e0abb12191959d",
+  "experiments/scratch/confirm-v2/C1/panel_2019/exposure.parquet": "31bd0462c7f6e32a38daa5d567edaaf8c5c13a569ac1063ddd38a529f641d5fa",
+  "experiments/scratch/confirm-v2/C1/panel_2019/predictions.parquet": "dfd065d16f38a9fbd9d9fca53e738d3cc81dd2c9da42ccd67d10128334c55716",
+  "experiments/scratch/nfirs/rows_353.parquet": "062f867a06727c3080052deb03218f6a8ca7c488d20833c522fe5500c3bf0e9b"
+ },
+ "what": "Compact C1 replay inputs extracted from unshipped 2019 panel files; see derive_c1_window_hours.py",
+ "windows": 284
+}

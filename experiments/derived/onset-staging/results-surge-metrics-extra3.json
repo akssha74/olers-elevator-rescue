@@ -1,0 +1,117 @@
+{
+  "label": "POST HOC, EXPLORATORY: development block only (2022-2024); research/onset-staging-model-plan.md Amendment 7 (added after twelve metrics' results were seen)",
+  "target": "NFIRS 353 rescues in the county in local hours 0 to 5 after the recorded onset",
+  "check": "every forecast's mean Poisson deviance equals results-surge-learn.json (rel_tol 1e-9)",
+  "primary_train_2022_2023_test_2024": {
+    "n_onsets": 201,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 2.083180558319107,
+        "coverage_90": 0.9104477611940298
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.4676884973282571,
+        "coverage_90": 0.9253731343283582
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.4656295071142993,
+        "coverage_90": 0.9303482587064676
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 1.5202678439725723,
+        "coverage_90": 0.9353233830845771
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 2.1456182004579736,
+        "coverage_90": 0.8955223880597015
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 1.5347748309607132,
+        "coverage_90": 0.945273631840796
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.5162221674348904,
+        "coverage_90": 0.945273631840796
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 1.5065583494333352,
+        "coverage_90": 0.9353233830845771
+      }
+    }
+  },
+  "secondary_train_2022_test_2023": {
+    "n_onsets": 187,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 1.395486411827081,
+        "coverage_90": 0.93048128342246
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.097333367805111,
+        "coverage_90": 0.9251336898395722
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.0670520108833699,
+        "coverage_90": 0.946524064171123
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 0.9672444065494332,
+        "coverage_90": 0.9572192513368984
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 1.794119857223224,
+        "coverage_90": 0.893048128342246
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 0.9976203122865496,
+        "coverage_90": 0.9572192513368984
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.0828348240967505,
+        "coverage_90": 0.9358288770053476
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 0.9934020516085544,
+        "coverage_90": 0.9518716577540107
+      }
+    }
+  },
+  "secondary_leave_one_year_out": {
+    "n_onsets": 508,
+    "metrics": {
+      "P0_customers_out": {
+        "mean_poisson_deviance": 1.7435557300200315,
+        "coverage_90": 0.9114173228346457
+      },
+      "P1_county_mean_x_surge": {
+        "mean_poisson_deviance": 1.2911033846636182,
+        "coverage_90": 0.9232283464566929
+      },
+      "P2_L_x_surge": {
+        "mean_poisson_deviance": 1.3014209698417893,
+        "coverage_90": 0.9350393700787402
+      },
+      "P3_poisson_regression": {
+        "mean_poisson_deviance": 1.268138347363086,
+        "coverage_90": 0.937007874015748
+      },
+      "P4_gradient_boosting_poisson": {
+        "mean_poisson_deviance": 1.7483930574856936,
+        "coverage_90": 0.905511811023622
+      },
+      "Q1_poisson_regression": {
+        "mean_poisson_deviance": 1.3145830232240818,
+        "coverage_90": 0.9409448818897638
+      },
+      "Q2_gradient_boosting": {
+        "mean_poisson_deviance": 1.3432568528746367,
+        "coverage_90": 0.9350393700787402
+      },
+      "Q3_random_forest": {
+        "mean_poisson_deviance": 1.2976647265056422,
+        "coverage_90": 0.9350393700787402
+      }
+    }
+  },
+  "runtime_secs": 57.2
+}

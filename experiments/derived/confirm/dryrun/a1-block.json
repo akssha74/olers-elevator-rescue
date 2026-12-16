@@ -1,0 +1,145 @@
+{
+ "label": "DRY RUN of the confirmation runner on the development block (2022-2024 pilot events); must reproduce derived/strengthen exactly. Development data; not confirmatory evidence.",
+ "block": "DEV",
+ "interval_method": "percentile",
+ "coverage_below_0.90_disclosed": null,
+ "calibration_A2_3": null,
+ "seeds": {
+  "353": 20261229,
+  "321": 20261529,
+  "hazard": 20261232
+ },
+ "primary_event_rho_L_per_100k_customers_out": {
+  "est": 2.8075282266469177,
+  "ci95_percentile": [
+   2.2040990471524284,
+   3.6009185874043874
+  ],
+  "ci95_bca": [
+   2.1524401833387348,
+   3.5538399030681185
+  ],
+  "bca_z0": -0.03384594262165133,
+  "bca_acceleration": -0.01752718287015369,
+  "p_two_sided_percentile_inversion": 0.0009995002498750624,
+  "p_two_sided_bca_inversion": 0.00230959688864589,
+  "interval_method": "percentile",
+  "offset_shift": 0.0,
+  "est_shifted": 2.8075282266469177,
+  "ci95_percentile_shifted": [
+   2.2040990471524284,
+   3.6009185874043874
+  ],
+  "ci95_bca_shifted": [
+   2.1524401833387348,
+   3.5538399030681185
+  ],
+  "p_two_sided_percentile_inversion_shifted": 0.0009995002498750624,
+  "p_two_sided_bca_inversion_shifted": 0.00230959688864589,
+  "ci95_unshifted": [
+   2.2040990471524284,
+   3.6009185874043874
+  ],
+  "p_two_sided_unshifted": 0.0009995002498750624,
+  "ci95": [
+   2.2040990471524284,
+   3.6009185874043874
+  ],
+  "p_two_sided": 0.0009995002498750624,
+  "n_bootstrap": 2000,
+  "n_events": 147
+ },
+ "p_value_method": "two-sided P value by inversion of the interval the block's decision rule reads (Amendments A1.11, A2.2): the smallest alpha at which the (1 - alpha) event-bootstrap interval excludes 0 - for B1 and pooled the BCa interval shifted down by the A1.8 main-arm null mean at the block's event count (offset-shift.json), i.e. H0: rate = shift; for B2 the unshifted percentile interval (interval-config.json). Resample correction (k + 1) / (B + 1), k = min(#{b <= shift}, #{b >= shift}) of the B = 2,000 resamples (BCa: tail level (#{b <= shift} + 1) / (B + 2) mapped through the BCa bias and acceleration). The unshifted P value is reported beside it.",
+ "A1_3_bounds": {
+  "observed_minus_expected_no_placebo_adjustment_L_per_100k": {
+   "est": 2.5884724961212706,
+   "ci95": [
+    1.990972359222942,
+    3.508301449948314
+   ]
+  },
+  "eb_rho_L_per_100k": {
+   "est": 2.881387453508185,
+   "ci95": [
+    2.235941618280086,
+    3.8485685829989045
+   ]
+  },
+  "role": "reported beside the primary; robustness report, not a claim (A1.3, A1.5)"
+ },
+ "A1_6_two_clock": {
+  "share_353_excess_k_-6_23_event_rho_L": {
+   "est": 0.8627893276109301,
+   "ci95": [
+    0.7596805461607432,
+    1.0039182281562553
+   ]
+  },
+  "share_321_excess_k_24_72_eb_rho_Gm": {
+   "est": 0.8302336511552096,
+   "ci95": [
+    0.554692551614246,
+    1.5587173404343249
+   ]
+  },
+  "definition": "A1.6: share of the total excess over k = -6..+72 that falls in k = -6..+23 (lead and first-day segments) for 353 (primary: event_rho, L) and in k = +24..+72 for 321 (eb_rho, Gm); event-bootstrap percentile intervals of the ratio; S4 claim criterion: both lower bounds > 0.5"
+ },
+ "A1_4_hazard_matched_placebo": {
+  "definition": "Amendment A1.4: placebo windows restricted to those whose NWS warning status (any VTEC W within +/- 12 h of the window's onset) equals the event's (warned if any outage-county window is warned); events left without a placebo window use the pooled placebo rho (event_rho fallback). Reported, not a claim rule.",
+  "seed": 20261232,
+  "n_events": 147,
+  "events_warned": 125,
+  "events_not_warned": 22,
+  "placebo_windows_total": 1320,
+  "placebo_windows_kept": 832,
+  "placebo_windows_warned": 591,
+  "events_without_placebo_after_matching": 28,
+  "event_rho": {
+   "T": {
+    "est": 2.671588558126862,
+    "ci95": [
+     1.9721444909748749,
+     3.568329175242329
+    ]
+   },
+   "G": {
+    "est": 2.9733622682856966,
+    "ci95": [
+     2.241058130051221,
+     3.8701799092352314
+    ]
+   },
+   "L": {
+    "est": 2.809979213799281,
+    "ci95": [
+     2.0525592137889657,
+     3.761811738268301
+    ]
+   }
+  },
+  "eb_rho": {
+   "T": {
+    "est": 2.7648189726862356,
+    "ci95": [
+     2.0984862353669977,
+     3.6343215575586263
+    ]
+   },
+   "G": {
+    "est": 3.1096154473577973,
+    "ci95": [
+     2.357196509895579,
+     4.002135308437997
+    ]
+   },
+   "L": {
+    "est": 2.8980329223032455,
+    "ci95": [
+     2.1946228324465133,
+     3.8285344071562126
+    ]
+   }
+  }
+ },
+ "reproduces_item3": true
+}

@@ -1,0 +1,39 @@
+{
+ "353": {
+  "rows": 584143,
+  "dropped_aid_given": 7057,
+  "kept": 577086,
+  "assigned_point": 571263,
+  "assigned_zip": 3786,
+  "unassigned": 2037,
+  "point_state_mismatch": 82,
+  "no_alarm": 0,
+  "alarm_date_ne_inc_date": 6,
+  "by_layer": {
+   "2019": 99572,
+   "2020": 76733,
+   "2021": 81260,
+   "2022": 105072,
+   "2023": 112174,
+   "2024": 102275
+  },
+  "candidate_counties_ge12_any_2019_2023": 650
+ },
+ "424": {
+  "rows": 324692,
+  "dropped_aid_given": 12283,
+  "kept": 312409,
+  "assigned_point": 310927,
+  "assigned_zip": 1219,
+  "unassigned": 263,
+  "point_state_mismatch": 27,
+  "no_alarm": 0,
+  "alarm_date_ne_inc_date": 23,
+  "by_layer": {
+   "2021": 70940,
+   "2022": 79512,
+   "2023": 79560,
+   "2024": 82397
+  }
+ }
+}

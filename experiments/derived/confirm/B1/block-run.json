@@ -1,0 +1,73 @@
+{
+ "block": "B1",
+ "label": "CONFIRMATORY block B1 (2020-2021 events; internal replication), research/confirmatory-preregistration.md. Frozen development code (confirm.py -> strengthen.py).",
+ "started_utc": "2026-09-30T02:32:57Z",
+ "steps_secs": {
+  "windows": 1.5,
+  "did": 2.7,
+  "ruh": 2.2,
+  "med": 13.5
+ },
+ "pooled_inputs": {
+  "sets": {
+   "primary": {
+    "windows": 1118,
+    "events": 90
+   },
+   "no_dq_rule": {
+    "windows": 1166,
+    "events": 92
+   },
+   "placebo_radius_150km": {
+    "windows": 603,
+    "events": 90
+   },
+   "321": {
+    "windows": 729,
+    "events": 65
+   }
+  },
+  "reproduce_block_results": {
+   "353_event_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "353_eb_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "353_pooled_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_event_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_eb_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_pooled_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   }
+  },
+  "pass": true
+ },
+ "no_active_warning_events": 18,
+ "a1_reproduces_item3": true,
+ "completed_utc": "2026-09-30T02:33:26Z"
+}

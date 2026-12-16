@@ -1,0 +1,253 @@
+{
+ "label": "CONFIRM-v2 C2 attributed dose shares s (Census 2020 P1 total population; exposure only)",
+ "created_utc": "2026-09-30T07:26:31Z",
+ "definition": "CONFIRM-v2 C2: attributed dose shares s (dispatch-area population / county population), Census 2020. Table: 2020 Census Redistricting Data (Public Law 94-171), table P1 \"Race\", P1_001N = total population (DECENNIALPL2020.P1), fetched from the data.census.gov table API without a key (https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=<geo>); api.census.gov now redirects keyless requests to missing_key.html. Raw responses",
+ "table": {
+  "id": "DECENNIALPL2020.P1",
+  "variable": "P1_001N (Total population)",
+  "title": "2020 Census Redistricting Data (Public Law 94-171), table P1 Race",
+  "api": "https://data.census.gov/api/access/data/table",
+  "note": "api.census.gov redirects keyless requests to missing_key.html; the data.census.gov table API serves the same table without a key"
+ },
+ "D_rule": "D = peak county customers out (onsets.csv peak) x s",
+ "shares": {
+  "6075": {
+   "source": "sf",
+   "dispatch_area": "San Francisco County CA (whole county)",
+   "dispatch_area_pop": 873965,
+   "county_pop": 873965,
+   "s": 1.0,
+   "geo_ids": [
+    "0500000US06075"
+   ]
+  },
+  "24031": {
+   "source": "montgomery",
+   "dispatch_area": "Montgomery County MD (whole county)",
+   "dispatch_area_pop": 1062061,
+   "county_pop": 1062061,
+   "s": 1.0,
+   "geo_ids": [
+    "0500000US24031"
+   ]
+  },
+  "27123": {
+   "source": "ramsey",
+   "dispatch_area": "Ramsey County ECC fire/EMS: Ramsey County parts of the crosswalk's kept municipalities",
+   "dispatch_area_pop": 548502,
+   "county_pop": 552352,
+   "s": 0.9930298070795435,
+   "member_municipalities_pop": {
+    "Arden Hills": 9939,
+    "Falcon Heights": 5369,
+    "Gem Lake": 528,
+    "Lauderdale": 2271,
+    "Little Canada": 10819,
+    "Maplewood": 42088,
+    "Mounds View": 13249,
+    "New Brighton": 23454,
+    "North Oaks": 5272,
+    "North St Paul": 12364,
+    "Roseville": 36254,
+    "St Paul": 311527,
+    "Shoreview": 26921,
+    "Vadnais Heights": 12912,
+    "White Bear Twp": 11049,
+    "White Bear Lake": 24486
+   },
+   "not_covered": {
+    "St. Anthony city": {
+     "pop_in_ramsey": 3645,
+     "why": "St. Anthony FD (Hennepin-side city; not an ECC jurisdiction, not in the crosswalk)"
+    },
+    "Spring Lake Park city": {
+     "pop_in_ramsey": 205,
+     "why": "SBM FD; Spring Lake Park rows dropped by the crosswalk as Anoka-side"
+    },
+    "Blaine city": {
+     "pop_in_ramsey": 0,
+     "why": "SBM FD; Blaine rows dropped by the crosswalk as Anoka-side"
+    }
+   },
+   "geo_ids": [
+    "0600000US27123*",
+    "0500000US27123"
+   ]
+  },
+  "36005": {
+   "source": "nyc",
+   "dispatch_area": "Bronx County NY (whole county)",
+   "dispatch_area_pop": 1472654,
+   "county_pop": 1472654,
+   "s": 1.0,
+   "geo_ids": [
+    "0500000US36005"
+   ]
+  },
+  "36047": {
+   "source": "nyc",
+   "dispatch_area": "Kings County NY (whole county)",
+   "dispatch_area_pop": 2736074,
+   "county_pop": 2736074,
+   "s": 1.0,
+   "geo_ids": [
+    "0500000US36047"
+   ]
+  },
+  "36061": {
+   "source": "nyc",
+   "dispatch_area": "New York County NY (whole county)",
+   "dispatch_area_pop": 1694251,
+   "county_pop": 1694251,
+   "s": 1.0,
+   "geo_ids": [
+    "0500000US36061"
+   ]
+  },
+  "36081": {
+   "source": "nyc",
+   "dispatch_area": "Queens County NY (whole county)",
+   "dispatch_area_pop": 2405464,
+   "county_pop": 2405464,
+   "s": 1.0,
+   "geo_ids": [
+    "0500000US36081"
+   ]
+  },
+  "36085": {
+   "source": "nyc",
+   "dispatch_area": "Richmond County NY (whole county)",
+   "dispatch_area_pop": 495747,
+   "county_pop": 495747,
+   "s": 1.0,
+   "geo_ids": [
+    "0500000US36085"
+   ]
+  },
+  "39061": {
+   "source": "cincinnati",
+   "dispatch_area": "Cincinnati city",
+   "dispatch_area_pop": 309317,
+   "county_pop": 830639,
+   "s": 0.3723843932201594,
+   "geo_ids": [
+    "1600000US3915000",
+    "0500000US39061"
+   ]
+  },
+  "53033": {
+   "source": "seattle",
+   "dispatch_area": "Seattle city",
+   "dispatch_area_pop": 737015,
+   "county_pop": 2269675,
+   "s": 0.3247227025895778,
+   "geo_ids": [
+    "1600000US5363000",
+    "0500000US53033"
+   ]
+  },
+  "53061": {
+   "source": "everett",
+   "dispatch_area": "Everett city",
+   "dispatch_area_pop": 110629,
+   "county_pop": 827957,
+   "s": 0.1336168424205605,
+   "geo_ids": [
+    "1600000US5322640",
+    "0500000US53061"
+   ]
+  }
+ },
+ "raw": {
+  "county_06075": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US06075",
+   "file": "raw/census/p1_2020/county_06075.json",
+   "sha256": "4e9ae41bab4605b6112b99cf8c0000d7ae93a5918bcc6d2cbd372ad908c8a360",
+   "access_utc": "2026-09-30T07:23:40Z"
+  },
+  "county_53033": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US53033",
+   "file": "raw/census/p1_2020/county_53033.json",
+   "sha256": "e389c698c118769353a8dd568238891e781e5183d70afd3094beabc2efa0e78d",
+   "access_utc": "2026-09-30T07:23:52Z"
+  },
+  "county_36005": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US36005",
+   "file": "raw/census/p1_2020/county_36005.json",
+   "sha256": "739acc8be8c3ce1a3f0e5ae1803855b0ced8157d8ff537c7c73f19a037cc7ffd",
+   "access_utc": "2026-09-30T07:24:00Z"
+  },
+  "county_36047": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US36047",
+   "file": "raw/census/p1_2020/county_36047.json",
+   "sha256": "030b4a6c4031737c66e651fec523788cddbe96db7bcbd5f1ab65e50d7fe11d3d",
+   "access_utc": "2026-09-30T07:24:08Z"
+  },
+  "county_36061": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US36061",
+   "file": "raw/census/p1_2020/county_36061.json",
+   "sha256": "0c45f3a9408352bf8e57b769e3c8ca35180fde581ffec4002928e7db5e2b640a",
+   "access_utc": "2026-09-30T07:24:13Z"
+  },
+  "county_36081": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US36081",
+   "file": "raw/census/p1_2020/county_36081.json",
+   "sha256": "361ad7c8093ebde69cae82c6671bb34c5c791362742d96d8e8441fc6cc761ec1",
+   "access_utc": "2026-09-30T07:24:23Z"
+  },
+  "county_36085": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US36085",
+   "file": "raw/census/p1_2020/county_36085.json",
+   "sha256": "47942237ee1536470420c22029171d075f842faa5faf260a480a8164d2d4220d",
+   "access_utc": "2026-09-30T07:24:27Z"
+  },
+  "county_39061": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US39061",
+   "file": "raw/census/p1_2020/county_39061.json",
+   "sha256": "4912f94b68d8ac1bdbff35ad43d88000d13c1eb32cb16550c5148e9bb3a4c1e2",
+   "access_utc": "2026-09-30T07:24:44Z"
+  },
+  "county_24031": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US24031",
+   "file": "raw/census/p1_2020/county_24031.json",
+   "sha256": "81b1d52a664186328046025efd272fe6fab5e3014a3f14b840dd37efb607734a",
+   "access_utc": "2026-09-30T07:24:54Z"
+  },
+  "county_27123": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US27123",
+   "file": "raw/census/p1_2020/county_27123.json",
+   "sha256": "b299fa0b4fe8124cfa8b555839555cfb877cfbad51a3f1e336bbfd5974b829fc",
+   "access_utc": "2026-09-30T07:25:05Z"
+  },
+  "county_53061": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=0500000US53061",
+   "file": "raw/census/p1_2020/county_53061.json",
+   "sha256": "a0123b2d588b17f0341abef5610173f889db1a7982bfbca03a64674409642dc8",
+   "access_utc": "2026-09-30T07:25:59Z"
+  },
+  "place_seattle": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=1600000US5363000",
+   "file": "raw/census/p1_2020/place_seattle.json",
+   "sha256": "727e35c09d501d1ade606bf566be0e207d2403391832499864c52d5512077099",
+   "access_utc": "2026-09-30T07:26:10Z"
+  },
+  "place_cincinnati": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=1600000US3915000",
+   "file": "raw/census/p1_2020/place_cincinnati.json",
+   "sha256": "0097efff9bfd4b8ef2a11fb49eb9027572d607e103bad3fc85ee6e09fafa5c1a",
+   "access_utc": "2026-09-30T07:26:17Z"
+  },
+  "place_everett": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=1600000US5322640",
+   "file": "raw/census/p1_2020/place_everett.json",
+   "sha256": "2543881f068ab1501c5a318ad3f349cd3acfb47bada93d0e7e9bc54a77933abd",
+   "access_utc": "2026-09-30T07:26:24Z"
+  },
+  "ramsey_county_subdivisions": {
+   "url": "https://data.census.gov/api/access/data/table?id=DECENNIALPL2020.P1&g=050XX00US27123$0600000",
+   "file": "raw/census/p1_2020/ramsey_county_subdivisions.json",
+   "sha256": "89acecd781dc9e06147de617f53013d59eb9efab3ae61a8ae21eb60a350827e5",
+   "access_utc": "2026-09-30T07:26:31Z"
+  }
+ }
+}

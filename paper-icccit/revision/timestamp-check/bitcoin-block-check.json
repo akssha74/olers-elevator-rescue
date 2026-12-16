@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-12-15T13:00:44Z",
+  "purpose": "Independent public-chain check of the Bitcoin block cited by the OpenTimestamps proof of the Test 2 freeze manifest.",
+  "block_height": 969288,
+  "sources": [
+    "https://blockstream.info/api",
+    "https://mempool.space/api"
+  ],
+  "data_sent": "Public block height and block hash only; no manuscript, manifest or study data.",
+  "block_hash_both_sources": "000000000000000000000c1968d48eddeb5dbc890b676f1abf938f6befc34a57",
+  "header_hex": "00002c2460d5c348b4683c9000331f9a06c59ad99ee1a3529cf800000000000000000000d9b8370d9e1b012d3e7ef2298e1c2fae16a0c0a39db54f0df3e47a3ff50a10b8e2d6bc6ac51e0217d799b848",
+  "header_merkle_root": "b8100af53f7ae4f30d4fb59da3c0a016ae2f1c8e29f27e3e2d011b9e0d37b8d9",
+  "header_time_utc": "2026-09-30T09:31:14Z",
+  "chain_tip_height_at_check": 980278,
+  "confirmations": 10991,
+  "checks": {
+    "header_hash_equals_recorded_block_hash": true,
+    "proof_of_work_valid": true,
+    "header_merkle_root_equals_recorded": true,
+    "header_time_equals_recorded": true
+  },
+  "complements": "The shipped replay (replay/olers_replay.py) checks that the proof path from the manifest digest ends at this Merkle root.",
+  "what_this_establishes": "The freeze manifest, including the Test 2 plan and decision rules, existed no later than 2026-09-30T09:31:14Z.",
+  "what_this_does_not_establish": "It does not establish that the plan existed before the logged C1 start at 09:19:04 UTC, or when outcome data were first viewed.",
+  "all_passed": true
+}

@@ -1,0 +1,669 @@
+{
+ "source": "IEM VTEC archive, cgi-bin/request/gis/watchwarn.py?accept=csv (all-US monthly, all phenomena); NWS zone-county correlation files; IEM api/1/nws/ugcs geometries (fire-weather and public zones)",
+ "months_downloaded": 85,
+ "first_month": "2018-12",
+ "last_month": "2025-12",
+ "all_rows_downloaded": 3154201,
+ "bytes_downloaded": 1077396248,
+ "build": {
+  "all_rows_read": 3154201,
+  "rows_by_significance": {
+   "Y": 1282215,
+   "W": 1328500,
+   "A": 507034,
+   "S": 36415,
+   "O": 37
+  },
+  "W_ugc_rows": 1057140,
+  "W_ugc_duplicate_event_ugc_rows": 1893,
+  "never_active_rows": 8533,
+  "ugc_kind_rows": {
+   "county": 594887,
+   "public_zone": 393621,
+   "fire_zone": 68632
+  },
+  "map_src_rows": {
+   "county_ugc": 594887,
+   "bp_in_effect": 197510,
+   "": 196023,
+   "overlay_fire_in_effect": 59403,
+   "overlay_fire_other_snapshot": 9053,
+   "overlay_public": 181,
+   "bp_union": 63,
+   "bp_fallback": 20
+  },
+  "marine_zone_rows_unmapped_by_design": 195867,
+  "unmapped_land_rows_by_kind": {
+   "fire_zone": 156
+  },
+  "unmapped_land_ugcs_top": {
+   "SDZ268": 10,
+   "SDZ267": 10,
+   "SDZ269": 7,
+   "NVZ455": 7,
+   "NVZ457": 7,
+   "SDZ258": 7,
+   "SDZ270": 7,
+   "NMZ115": 6,
+   "NVZ459": 6,
+   "SDZ256": 6,
+   "NEZ249": 6,
+   "SDZ272": 5,
+   "SDZ273": 5,
+   "NVZ454": 5,
+   "NVZ450": 5,
+   "CAZ273": 5,
+   "SDZ257": 5,
+   "TXZ058": 4,
+   "NMZ114": 4,
+   "SDZ271": 4,
+   "NVZ453": 4,
+   "NVZ467": 4,
+   "TXZ057": 3,
+   "TXZ074": 3,
+   "NVZ468": 3
+  },
+  "unmapped_land_rows_by_year": {
+   "2019": 86,
+   "2020": 70
+  },
+  "county_rows_before_dedup": 942734,
+  "county_rows": 879575,
+  "overlay_rule_check_public_2022-03-22_vs_bp22mr22": {
+   "zones_compared": 3840,
+   "zones_exact_same_county_set": 3434,
+   "county_pair_recall": 0.9900755124056095,
+   "county_pair_precision": 0.9190867214099739
+  },
+  "secs": 75.3
+ },
+ "by_issue_year": {
+  "2018": {
+   "W_ugc_rows": 8526,
+   "W_vtec_events": 2648,
+   "W_county_rows": 6361,
+   "counties_with_any_W": 2115,
+   "months_with_rows": 1,
+   "min_month_W_ugc_rows": 8526,
+   "max_month_W_ugc_rows": 8526,
+   "top_phenomena": {
+    "FL": 1796,
+    "GL": 1291,
+    "SV": 1104,
+    "WS": 967,
+    "MA": 807,
+    "FA": 567,
+    "HW": 493,
+    "TO": 317,
+    "FF": 288,
+    "FW": 159,
+    "FZ": 148,
+    "BZ": 147
+   },
+   "hurricane_HU_W_ugc_rows": 0,
+   "tropical_storm_TR_W_ugc_rows": 0
+  },
+  "2019": {
+   "W_ugc_rows": 147165,
+   "W_vtec_events": 48329,
+   "W_county_rows": 125143,
+   "counties_with_any_W": 3231,
+   "months_with_rows": 12,
+   "min_month_W_ugc_rows": 5241,
+   "max_month_W_ugc_rows": 23276,
+   "top_phenomena": {
+    "SV": 57088,
+    "MA": 14150,
+    "FL": 11948,
+    "FF": 9352,
+    "GL": 8544,
+    "FA": 7893,
+    "WS": 7745,
+    "FZ": 6349,
+    "TO": 6201,
+    "HW": 4472,
+    "FW": 3092,
+    "EH": 2546
+   },
+   "hurricane_HU_W_ugc_rows": 119,
+   "tropical_storm_TR_W_ugc_rows": 443
+  },
+  "2020": {
+   "W_ugc_rows": 135394,
+   "W_vtec_events": 41317,
+   "W_county_rows": 110968,
+   "counties_with_any_W": 3231,
+   "months_with_rows": 12,
+   "min_month_W_ugc_rows": 6330,
+   "max_month_W_ugc_rows": 17847,
+   "top_phenomena": {
+    "SV": 49273,
+    "MA": 15632,
+    "FZ": 9440,
+    "GL": 9413,
+    "FW": 8843,
+    "FL": 8592,
+    "FF": 7293,
+    "FA": 5239,
+    "TO": 4490,
+    "WS": 4352,
+    "HW": 4033,
+    "EH": 1691
+   },
+   "hurricane_HU_W_ugc_rows": 328,
+   "tropical_storm_TR_W_ugc_rows": 1663
+  },
+  "2021": {
+   "W_ugc_rows": 132869,
+   "W_vtec_events": 41366,
+   "W_county_rows": 110159,
+   "counties_with_any_W": 3232,
+   "months_with_rows": 12,
+   "min_month_W_ugc_rows": 5077,
+   "max_month_W_ugc_rows": 16257,
+   "top_phenomena": {
+    "SV": 43933,
+    "MA": 15666,
+    "FF": 10200,
+    "FW": 9518,
+    "GL": 8677,
+    "FZ": 7874,
+    "FL": 6724,
+    "WS": 6204,
+    "TO": 5093,
+    "HW": 4825,
+    "FA": 4583,
+    "EH": 1839
+   },
+   "hurricane_HU_W_ugc_rows": 102,
+   "tropical_storm_TR_W_ugc_rows": 850
+  },
+  "2022": {
+   "W_ugc_rows": 147427,
+   "W_vtec_events": 41816,
+   "W_county_rows": 122881,
+   "counties_with_any_W": 3231,
+   "months_with_rows": 12,
+   "min_month_W_ugc_rows": 7020,
+   "max_month_W_ugc_rows": 19510,
+   "top_phenomena": {
+    "SV": 50172,
+    "FW": 15533,
+    "MA": 14848,
+    "GL": 9879,
+    "FZ": 8965,
+    "FF": 8334,
+    "WS": 7138,
+    "HW": 5635,
+    "TO": 4871,
+    "FL": 4369,
+    "FA": 3242,
+    "EH": 3127
+   },
+   "hurricane_HU_W_ugc_rows": 127,
+   "tropical_storm_TR_W_ugc_rows": 727
+  },
+  "2023": {
+   "W_ugc_rows": 162691,
+   "W_vtec_events": 47844,
+   "W_county_rows": 134803,
+   "counties_with_any_W": 3216,
+   "months_with_rows": 12,
+   "min_month_W_ugc_rows": 4813,
+   "max_month_W_ugc_rows": 25504,
+   "top_phenomena": {
+    "SV": 66874,
+    "MA": 16118,
+    "EH": 11862,
+    "FW": 10373,
+    "GL": 10318,
+    "FZ": 10130,
+    "FF": 7877,
+    "WS": 5346,
+    "TO": 5259,
+    "FL": 4651,
+    "HW": 4358,
+    "FA": 3277
+   },
+   "hurricane_HU_W_ugc_rows": 86,
+   "tropical_storm_TR_W_ugc_rows": 572
+  },
+  "2024": {
+   "W_ugc_rows": 156593,
+   "W_vtec_events": 47837,
+   "W_county_rows": 130152,
+   "counties_with_any_W": 3227,
+   "months_with_rows": 12,
+   "min_month_W_ugc_rows": 6481,
+   "max_month_W_ugc_rows": 25533,
+   "top_phenomena": {
+    "SV": 58963,
+    "MA": 14855,
+    "GL": 11739,
+    "FF": 10598,
+    "FW": 9963,
+    "TO": 7753,
+    "FL": 7564,
+    "FZ": 6013,
+    "EH": 5642,
+    "WS": 5130,
+    "HW": 4219,
+    "FA": 4002
+   },
+   "hurricane_HU_W_ugc_rows": 280,
+   "tropical_storm_TR_W_ugc_rows": 1203
+  },
+  "2025": {
+   "W_ugc_rows": 166475,
+   "W_vtec_events": 48756,
+   "W_county_rows": 139108,
+   "counties_with_any_W": 3228,
+   "months_with_rows": 12,
+   "min_month_W_ugc_rows": 6130,
+   "max_month_W_ugc_rows": 23165,
+   "top_phenomena": {
+    "SV": 67381,
+    "MA": 14010,
+    "FF": 12686,
+    "GL": 12229,
+    "FW": 11151,
+    "TO": 7118,
+    "FZ": 7096,
+    "WS": 6571,
+    "HW": 5877,
+    "FL": 4971,
+    "FA": 4658,
+    "XH": 3188
+   },
+   "hurricane_HU_W_ugc_rows": 0,
+   "tropical_storm_TR_W_ugc_rows": 59
+  }
+ },
+ "monthly_W_ugc_rows": {
+  "2018-12": 8526,
+  "2019-01": 9046,
+  "2019-02": 10609,
+  "2019-03": 10180,
+  "2019-04": 14051,
+  "2019-05": 23276,
+  "2019-06": 20425,
+  "2019-07": 15565,
+  "2019-08": 14959,
+  "2019-09": 8256,
+  "2019-10": 8493,
+  "2019-11": 7064,
+  "2019-12": 5241,
+  "2020-01": 8738,
+  "2020-02": 7865,
+  "2020-03": 8714,
+  "2020-04": 17847,
+  "2020-05": 15441,
+  "2020-06": 14688,
+  "2020-07": 16938,
+  "2020-08": 15817,
+  "2020-09": 7113,
+  "2020-10": 7930,
+  "2020-11": 7973,
+  "2020-12": 6330,
+  "2021-01": 5077,
+  "2021-02": 9759,
+  "2021-03": 12792,
+  "2021-04": 13757,
+  "2021-05": 13803,
+  "2021-06": 16010,
+  "2021-07": 16257,
+  "2021-08": 15689,
+  "2021-09": 7209,
+  "2021-10": 7525,
+  "2021-11": 5248,
+  "2021-12": 9743,
+  "2022-01": 8991,
+  "2022-02": 8654,
+  "2022-03": 13603,
+  "2022-04": 18734,
+  "2022-05": 19510,
+  "2022-06": 16331,
+  "2022-07": 16167,
+  "2022-08": 10954,
+  "2022-09": 7020,
+  "2022-10": 9440,
+  "2022-11": 7023,
+  "2022-12": 11000,
+  "2023-01": 9179,
+  "2023-02": 9042,
+  "2023-03": 16202,
+  "2023-04": 19378,
+  "2023-05": 11265,
+  "2023-06": 22896,
+  "2023-07": 25504,
+  "2023-08": 24174,
+  "2023-09": 8199,
+  "2023-10": 6408,
+  "2023-11": 4813,
+  "2023-12": 5631,
+  "2024-01": 14955,
+  "2024-02": 7677,
+  "2024-03": 10673,
+  "2024-04": 17281,
+  "2024-05": 25533,
+  "2024-06": 16947,
+  "2024-07": 17277,
+  "2024-08": 16352,
+  "2024-09": 8698,
+  "2024-10": 8087,
+  "2024-11": 6632,
+  "2024-12": 6481,
+  "2025-01": 9856,
+  "2025-02": 10615,
+  "2025-03": 22640,
+  "2025-04": 23165,
+  "2025-05": 22352,
+  "2025-06": 21934,
+  "2025-07": 18841,
+  "2025-08": 9666,
+  "2025-09": 6130,
+  "2025-10": 6429,
+  "2025-11": 6319,
+  "2025-12": 8528
+ },
+ "zenodo_overlap_check": {
+  "span": "issue 2021-12-01 .. 2022-12-31, significance W, county/zone UGC rows",
+  "zenodo_rows": 152926,
+  "iem_rows": 157170,
+  "share_zenodo_rows_found_in_iem": 1.0,
+  "share_iem_rows_found_in_zenodo": 0.9729973913596742,
+  "by_month_zenodo_vs_iem_rows": {
+   "2021-12": [
+    9099,
+    9743
+   ],
+   "2022-01": [
+    8469,
+    8991
+   ],
+   "2022-02": [
+    8266,
+    8654
+   ],
+   "2022-03": [
+    13272,
+    13603
+   ],
+   "2022-04": [
+    18489,
+    18734
+   ],
+   "2022-05": [
+    19423,
+    19510
+   ],
+   "2022-06": [
+    16296,
+    16331
+   ],
+   "2022-07": [
+    16099,
+    16167
+   ],
+   "2022-08": [
+    10869,
+    10954
+   ],
+   "2022-09": [
+    6784,
+    7020
+   ],
+   "2022-10": [
+    8917,
+    9440
+   ],
+   "2022-11": [
+    6498,
+    7023
+   ],
+   "2022-12": [
+    10445,
+    11000
+   ]
+  }
+ },
+ "known_event_checks": [
+  {
+   "id": "ian_2022_landfall",
+   "desc": "Hurricane Ian landfall, Lee County FL",
+   "phenomena": [
+    "HU"
+   ],
+   "time_utc": "2022-09-28 19:00",
+   "fips": 12071,
+   "found": true,
+   "matches": [
+    {
+     "phenomena": "HU",
+     "wfo": "TBW",
+     "eventid": "1009",
+     "ugc": "FLZ265",
+     "utc_issue": "2022-09-27 09:08:00",
+     "utc_expire": "2022-09-29 09:10:00",
+     "status": "CAN"
+    }
+   ],
+   "state_counties_with_phenomena_active": 20
+  },
+  {
+   "id": "elliott_2022_blizzard_buffalo",
+   "desc": "December 2022 winter storm (Elliott), blizzard, Erie County NY",
+   "phenomena": [
+    "BZ"
+   ],
+   "time_utc": "2022-12-24 12:00",
+   "fips": 36029,
+   "found": true,
+   "matches": [
+    {
+     "phenomena": "BZ",
+     "wfo": "BUF",
+     "eventid": "1",
+     "ugc": "NYZ010",
+     "utc_issue": "2022-12-23 12:00:00",
+     "utc_expire": "2022-12-25 10:45:00",
+     "status": "CAN"
+    }
+   ],
+   "state_counties_with_phenomena_active": 6
+  },
+  {
+   "id": "elliott_2022_national",
+   "desc": "December 2022 winter storm (Elliott), winter/cold/wind warnings, any county",
+   "phenomena": [
+    "BZ",
+    "WS",
+    "WC",
+    "HW",
+    "IS",
+    "LE",
+    "EC",
+    "HZ"
+   ],
+   "time_utc": [
+    "2022-12-21 00:00",
+    "2022-12-27 00:00"
+   ],
+   "found": true,
+   "counties_with_phenomena_active": 2390,
+   "states_with_phenomena_active": 44,
+   "by_phenomenon_counties": {
+    "BZ": 340,
+    "HW": 184,
+    "HZ": 425,
+    "IS": 19,
+    "LE": 5,
+    "WC": 1598,
+    "WS": 971
+   }
+  },
+  {
+   "id": "beryl_2024_landfall",
+   "desc": "Hurricane Beryl landfall, Matagorda County TX",
+   "phenomena": [
+    "HU"
+   ],
+   "time_utc": "2024-07-08 09:00",
+   "fips": 48321,
+   "found": true,
+   "matches": [
+    {
+     "phenomena": "HU",
+     "wfo": "HGX",
+     "eventid": "1002",
+     "ugc": "TXZ236",
+     "utc_issue": "2024-07-06 21:05:00",
+     "utc_expire": "2024-07-08 15:09:00",
+     "status": "CAN"
+    }
+   ],
+   "state_counties_with_phenomena_active": 7
+  },
+  {
+   "id": "beryl_2024_houston",
+   "desc": "Hurricane Beryl, Harris County TX (Houston outage)",
+   "phenomena": [
+    "HU",
+    "TR"
+   ],
+   "time_utc": "2024-07-08 09:00",
+   "fips": 48201,
+   "found": true,
+   "matches": [
+    {
+     "phenomena": "TR",
+     "wfo": "HGX",
+     "eventid": "1002",
+     "ugc": "TXZ313",
+     "utc_issue": "2024-07-06 21:05:00",
+     "utc_expire": "2024-07-08 21:05:00",
+     "status": "CAN"
+    },
+    {
+     "phenomena": "TR",
+     "wfo": "HGX",
+     "eventid": "1002",
+     "ugc": "TXZ213",
+     "utc_issue": "2024-07-07 02:52:00",
+     "utc_expire": "2024-07-08 21:05:00",
+     "status": "CAN"
+    }
+   ],
+   "state_counties_with_phenomena_active": 38
+  },
+  {
+   "id": "helene_2024_landfall",
+   "desc": "Hurricane Helene landfall, Taylor County FL",
+   "phenomena": [
+    "HU"
+   ],
+   "time_utc": "2024-09-27 03:00",
+   "fips": 12123,
+   "found": true,
+   "matches": [
+    {
+     "phenomena": "HU",
+     "wfo": "TAE",
+     "eventid": "1009",
+     "ugc": "FLZ128",
+     "utc_issue": "2024-09-24 21:07:00",
+     "utc_expire": "2024-09-27 09:09:00",
+     "status": "CAN"
+    }
+   ],
+   "state_counties_with_phenomena_active": 21
+  },
+  {
+   "id": "helene_2024_asheville",
+   "desc": "Hurricane Helene inland flooding, Buncombe County NC",
+   "phenomena": [
+    "FF",
+    "FA",
+    "FL"
+   ],
+   "time_utc": [
+    "2024-09-26 00:00",
+    "2024-09-28 00:00"
+   ],
+   "fips": 37021,
+   "found": true,
+   "matches": [
+    {
+     "phenomena": "FF",
+     "wfo": "GSP",
+     "eventid": "53",
+     "ugc": "NCC021",
+     "utc_issue": "2024-09-25 22:12:00",
+     "utc_expire": "2024-09-26 03:15:00",
+     "status": "EXP"
+    },
+    {
+     "phenomena": "FF",
+     "wfo": "GSP",
+     "eventid": "54",
+     "ugc": "NCC021",
+     "utc_issue": "2024-09-26 00:07:00",
+     "utc_expire": "2024-09-26 11:00:00",
+     "status": "EXP"
+    },
+    {
+     "phenomena": "FL",
+     "wfo": "GSP",
+     "eventid": "13",
+     "ugc": "NCC021",
+     "utc_issue": "2024-09-26 05:11:00",
+     "utc_expire": "2024-10-02 03:19:00",
+     "status": "CAN"
+    },
+    {
+     "phenomena": "FL",
+     "wfo": "GSP",
+     "eventid": "12",
+     "ugc": "NCC021",
+     "utc_issue": "2024-09-26 05:11:00",
+     "utc_expire": "2024-10-02 08:04:00",
+     "status": "CAN"
+    },
+    {
+     "phenomena": "FL",
+     "wfo": "GSP",
+     "eventid": "15",
+     "ugc": "NCC021",
+     "utc_issue": "2024-09-26 16:44:00",
+     "utc_expire": "2024-09-30 03:00:00",
+     "status": "EXT"
+    }
+   ],
+   "state_counties_with_phenomena_active": 59
+  },
+  {
+   "id": "milton_2024_landfall",
+   "desc": "Hurricane Milton landfall, Sarasota County FL",
+   "phenomena": [
+    "HU"
+   ],
+   "time_utc": "2024-10-10 00:30",
+   "fips": 12115,
+   "found": true,
+   "matches": [
+    {
+     "phenomena": "HU",
+     "wfo": "TBW",
+     "eventid": "1014",
+     "ugc": "FLZ160",
+     "utc_issue": "2024-10-07 21:07:00",
+     "utc_expire": "2024-10-10 08:57:00",
+     "status": "CAN"
+    }
+   ],
+   "state_counties_with_phenomena_active": 28
+  }
+ ],
+ "known_event_checks_all_found": true,
+ "secs": 2.4
+}

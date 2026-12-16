@@ -1,0 +1,28 @@
+{
+  "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "sha256": {
+    "experiments/derived/confirm-v2/C2/crosswalk.json": "3c543c993f84f6f1d17de116eb4be34a6e02663d239c7274b3d7a39bcc32e226",
+    "experiments/derived/confirm-v2/C2/confirm-hourly.csv": "e225a80c7b045fe501f11a51e895cc551b0be548a8365cb374dec230521e0d8e",
+    "experiments/derived/confirm-v2/C2/confirm-expected.csv": "bd601d184ea940faaeb51e0fdc3492587b0ee1f0b48e4c433abc7a423c63bd03",
+    "experiments/derived/confirm-v2/C2/onsets.csv": "77960de44801c9b30e2fb574246f18eae9c5996e9ba4302766fe0e438c798d06",
+    "experiments/derived/confirm-v2/C2/controls.csv": "d06e9dd2d53b8ebbdf2f4e735d8dd70059c657b1d27aad159ddff4bcb0e14d4f",
+    "experiments/derived/confirm-v2/C2/results.json": "4ad447465bca8b901e7a853ba3e796e057e613a0724c5141ae13e36f82596c27",
+    "experiments/raw/cad/nyc/elev_rows_20260930.csv.gz": "66846c75a995ddd2d30cee3199f3ae4535ce4accbcb4c2774b40651ac121a1f3",
+    "experiments/raw/cad/cincinnati/elev_rows_20260930.csv.gz": "26777b570abda822a9a02fe3004f4aade974ed79822aeb795267ab04d14969af",
+    "experiments/raw/cad/montgomery/elev_rows_20260930.csv.gz": "632ecff45cde9a93c5dae39361130eb86a733dd851ef0cf1f91659ebf0af0d27",
+    "experiments/derived/confirm-v2/C1/windows.csv": "a9955f0887973192782b0596a8704f1ae1e19b8e445a87e461e0abb12191959d",
+    "experiments/derived/confirm-v2/C1/results.json": "c11cc67eaf762fab5b9519dbf99e478a8fd62978a718dedd81016192aff7ef44",
+    "experiments/scratch/confirm-v2/C1/panel_2019/predictions.parquet": "dfd065d16f38a9fbd9d9fca53e738d3cc81dd2c9da42ccd67d10128334c55716",
+    "experiments/raw/nfirs/nfirs_353_2019.jsonl.gz": "38852f408f2b3562fdf5daed96067dbd7e877e37fe84a6e7c4a2b450d196a1cc",
+    "experiments/scratch/confirm/B1/block/pool_353_primary.parquet": "81af97cb990065c64a01b27c81db953472f73a37635d8a621617674e24aa1d88",
+    "experiments/scratch/confirm/B1/block/pool_353_primary.npz": "f9ea518fd441ad8255cc9dfc07282eeffe40b1b7038bfc6171f174dedcf35aab",
+    "experiments/scratch/confirm/dryrun/pool_353_primary.parquet": "a4bc5f21159a75b9b722fe4d4203761330826097213607e6463a7276ff3f2605",
+    "experiments/scratch/confirm/dryrun/pool_353_primary.npz": "7e3a881b2966904c4fd38d6c8d6a4486d8d623b9ab4ca7b45a33617ff785e8be",
+    "experiments/scratch/confirm/B2/block_rule/pool_353_primary.parquet": "3a034a9c9d22662efd6bfcb4081d17f841f257c3817ea0ecef8fb56ab882669f",
+    "experiments/scratch/confirm/B2/block_rule/pool_353_primary.npz": "3c6d62299f1cde67567a17ce7c07b64ac5e25d287dde0792b51e6cd1bd725baa",
+    "experiments/scratch/confirm/B2/block/pool_353_primary.parquet": "a3e85f4b4fbd435e351cd209112594060d34525283393a7245be32be475b2f8b",
+    "experiments/scratch/confirm/B2/block/pool_353_primary.npz": "515c556708a52aee0e75661a30a2535a40755a23617c3f5e622c042e1f97f387"
+  }
+}

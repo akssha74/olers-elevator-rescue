@@ -1,0 +1,73 @@
+{
+ "block": "DEV",
+ "label": "DRY RUN of the confirmation runner on the development block (2022-2024 pilot events); must reproduce derived/strengthen exactly. Development data; not confirmatory evidence.",
+ "started_utc": "2026-09-30T02:13:58Z",
+ "steps_secs": {
+  "windows": 2.1,
+  "did": 2.5,
+  "ruh": 3.4,
+  "med": 14.4
+ },
+ "pooled_inputs": {
+  "sets": {
+   "primary": {
+    "windows": 1828,
+    "events": 147
+   },
+   "no_dq_rule": {
+    "windows": 1954,
+    "events": 152
+   },
+   "placebo_radius_150km": {
+    "windows": 953,
+    "events": 147
+   },
+   "321": {
+    "windows": 1434,
+    "events": 129
+   }
+  },
+  "reproduce_block_results": {
+   "353_event_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "353_eb_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "353_pooled_rho": {
+    "leaves": 102,
+    "numeric_leaves": 102,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_event_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_eb_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   },
+   "321_pooled_rho": {
+    "leaves": 69,
+    "numeric_leaves": 69,
+    "differences": 0,
+    "first_differences": []
+   }
+  },
+  "pass": true
+ },
+ "no_active_warning_events": 22,
+ "a1_reproduces_item3": true,
+ "completed_utc": "2026-09-30T02:14:32Z"
+}

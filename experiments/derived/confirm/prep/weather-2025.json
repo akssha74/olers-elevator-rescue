@@ -1,0 +1,47 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_weather",
+ "counties": 539,
+ "sources": [
+  "chunk_955",
+  "chunk_956",
+  "chunk_957",
+  "chunk_958",
+  "chunk_959",
+  "chunk_960",
+  "chunk_961",
+  "chunk_962",
+  "chunk_963",
+  "chunk_964",
+  "chunk_965",
+  "chunk_966",
+  "chunk_967",
+  "chunk_968",
+  "chunk_969",
+  "chunk_970",
+  "chunk_971",
+  "chunk_972",
+  "chunk_973",
+  "chunk_974"
+ ],
+ "rows": 213444,
+ "first_date": "2024-12-01 00:00:00",
+ "last_date": "2025-12-31 00:00:00",
+ "missing_share": {
+  "tmin": 0.01113,
+  "tmax": 0.01113,
+  "precip": 0.0,
+  "wind": 0.0,
+  "snow_depth": 0.01113
+ },
+ "missing_share_2025": {
+  "tmin": 0.01113,
+  "tmax": 0.01113,
+  "precip": 0.0,
+  "wind": 0.0,
+  "snow_depth": 0.01113
+ },
+ "bytes_downloaded": 71360889,
+ "file": "experiments/scratch/confirm/weather_daily_2025.parquet",
+ "secs": 750.4
+}

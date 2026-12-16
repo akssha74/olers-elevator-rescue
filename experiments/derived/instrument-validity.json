@@ -1,0 +1,89 @@
+{
+ "n_train_rows": 8257075,
+ "n_val_rows_common": 3460378,
+ "n_train_counties": 602,
+ "val_rows_heldout_weeks": 1112198,
+ "val_rows_2024": 2348180,
+ "train_mean_y": 0.025338148698210716,
+ "val_mean_y": 0.02607114020491403,
+ "T_zero_share_val": 0.9463495028577803,
+ "g_irls_iters": 35,
+ "l_n_iter": 95,
+ "fit_secs": {
+  "G": 793.1,
+  "L": 99.5
+ },
+ "T": {
+  "deviance": 0.19265773094883745,
+  "calibration_slope": 0.48718936979908406,
+  "pi90_coverage_randomized": 0.889951906988196,
+  "pi90_coverage_naive": 0.986340798606395,
+  "mean_pred": 0.02807778844980606
+ },
+ "G": {
+  "deviance": 0.13540580060191154,
+  "calibration_slope": 0.8568965500380415,
+  "pi90_coverage_randomized": 0.8999054438561337,
+  "pi90_coverage_naive": 0.991365972156799,
+  "mean_pred": 0.033304682530242095
+ },
+ "L": {
+  "deviance": 0.12490209027846466,
+  "calibration_slope": 0.9302105775289847,
+  "pi90_coverage_randomized": 0.8990457111910896,
+  "pi90_coverage_naive": 0.9909518555487291,
+  "mean_pred": 0.02660100987480454
+ },
+ "T_deviance_floor_1e-4_sensitivity": 0.2904716614487925,
+ "pseudo_onsets": {
+  "T": {
+   "n": 1000,
+   "share_abs_z_gt_1.96": 0.128,
+   "mean_pseudo_excess": -0.2050952541574636,
+   "ci95": [
+    -0.3320752482369933,
+    -0.07811526007793387
+   ]
+  },
+  "G": {
+   "n": 1000,
+   "share_abs_z_gt_1.96": 0.074,
+   "mean_pseudo_excess": -0.12432349235420725,
+   "ci95": [
+    -0.2734301579549499,
+    0.024783173246535395
+   ]
+  },
+  "L": {
+   "n": 1000,
+   "share_abs_z_gt_1.96": 0.084,
+   "mean_pseudo_excess": -0.0040695177575769785,
+   "ci95": [
+    -0.11087894007363135,
+    0.10273990455847738
+   ]
+  }
+ },
+ "L_tests": {
+  "test1_deviance_L_le_T_and_G": true,
+  "test2_calibration_slope_0.9_1.1": true,
+  "test2_pi90_coverage_0.87_0.93": true,
+  "test3_pseudo_onset_share_3_7pct": false,
+  "test3_pseudo_excess_ci_contains_0": true
+ },
+ "L_passes_all": false,
+ "primary_instrument": "G",
+ "T_tests_same_criteria": {
+  "calibration_slope_0.9_1.1": false,
+  "pi90_coverage_0.87_0.93": true,
+  "pseudo_onset_share_3_7pct": false,
+  "pseudo_excess_ci_contains_0": false
+ },
+ "G_tests_same_criteria": {
+  "calibration_slope_0.9_1.1": false,
+  "pi90_coverage_0.87_0.93": true,
+  "pseudo_onset_share_3_7pct": false,
+  "pseudo_excess_ci_contains_0": true
+ },
+ "secs": 1094.8
+}

@@ -1,0 +1,76 @@
+2026-09-30T00:38:56Z prep_elig start
+2026-09-30T00:38:56Z prep_g start
+2026-09-30T00:39:10Z prep_elig exit 0
+2026-09-30T00:39:10Z prep_events start
+2026-09-30T00:39:18Z prep_events exit 0
+2026-09-30T00:39:18Z prep_weather start
+2026-09-30T00:39:27Z prep_g exit 0
+2026-09-30T00:39:27Z prep_lcheck start
+2026-09-30T00:41:21Z prep_lcheck exit 0
+2026-09-30T00:51:52Z prep_weather exit 0
+2026-09-30T00:52:55Z prep_b2 start
+2026-09-30T00:53:13Z prep_b2 exit 0
+2026-09-30T00:53:13Z prep_windows start
+2026-09-30T00:53:21Z prep_windows exit 0
+2026-09-30T00:53:21Z prep_shadow start
+2026-09-30T00:53:28Z prep_shadow exit 0
+2026-09-30T00:53:28Z prep_warnings start
+2026-09-30T00:53:32Z prep_warnings exit 0
+2026-09-30T00:54:28Z prep_shadow start
+2026-09-30T00:54:34Z prep_shadow exit 0
+2026-09-30T00:55:08Z dryrun start
+2026-09-30T00:55:53Z dryrun exit 0
+2026-09-30T00:55:53Z rehearsal start
+2026-09-30T00:57:22Z rehearsal exit 0
+2026-09-30T00:58:52Z freeze start
+2026-09-30T00:58:56Z freeze exit 0
+2026-09-30T01:04:27Z prep_refit_l start
+2026-09-30T01:06:14Z prep_refit_l exit 0
+2026-09-30T01:13:04Z a18 start
+2026-09-30T01:22:20Z prep_log_corrections start
+2026-09-30T01:22:23Z prep_log_corrections exit 0
+2026-09-30T01:22:23Z prep_layer_2025 start
+2026-09-30T01:22:38Z prep_layer_2025 exit 0
+2026-09-30T01:22:38Z prep_comparators start
+2026-09-30T01:22:41Z prep_comparators exit 0
+2026-09-30T01:22:41Z prep_a12 start
+2026-09-30T01:23:03Z prep_a12 exit 0
+2026-09-30T01:23:03Z prep_completeness start
+2026-09-30T01:25:05Z prep_completeness exit 0
+2026-09-30T01:31:51Z prep_warnings start
+2026-09-30T01:31:56Z prep_warnings exit 0
+2026-09-30T01:43:26Z a18 exit 0
+2026-09-30T01:44:54Z dryrun start
+2026-09-30T01:45:44Z dryrun exit 0
+2026-09-30T01:45:44Z rehearsal start
+2026-09-30T01:47:58Z rehearsal exit 0
+2026-09-30T01:47:58Z freeze start
+2026-09-30T01:48:00Z freeze exit 1
+2026-09-30T01:49:46Z dryrun start
+2026-09-30T01:51:19Z dryrun exit 0
+2026-09-30T01:51:19Z rehearsal start
+2026-09-30T01:53:27Z rehearsal exit 0
+2026-09-30T01:53:27Z freeze start
+2026-09-30T01:53:31Z freeze exit 0
+2026-09-30T01:54:49Z dryrun start
+2026-09-30T01:55:38Z dryrun exit 0
+2026-09-30T01:55:38Z rehearsal start
+2026-09-30T01:57:19Z rehearsal exit 0
+2026-09-30T01:57:19Z freeze start
+2026-09-30T01:57:22Z freeze exit 0
+2026-09-30T02:13:47Z prep_a2 start
+2026-09-30T02:13:48Z prep_a2 exit 0
+2026-09-30T02:13:57Z dryrun start
+2026-09-30T02:14:38Z dryrun exit 0
+2026-09-30T02:14:38Z rehearsal start
+2026-09-30T02:16:18Z rehearsal exit 0
+2026-09-30T02:16:18Z freeze start
+2026-09-30T02:16:23Z freeze exit 0
+2026-09-30T02:16:23Z manifest start
+2026-09-30T02:16:25Z manifest exit 0
+2026-09-30T02:18:26Z unseal_B1 start
+2026-09-30T02:33:26Z unseal_B1 exit 0
+2026-09-30T02:33:26Z unseal_B2 start
+2026-09-30T02:44:48Z unseal_B2 exit 0
+2026-09-30T02:44:48Z pooled start
+2026-09-30T02:44:57Z pooled exit 0

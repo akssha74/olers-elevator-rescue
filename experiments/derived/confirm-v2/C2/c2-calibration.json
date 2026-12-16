@@ -1,0 +1,711 @@
+{
+ "label": "V2 C2 CALIBRATION (C2-dev units and non-sealed hours only; no hour of S counted); fixes the C2 interval type and the decisive/supportive status of R3' before freezing",
+ "written_utc": "2026-09-30T09:10:45Z",
+ "method": "V2 C2 CALIBRATION (C2-dev units and non-sealed hours only; no hour of S is counted): development check, no-effect null and power of R3' (A_CAD lower 95% bound > 0) for the DRAFT research/confirmatory-preregistration-v2.md. dev development values: A_CAD and SR_CAD for C2-dev outage onsets against C2-dev controls (level x shape baseline, v2_c2_analysis.stats, seed SEED + 29000); baseline bias on C2-dev controls (sum O / sum E over hours -24..+72 and by hour block; level x shape and the earlier cell mean); hourly O/E of C2-dev onsets. positions every C2-confirm onset and control moved by whole weeks (m = +/-1..+/-52): admissible if its hours -24..+72 hold no hour of S and no hour within +/- 72 h of a >= 5,000 onset, its four onset hours have counts and its E is finite; O and E over hours -2..+1 at each admissible shift (non-sealed hours only). null 1,000 replicates: every unit (onsets keep their source, dose D and cluster) at one random admissible shift; A_CAD with 2,000 stratified resamples; false-positive rate of R3' and coverage of A = 0, percentile and BCa. power the same replicates with an injected surge: Poisson(x * 1e-5 * D) extra calls per onset over hours -2..+1, x in {0.47, 0.94, 1.43} (preregistered; x = 0.94 sets the decisive/supportive status) and, as descriptive only, {2.86, 4.7, 9.4} and the development A_CAD lower bound and estimate.",
+ "seeds": {
+  "dev": 20289929,
+  "shift": 20290029,
+  "bootstrap": "20290129 + replicate",
+  "injection": 20290229
+ },
+ "development": {
+  "label": "DEVELOPMENT (C2-dev onsets and controls; V2 C2 CALIBRATION (C2-dev units and non-sealed hours only; no hour of S counted); fixes the C2 interval type and the decisive/supportive status of R3' before freezing)",
+  "written_utc": "2026-09-30T08:43:47Z",
+  "estimate": {
+   "A_CAD_per_100k": {
+    "est": 11.772348042344229,
+    "ci95": [
+     6.842797531078762,
+     18.046333135976212
+    ],
+    "nonfinite_boot": 0,
+    "ci95_bca": [
+     6.7918147424792235,
+     17.92797049552875
+    ]
+   },
+   "SR_CAD": {
+    "est": 4.374083287694017,
+    "ci95": [
+     2.5380943264923186,
+     7.515879812963291
+    ],
+    "ci95_bca": [
+     2.7293115035468505,
+     8.106954258178323
+    ]
+   },
+   "rho_ctrl": {
+    "cincinnati": 1.1858588165189197,
+    "everett": 0.6689797610453379,
+    "montgomery": 1.3581917964422512,
+    "nyc": 1.3526973287478583,
+    "ramsey": 0.6689797610453379,
+    "seattle": 0.6689797610453379,
+    "sf": 0.6689797610453379
+   },
+   "rho_groups": {
+    "cincinnati": "cincinnati",
+    "everett": "pooled",
+    "montgomery": "montgomery",
+    "nyc": "nyc",
+    "ramsey": "pooled",
+    "seattle": "pooled",
+    "sf": "pooled"
+   },
+   "outage_onsets": 30,
+   "outage_clusters": 30,
+   "controls": 95,
+   "sum_D": 937004.5389910156,
+   "outage_O": 143.0,
+   "outage_E": 28.98455486932034,
+   "control_O": 71.0,
+   "control_E": 57.13873014522774,
+   "resamples": 2000,
+   "seed": 20289929
+  },
+  "baseline_bias_dev_controls": {
+   "all_-24_+72": {
+    "level_x_shape": 1.0642523012840879,
+    "cell_mean": 1.0595155441627693,
+    "O": 1239.0,
+    "E": 1164.1976235382042
+   },
+   "-24..-3": {
+    "level_x_shape": 1.0896710017836575,
+    "cell_mean": 1.105070328229841,
+    "O": 279.0,
+    "E": 256.0405843078427
+   },
+   "-2..+1": {
+    "level_x_shape": 1.2425897428861565,
+    "cell_mean": 1.2731619844590556,
+    "O": 71.0,
+    "E": 57.138730145227726
+   },
+   "+2..+24": {
+    "level_x_shape": 1.1428475462455037,
+    "cell_mean": 1.1707110534811718,
+    "O": 316.0,
+    "E": 276.5023217997247
+   },
+   "+25..+72": {
+    "level_x_shape": 0.9973612792003022,
+    "cell_mean": 0.9691468519640869,
+    "O": 573.0,
+    "E": 574.515987285409
+   }
+  },
+  "per_source": {
+   "cincinnati": {
+    "onsets": 2,
+    "O": 8.0,
+    "E": 0.6731755579955483,
+    "D": 23902.423239818985,
+    "controls": 30,
+    "control_O": 9.0,
+    "control_E": 7.589436343206047
+   },
+   "everett": {
+    "onsets": 2,
+    "O": 0.0,
+    "E": 0.0,
+    "D": 20832.869986001686,
+    "controls": 2,
+    "control_O": 0.0,
+    "control_E": 0.0
+   },
+   "montgomery": {
+    "onsets": 6,
+    "O": 50.0,
+    "E": 6.601751834948737,
+    "D": 244707.5,
+    "controls": 17,
+    "control_O": 21.0,
+    "control_E": 15.461733795631048
+   },
+   "nyc": {
+    "onsets": 5,
+    "O": 26.0,
+    "E": 12.292395483178494,
+    "D": 143983.25,
+    "controls": 20,
+    "control_O": 36.0,
+    "control_E": 26.613492342240264
+   },
+   "ramsey": {
+    "onsets": 4,
+    "O": 4.0,
+    "E": 0.8026682741884937,
+    "D": 119370.37530686954,
+    "controls": 15,
+    "control_O": 1.0,
+    "control_E": 2.3638892069303585
+   },
+   "seattle": {
+    "onsets": 8,
+    "O": 16.0,
+    "E": 6.402727980845234,
+    "D": 202636.87045832555,
+    "controls": 7,
+    "control_O": 3.0,
+    "control_E": 3.0067191282090584
+   },
+   "sf": {
+    "onsets": 3,
+    "O": 39.0,
+    "E": 2.2118357381638303,
+    "D": 181571.25,
+    "controls": 4,
+    "control_O": 1.0,
+    "control_E": 2.103459329010952
+   }
+  },
+  "units_dropped_no_usable_onset_hour": {
+   "outage": 3,
+   "control": 9
+  },
+  "hourly_O_over_E_dev_onsets": {
+   "-24": [
+    2.0,
+    7.306369098940536
+   ],
+   "-23": [
+    5.0,
+    7.3456598391056005
+   ],
+   "-22": [
+    5.0,
+    7.195570788392935
+   ],
+   "-21": [
+    8.0,
+    7.241081944376636
+   ],
+   "-20": [
+    5.0,
+    7.0547065850251895
+   ],
+   "-19": [
+    5.0,
+    6.810025503086351
+   ],
+   "-18": [
+    12.0,
+    6.234514600460918
+   ],
+   "-17": [
+    4.0,
+    5.6026917258688025
+   ],
+   "-16": [
+    4.0,
+    5.1021182790120605
+   ],
+   "-15": [
+    5.0,
+    4.571288224922282
+   ],
+   "-14": [
+    5.0,
+    4.19175935408246
+   ],
+   "-13": [
+    1.0,
+    3.7928615581231933
+   ],
+   "-12": [
+    1.0,
+    3.498971033153354
+   ],
+   "-11": [
+    3.0,
+    3.525769117567262
+   ],
+   "-10": [
+    0.0,
+    3.749158080115036
+   ],
+   "-9": [
+    7.0,
+    4.008427192337387
+   ],
+   "-8": [
+    5.0,
+    4.432977184228626
+   ],
+   "-7": [
+    6.0,
+    5.1274960073695395
+   ],
+   "-6": [
+    2.0,
+    5.784829794377048
+   ],
+   "-5": [
+    10.0,
+    6.124421629804377
+   ],
+   "-4": [
+    8.0,
+    6.381543852547689
+   ],
+   "-3": [
+    9.0,
+    6.758849493261132
+   ],
+   "-2": [
+    7.0,
+    6.977648697733314
+   ],
+   "-1": [
+    15.0,
+    7.186169641629671
+   ],
+   "0": [
+    67.0,
+    7.399284992038764
+   ],
+   "1": [
+    54.0,
+    7.42145153791859
+   ],
+   "2": [
+    30.0,
+    7.268028264715195
+   ],
+   "3": [
+    19.0,
+    7.3390084645240234
+   ],
+   "4": [
+    25.0,
+    7.169991427947356
+   ],
+   "5": [
+    19.0,
+    6.940380705394668
+   ],
+   "6": [
+    11.0,
+    6.380304496756171
+   ],
+   "7": [
+    9.0,
+    5.7773599069470745
+   ],
+   "8": [
+    9.0,
+    5.275100260762955
+   ],
+   "9": [
+    8.0,
+    4.770882944987182
+   ],
+   "10": [
+    7.0,
+    4.372649605503434
+   ],
+   "11": [
+    6.0,
+    3.9323595231219652
+   ],
+   "12": [
+    4.0,
+    3.6388524298945684
+   ],
+   "13": [
+    3.0,
+    3.644086094069128
+   ],
+   "14": [
+    1.0,
+    3.870467061712488
+   ],
+   "15": [
+    3.0,
+    4.139604222063092
+   ],
+   "16": [
+    7.0,
+    4.56403555018054
+   ],
+   "17": [
+    5.0,
+    5.279712787139178
+   ],
+   "18": [
+    6.0,
+    5.928289946183652
+   ],
+   "19": [
+    7.0,
+    6.2539739708780075
+   ],
+   "20": [
+    9.0,
+    6.499257548855454
+   ],
+   "21": [
+    13.0,
+    6.827432038537417
+   ],
+   "22": [
+    12.0,
+    7.05067145122853
+   ],
+   "23": [
+    9.0,
+    7.246829019282912
+   ],
+   "24": [
+    12.0,
+    7.474904437280547
+   ],
+   "25": [
+    5.0,
+    7.5296660853954425
+   ],
+   "26": [
+    8.0,
+    7.364726559498888
+   ],
+   "27": [
+    8.0,
+    7.410554110829091
+   ],
+   "28": [
+    13.0,
+    7.207834767698813
+   ],
+   "29": [
+    8.0,
+    6.947995340498541
+   ],
+   "30": [
+    6.0,
+    6.370952632267595
+   ],
+   "31": [
+    9.0,
+    5.769256528107009
+   ],
+   "32": [
+    10.0,
+    5.288545432936133
+   ],
+   "33": [
+    5.0,
+    4.7621420143058355
+   ],
+   "34": [
+    6.0,
+    4.367665419950555
+   ],
+   "35": [
+    7.0,
+    3.9293185959342183
+   ],
+   "36": [
+    2.0,
+    3.6357747497926205
+   ],
+   "37": [
+    4.0,
+    3.6536899667957523
+   ],
+   "38": [
+    1.0,
+    3.8620893198538835
+   ],
+   "39": [
+    5.0,
+    4.132425557585248
+   ],
+   "40": [
+    4.0,
+    4.58079213305763
+   ],
+   "41": [
+    8.0,
+    5.312113095632897
+   ],
+   "42": [
+    6.0,
+    5.974604912413102
+   ],
+   "43": [
+    9.0,
+    6.303450516485191
+   ],
+   "44": [
+    5.0,
+    6.52934638430233
+   ],
+   "45": [
+    10.0,
+    6.862689175635338
+   ],
+   "46": [
+    7.0,
+    7.076544016192768
+   ],
+   "47": [
+    6.0,
+    7.2884835109253014
+   ],
+   "48": [
+    10.0,
+    7.500741360929711
+   ],
+   "49": [
+    7.0,
+    7.5445999316719625
+   ],
+   "50": [
+    7.0,
+    7.39843418720353
+   ],
+   "51": [
+    6.0,
+    7.47853013470891
+   ],
+   "52": [
+    12.0,
+    7.314862614342098
+   ],
+   "53": [
+    5.0,
+    7.077853188789593
+   ],
+   "54": [
+    5.0,
+    6.504514047212468
+   ],
+   "55": [
+    10.0,
+    5.896609993515748
+   ],
+   "56": [
+    1.0,
+    5.375630398568743
+   ],
+   "57": [
+    2.0,
+    4.911823564030785
+   ],
+   "58": [
+    4.0,
+    4.527039491733259
+   ],
+   "59": [
+    4.0,
+    4.101390147218939
+   ],
+   "60": [
+    3.0,
+    3.7814205635019142
+   ],
+   "61": [
+    3.0,
+    3.7536132691061597
+   ],
+   "62": [
+    2.0,
+    3.873717211461235
+   ],
+   "63": [
+    8.0,
+    4.2533534947608285
+   ],
+   "64": [
+    11.0,
+    4.664524611009553
+   ],
+   "65": [
+    7.0,
+    5.417921344510965
+   ],
+   "66": [
+    7.0,
+    6.119553831183237
+   ],
+   "67": [
+    6.0,
+    6.4741236119923
+   ],
+   "68": [
+    7.0,
+    6.723393120643004
+   ],
+   "69": [
+    8.0,
+    7.073298008309411
+   ],
+   "70": [
+    9.0,
+    7.3011952601389565
+   ],
+   "71": [
+    3.0,
+    7.50757805742912
+   ],
+   "72": [
+    8.0,
+    7.7255876631421
+   ]
+  }
+ },
+ "positions": {
+  "units": 122,
+  "units_without_admissible_shift": 7,
+  "admissible_shifts_min": 0,
+  "admissible_shifts_median": 91.0
+ },
+ "null": {
+  "null": {
+   "x": 0.0,
+   "reps": 1000,
+   "R3_pass_percentile": 0.055,
+   "R3_pass_bca": 0.065,
+   "coverage_of_x_percentile": 0.919,
+   "coverage_of_x_bca": 0.906,
+   "A_mean": 0.1882687631716637,
+   "A_median": 0.17099046931159503,
+   "A_sd": 1.6592437328427274,
+   "median_interval_width": 5.891560863972571,
+   "outage_E_median": 19.932365157486636,
+   "control_E_median": 48.54525847818414
+  },
+  "outage_units": 42,
+  "control_units": 73,
+  "sum_D": 401498.5313101428,
+  "secs": 90.1
+ },
+ "power": {
+  "power": [
+   {
+    "x": 0.47,
+    "reps": 1000,
+    "R3_pass_percentile": 0.084,
+    "R3_pass_bca": 0.1,
+    "coverage_of_x_percentile": 0.924,
+    "coverage_of_x_bca": 0.911,
+    "A_mean": 0.6607486982314107,
+    "A_median": 0.6852245715028394,
+    "A_sd": 1.6815992702034601,
+    "median_interval_width": 6.062448992330264,
+    "outage_E_median": 19.932365157486636,
+    "control_E_median": 48.54525847818414
+   },
+   {
+    "x": 0.94,
+    "reps": 1000,
+    "R3_pass_percentile": 0.134,
+    "R3_pass_bca": 0.149,
+    "coverage_of_x_percentile": 0.922,
+    "coverage_of_x_bca": 0.919,
+    "A_mean": 1.1282472950195737,
+    "A_median": 1.0890436187999475,
+    "A_sd": 1.7306571724196131,
+    "median_interval_width": 6.140438160941871,
+    "outage_E_median": 19.932365157486636,
+    "control_E_median": 48.54525847818414
+   },
+   {
+    "x": 1.43,
+    "reps": 1000,
+    "R3_pass_percentile": 0.198,
+    "R3_pass_bca": 0.211,
+    "coverage_of_x_percentile": 0.919,
+    "coverage_of_x_bca": 0.902,
+    "A_mean": 1.6027197653879541,
+    "A_median": 1.5875960960725037,
+    "A_sd": 1.7513760725229102,
+    "median_interval_width": 6.269823593197845,
+    "outage_E_median": 19.932365157486636,
+    "control_E_median": 48.54525847818414
+   },
+   {
+    "x": 2.86,
+    "reps": 1000,
+    "R3_pass_percentile": 0.434,
+    "R3_pass_bca": 0.446,
+    "coverage_of_x_percentile": 0.919,
+    "coverage_of_x_bca": 0.912,
+    "A_mean": 3.0336091839004715,
+    "A_median": 2.9579915940091364,
+    "A_sd": 1.8554620042708627,
+    "median_interval_width": 6.6220069795383525,
+    "outage_E_median": 19.932365157486636,
+    "control_E_median": 48.54525847818414
+   },
+   {
+    "x": 4.7,
+    "reps": 1000,
+    "R3_pass_percentile": 0.732,
+    "R3_pass_bca": 0.74,
+    "coverage_of_x_percentile": 0.926,
+    "coverage_of_x_bca": 0.927,
+    "A_mean": 4.834612035991684,
+    "A_median": 4.752010077711241,
+    "A_sd": 1.9495794101524304,
+    "median_interval_width": 7.039904831054187,
+    "outage_E_median": 19.932365157486636,
+    "control_E_median": 48.54525847818414
+   },
+   {
+    "x": 9.4,
+    "reps": 1000,
+    "R3_pass_percentile": 0.99,
+    "R3_pass_bca": 0.991,
+    "coverage_of_x_percentile": 0.927,
+    "coverage_of_x_bca": 0.923,
+    "A_mean": 9.577344204366858,
+    "A_median": 9.55969242193078,
+    "A_sd": 2.2052423988148617,
+    "median_interval_width": 8.04484826271122,
+    "outage_E_median": 19.932365157486636,
+    "control_E_median": 48.54525847818414
+   },
+   {
+    "x": 6.84,
+    "reps": 1000,
+    "R3_pass_percentile": 0.933,
+    "R3_pass_bca": 0.933,
+    "coverage_of_x_percentile": 0.925,
+    "coverage_of_x_bca": 0.923,
+    "A_mean": 7.010958726846755,
+    "A_median": 6.9650972896721015,
+    "A_sd": 2.070992050850571,
+    "median_interval_width": 7.537378469519104,
+    "outage_E_median": 19.932365157486636,
+    "control_E_median": 48.54525847818414
+   },
+   {
+    "x": 11.77,
+    "reps": 1000,
+    "R3_pass_percentile": 0.999,
+    "R3_pass_bca": 0.998,
+    "coverage_of_x_percentile": 0.918,
+    "coverage_of_x_bca": 0.918,
+    "A_mean": 11.922309195715046,
+    "A_median": 11.86987252612781,
+    "A_sd": 2.331679683827541,
+    "median_interval_width": 8.463075488882193,
+    "outage_E_median": 19.932365157486636,
+    "control_E_median": 48.54525847818414
+   }
+  ],
+  "outage_units": 42,
+  "control_units": 73,
+  "sum_D": 401498.5313101428,
+  "secs": 1578.0
+ },
+ "rule": {
+  "interval": "percentile",
+  "fpr_max": 0.06,
+  "R3_power_at_0.94": 0.134,
+  "C2_status": "supportive"
+ }
+}

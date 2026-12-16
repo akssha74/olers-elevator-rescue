@@ -1,0 +1,87 @@
+check,estimand,fit_set,eval_set,method,n_fit,n_eval,splits,splits_with_infinite_multiplier,orig_coverage,orig_lower_miss,orig_upper_miss,cal_coverage,cal_lower_miss,cal_upper_miss,cal_coverage_p2.5,cal_coverage_p97.5,cal_lower_miss_p97.5,cal_upper_miss_p97.5
+H1_random_split,C1_SR,validation_hours_n26,validation_hours_n26 (held-out half),arm_multiplier,500,500,200,2,0.91541,0.027830000000000004,0.05676000000000002,0.94128,0.02418,0.02458,0.92395,0.97405,0.036,0.046
+H1_random_split,C1_SR,validation_hours_n26,validation_hours_n26 (held-out half),studentized_pivot,500,500,200,0,0.9187100000000001,0.02636,0.05493000000000002,0.9505199999999999,0.012730000000000002,0.03675,0.9319000000000001,0.97005,0.022,0.05405000000000001
+H1_random_split,C1_SR,main_n26,main_n26 (held-out half),arm_multiplier,500,500,200,0,0.9038999999999998,0.015110000000000002,0.08011999999999998,0.9606600000000001,0.015110000000000002,0.023360000000000002,0.93995,0.978,0.022,0.044050000000000006
+H1_random_split,C1_SR,main_n26,main_n26 (held-out half),studentized_pivot,500,500,200,0,0.90471,0.014460000000000002,0.07982999999999998,0.9580299999999999,0.006680000000000002,0.03429,0.9339000000000001,0.976,0.012,0.058
+H1_random_split,C1_SR,validation_hours_n27to46,validation_hours_n27to46 (held-out half),arm_multiplier,2500,2500,200,0,0.926284,0.026632,0.04708400000000001,0.9509360000000001,0.024742,0.024322,0.9391900000000001,0.96085,0.030810000000000004,0.0328
+H1_random_split,C1_SR,validation_hours_n27to46,validation_hours_n27to46 (held-out half),studentized_pivot,2500,2500,200,0,0.926148,0.026198000000000003,0.047654,0.9564480000000001,0.014750000000000001,0.028802000000000005,0.9456,0.9668,0.0192,0.0392
+H1_random_split,C1_SR,main_n27to46,main_n27to46 (held-out half),arm_multiplier,2500,2500,200,0,0.9259599999999999,0.015002,0.05903800000000001,0.96016,0.015002,0.024838,0.95159,0.9692,0.018,0.0332
+H1_random_split,C1_SR,main_n27to46,main_n27to46 (held-out half),studentized_pivot,2500,2500,200,0,0.9259539999999999,0.015110000000000002,0.058936,0.96042,0.010903999999999999,0.028676,0.9499799999999999,0.96803,0.014,0.0392
+H2_cross_arm,C1_SR,main_n26,validation_hours_n26,arm_multiplier,,1000,1,,0.917,0.027,0.056,0.944,0.027,0.029,,,,
+H2_cross_arm,C1_SR,validation_hours_n26,main_n26,arm_multiplier,,1000,1,,0.904,0.015,0.08,0.967,0.013,0.019,,,,
+H3_cross_size,C1_SR,validation_hours_n27to46,validation_hours_n26,arm_multiplier,,1000,1,,0.917,0.027,0.056,0.932,0.026,0.042,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n27,arm_multiplier,,1000,1,,0.914,0.023,0.063,0.968,0.018,0.014,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n30,arm_multiplier,,1000,1,,0.921,0.026,0.053,0.962,0.023,0.015,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n33,arm_multiplier,,1000,1,,0.933,0.028,0.039,0.967,0.026,0.007,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n36,arm_multiplier,,1000,1,,0.944,0.018,0.038,0.978,0.015,0.007,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n46,arm_multiplier,,1000,1,,0.919,0.037,0.044,0.959,0.033,0.008,,,,
+H3_cross_size,C1_SR,main_n27to46,main_n26,arm_multiplier,,1000,1,,0.904,0.015,0.08,0.944,0.015,0.04,,,,
+H3_cross_size,C1_SR,main_n26,main_n27,arm_multiplier,,1000,1,,0.921,0.013,0.066,0.968,0.013,0.019,,,,
+H3_cross_size,C1_SR,main_n26,main_n30,arm_multiplier,,1000,1,,0.922,0.016,0.062,0.96,0.016,0.024,,,,
+H3_cross_size,C1_SR,main_n26,main_n33,arm_multiplier,,1000,1,,0.934,0.017,0.049,0.966,0.017,0.017,,,,
+H3_cross_size,C1_SR,main_n26,main_n36,arm_multiplier,,1000,1,,0.916,0.017,0.067,0.972,0.017,0.011,,,,
+H3_cross_size,C1_SR,main_n26,main_n46,arm_multiplier,,1000,1,,0.937,0.012,0.051,0.975,0.012,0.013,,,,
+H2_cross_arm,C1_SR,main_n26,validation_hours_n26,studentized_pivot,,1000,1,,0.917,0.027,0.056,0.952,0.017,0.031,,,,
+H2_cross_arm,C1_SR,validation_hours_n26,main_n26,studentized_pivot,,1000,1,,0.904,0.015,0.08,0.956,0.004,0.039,,,,
+H3_cross_size,C1_SR,validation_hours_n27to46,validation_hours_n26,studentized_pivot,,1000,1,,0.917,0.027,0.056,0.943,0.013,0.044,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n27,studentized_pivot,,1000,1,,0.914,0.023,0.063,0.971,0.008,0.021,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n30,studentized_pivot,,1000,1,,0.921,0.026,0.053,0.961,0.014,0.025,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n33,studentized_pivot,,1000,1,,0.933,0.028,0.039,0.97,0.014,0.016,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n36,studentized_pivot,,1000,1,,0.944,0.018,0.038,0.973,0.013,0.014,,,,
+H3_cross_size,C1_SR,validation_hours_n26,validation_hours_n46,studentized_pivot,,1000,1,,0.919,0.037,0.044,0.962,0.023,0.015,,,,
+H3_cross_size,C1_SR,main_n27to46,main_n26,studentized_pivot,,1000,1,,0.904,0.015,0.08,0.95,0.006,0.043,,,,
+H3_cross_size,C1_SR,main_n26,main_n27,studentized_pivot,,1000,1,,0.921,0.013,0.066,0.971,0.009,0.02,,,,
+H3_cross_size,C1_SR,main_n26,main_n30,studentized_pivot,,1000,1,,0.922,0.016,0.062,0.968,0.01,0.022,,,,
+H3_cross_size,C1_SR,main_n26,main_n33,studentized_pivot,,1000,1,,0.934,0.017,0.049,0.968,0.014,0.018,,,,
+H3_cross_size,C1_SR,main_n26,main_n36,studentized_pivot,,1000,1,,0.916,0.017,0.067,0.975,0.014,0.011,,,,
+H3_cross_size,C1_SR,main_n26,main_n46,studentized_pivot,,1000,1,,0.937,0.012,0.051,0.979,0.01,0.011,,,,
+H1_random_split,C1_A,validation_hours_n26,validation_hours_n26 (held-out half),arm_multiplier,500,500,200,0,0.91935,0.02529,0.05536000000000001,0.9548499999999999,0.021710000000000004,0.023440000000000003,0.93,0.976,0.036,0.044
+H1_random_split,C1_A,validation_hours_n26,validation_hours_n26 (held-out half),studentized_pivot,500,500,200,0,0.9180000000000001,0.027000000000000003,0.05500000000000001,0.96006,0.01554,0.024400000000000005,0.93795,0.97805,0.02605000000000001,0.04205000000000001
+H1_random_split,C1_A,main_n26,main_n26 (held-out half),arm_multiplier,500,500,200,0,0.90482,0.01617,0.07900999999999998,0.96037,0.01615,0.023479999999999997,0.942,0.976,0.024,0.042
+H1_random_split,C1_A,main_n26,main_n26 (held-out half),studentized_pivot,500,500,200,0,0.9058000000000002,0.01608,0.07812,0.9637399999999999,0.012360000000000003,0.023900000000000005,0.94395,0.98005,0.02,0.044
+H1_random_split,C1_A,validation_hours_n27to46,validation_hours_n27to46 (held-out half),arm_multiplier,2500,2500,200,0,0.9267780000000001,0.026366,0.046856,0.951002,0.024547999999999997,0.02445,0.93918,0.9632,0.0304,0.03324000000000001
+H1_random_split,C1_A,validation_hours_n27to46,validation_hours_n27to46 (held-out half),studentized_pivot,2500,2500,200,0,0.92698,0.026366,0.046654,0.958482,0.017734,0.023784,0.94999,0.96641,0.022010000000000002,0.031230000000000004
+H1_random_split,C1_A,main_n27to46,main_n27to46 (held-out half),arm_multiplier,2500,2500,200,0,0.9266560000000001,0.01524,0.058103999999999996,0.95982,0.01524,0.024939999999999997,0.95079,0.9684,0.018410000000000003,0.0336
+H1_random_split,C1_A,main_n27to46,main_n27to46 (held-out half),studentized_pivot,2500,2500,200,0,0.92693,0.015366,0.057704000000000005,0.9641,0.012206000000000002,0.023693999999999996,0.95479,0.9732099999999999,0.015210000000000003,0.032010000000000004
+H2_cross_arm,C1_A,main_n26,validation_hours_n26,arm_multiplier,,1000,1,,0.919,0.026,0.055,0.946,0.026,0.028,,,,
+H2_cross_arm,C1_A,validation_hours_n26,main_n26,arm_multiplier,,1000,1,,0.905,0.016,0.079,0.969,0.014,0.017,,,,
+H3_cross_size,C1_A,validation_hours_n27to46,validation_hours_n26,arm_multiplier,,1000,1,,0.919,0.026,0.055,0.933,0.026,0.041,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n27,arm_multiplier,,1000,1,,0.914,0.023,0.063,0.966,0.018,0.016,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n30,arm_multiplier,,1000,1,,0.923,0.026,0.051,0.966,0.022,0.012,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n33,arm_multiplier,,1000,1,,0.933,0.028,0.039,0.966,0.025,0.009,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n36,arm_multiplier,,1000,1,,0.944,0.018,0.038,0.98,0.014,0.006,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n46,arm_multiplier,,1000,1,,0.919,0.037,0.044,0.96,0.03,0.01,,,,
+H3_cross_size,C1_A,main_n27to46,main_n26,arm_multiplier,,1000,1,,0.905,0.016,0.079,0.952,0.016,0.032,,,,
+H3_cross_size,C1_A,main_n26,main_n27,arm_multiplier,,1000,1,,0.923,0.014,0.063,0.965,0.014,0.021,,,,
+H3_cross_size,C1_A,main_n26,main_n30,arm_multiplier,,1000,1,,0.922,0.016,0.062,0.962,0.016,0.022,,,,
+H3_cross_size,C1_A,main_n26,main_n33,arm_multiplier,,1000,1,,0.934,0.017,0.049,0.965,0.017,0.018,,,,
+H3_cross_size,C1_A,main_n26,main_n36,arm_multiplier,,1000,1,,0.918,0.017,0.065,0.969,0.017,0.014,,,,
+H3_cross_size,C1_A,main_n26,main_n46,arm_multiplier,,1000,1,,0.937,0.012,0.051,0.972,0.012,0.016,,,,
+H4_effect_size,C1_A,validation_hours_n26_null,validation_hours_n26_x0.47,arm_multiplier,,1000,1,,0.907,0.038,0.055,0.952,0.032,0.016,,,,
+H4_effect_size,C1_A,validation_hours_n26_null,validation_hours_n26_x0.94,arm_multiplier,,1000,1,,0.927,0.032,0.041,0.964,0.027,0.009,,,,
+H4_effect_size,C1_A,validation_hours_n26_null,validation_hours_n26_x1.43,arm_multiplier,,1000,1,,0.93,0.034,0.036,0.962,0.03,0.008,,,,
+H4_effect_size,C1_A,main_n26_null,main_n26_x0.47,arm_multiplier,,1000,1,,0.924,0.022,0.054,0.963,0.022,0.015,,,,
+H4_effect_size,C1_A,main_n26_null,main_n26_x0.94,arm_multiplier,,1000,1,,0.923,0.027,0.05,0.957,0.027,0.016,,,,
+H4_effect_size,C1_A,main_n26_null,main_n26_x1.43,arm_multiplier,,1000,1,,0.92,0.026,0.054,0.955,0.026,0.019,,,,
+H2_cross_arm,C1_A,main_n26,validation_hours_n26,studentized_pivot,,1000,1,,0.919,0.026,0.055,0.943,0.022,0.035,,,,
+H2_cross_arm,C1_A,validation_hours_n26,main_n26,studentized_pivot,,1000,1,,0.905,0.016,0.079,0.973,0.007,0.02,,,,
+H3_cross_size,C1_A,validation_hours_n27to46,validation_hours_n26,studentized_pivot,,1000,1,,0.919,0.026,0.055,0.946,0.015,0.039,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n27,studentized_pivot,,1000,1,,0.914,0.023,0.063,0.974,0.014,0.012,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n30,studentized_pivot,,1000,1,,0.923,0.026,0.051,0.965,0.019,0.016,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n33,studentized_pivot,,1000,1,,0.933,0.028,0.039,0.974,0.015,0.011,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n36,studentized_pivot,,1000,1,,0.944,0.018,0.038,0.979,0.012,0.009,,,,
+H3_cross_size,C1_A,validation_hours_n26,validation_hours_n46,studentized_pivot,,1000,1,,0.919,0.037,0.044,0.954,0.031,0.015,,,,
+H3_cross_size,C1_A,main_n27to46,main_n26,studentized_pivot,,1000,1,,0.905,0.016,0.079,0.961,0.013,0.026,,,,
+H3_cross_size,C1_A,main_n26,main_n27,studentized_pivot,,1000,1,,0.923,0.014,0.063,0.968,0.008,0.024,,,,
+H3_cross_size,C1_A,main_n26,main_n30,studentized_pivot,,1000,1,,0.922,0.016,0.062,0.965,0.012,0.023,,,,
+H3_cross_size,C1_A,main_n26,main_n33,studentized_pivot,,1000,1,,0.934,0.017,0.049,0.969,0.01,0.021,,,,
+H3_cross_size,C1_A,main_n26,main_n36,studentized_pivot,,1000,1,,0.918,0.017,0.065,0.963,0.014,0.023,,,,
+H3_cross_size,C1_A,main_n26,main_n46,studentized_pivot,,1000,1,,0.937,0.012,0.051,0.963,0.011,0.026,,,,
+H4_effect_size,C1_A,validation_hours_n26_null,validation_hours_n26_x0.47,studentized_pivot,,1000,1,,0.907,0.038,0.055,0.945,0.026,0.029,,,,
+H4_effect_size,C1_A,validation_hours_n26_null,validation_hours_n26_x0.94,studentized_pivot,,1000,1,,0.927,0.032,0.041,0.961,0.024,0.015,,,,
+H4_effect_size,C1_A,validation_hours_n26_null,validation_hours_n26_x1.43,studentized_pivot,,1000,1,,0.93,0.034,0.036,0.963,0.024,0.013,,,,
+H4_effect_size,C1_A,main_n26_null,main_n26_x0.47,studentized_pivot,,1000,1,,0.924,0.022,0.054,0.961,0.018,0.021,,,,
+H4_effect_size,C1_A,main_n26_null,main_n26_x0.94,studentized_pivot,,1000,1,,0.923,0.027,0.05,0.957,0.021,0.022,,,,
+H4_effect_size,C1_A,main_n26_null,main_n26_x1.43,studentized_pivot,,1000,1,,0.92,0.026,0.054,0.947,0.022,0.031,,,,
+H1_random_split,C2_A_CAD,c2_placebo_week_shift,c2_placebo_week_shift (held-out half),arm_multiplier,500,500,200,0,0.91872,0.055160000000000015,0.02612,0.9527500000000001,0.0245,0.022750000000000003,0.93,0.978,0.044,0.036
+H1_random_split,C2_A_CAD,c2_placebo_week_shift,c2_placebo_week_shift (held-out half),studentized_pivot,500,500,200,0,0.91857,0.05566000000000001,0.02577,0.9555899999999999,0.024220000000000005,0.02019,0.934,0.978,0.042100000000000026,0.03005000000000001

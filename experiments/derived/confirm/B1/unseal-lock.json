@@ -1,0 +1,16 @@
+{
+ "block": "B1",
+ "status": "completed",
+ "started_utc": "2026-09-30T02:18:28Z",
+ "code_freeze_sha256": "d5b7a0e23418b1ff9433d871da7224a6fad60a00535bbff1ab4411bd2d74eed4",
+ "code_freeze_frozen_utc": "2026-09-30T02:16:23Z",
+ "repairs": 0,
+ "pid": 66433,
+ "steps_secs": {
+  "windows": 1.5,
+  "did": 2.7,
+  "ruh": 2.2,
+  "med": 13.5
+ },
+ "completed_utc": "2026-09-30T02:33:26Z"
+}

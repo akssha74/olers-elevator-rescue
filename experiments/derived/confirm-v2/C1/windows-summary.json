@@ -1,0 +1,410 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_windows",
+ "method": "CONFIRM-v2 C1 prep (exposure/eligibility; no 353/321), task 4: C1 events and windows (exposure only). Code path of post_unseal_audit_2019_feasibility.py windows(): the frozen 2019-2024 events build (scratch/events via estimate.load_events) with the B1 event rule applied to 2019 (event starts in 2019 and has a county >= 20,000 customers out); strengthen.build_windows3 through strengthen.set_block with confirm.block_cfg('B1') settings adapted to 2019 (H0 = 0, NH3 = 2019 local hours, T2022 = P0 = 2019-01-01, YEARS = (2019,), T_END = 2020-01-01, development panel exposure, frozen development share20 cut points), the DQ rule, the placebo rule and strengthen.select3. Changes from the audit: eligibility = rule E19 (v2_c1_eligibility.py) in place of the audit scenarios, and PRED = None (build_windows3 reads exposure only). Windows of New York County (36061) whose hours k = -24..+72 (primary or event-start onset) touch local day 2019-07-13 are dropped before select3 (pilot execution-validity check 2). Expected counts are sums of the regenerated 2019 muL, muG, muT, muTf (v2_c1_predict.py c1) over k = -2..+1 and k = 0..+5: model predictions, not outcomes. No outcome column is read. Outputs (derived/confirm-v2/C1): windows.csv, windows-expected.csv, windows-summary.json, windows-build/windows3.json; scratch/confirm-v2/C1/windows-build/windows3.parquet (all candidate windows before select3).",
+ "cutpoints_frozen_from_development": {
+  "q33": 0.04858490905807645,
+  "q67": 0.0817351017772102,
+  "q90": 0.146512310747634,
+  "n_counties": 572
+ },
+ "summary_rows_audit_table_2a": {
+  "eligible_counties": 396,
+  "events_pilot_definition_2019": 46,
+  "events_with_outage_window_any_dq": 28,
+  "events_with_dq_pass_outage_window": 26,
+  "outage_windows_dq_pass": 62,
+  "outage_counties": 53,
+  "placebo_windows": 222,
+  "events_with_placebo_window": 26,
+  "placebo_counties": 126,
+  "outage_windows_lost_to_dq": 5,
+  "customers_out_peak_sum_outage_windows": 2918358.5,
+  "no_active_warning_events": 3,
+  "no_active_warning_events_red_flag_ignored": 4
+ },
+ "audit_S2_flag2021_reference": {
+  "eligible_counties": 415,
+  "events_with_dq_pass_outage_window": 27,
+  "outage_windows_dq_pass": 66,
+  "outage_counties": 56,
+  "placebo_windows": 298,
+  "events_with_placebo_window": 27,
+  "outage_windows_lost_to_dq": 5,
+  "customers_out_peak_sum_outage_windows": 3030000.0,
+  "no_active_warning_events": 3,
+  "no_active_warning_events_red_flag_ignored": 4
+ },
+ "difference_vs_audit_S2": {
+  "eligible_counties": -19,
+  "events_with_dq_pass_outage_window": -1,
+  "outage_windows_dq_pass": -4,
+  "outage_counties": -3,
+  "placebo_windows": -76,
+  "events_with_placebo_window": -1,
+  "outage_windows_lost_to_dq": 0,
+  "customers_out_peak_sum_outage_windows": -111642.0,
+  "no_active_warning_events": 0,
+  "no_active_warning_events_red_flag_ignored": 0
+ },
+ "windows3_json": {
+  "dq_rule": {
+   "counties_in_panel": 632,
+   "panel_counties_failing": 21,
+   "failing_counties": [
+    {
+     "fips": 26021,
+     "county": "Berrien, MI",
+     "mcc": 12805.0,
+     "occupied_units": 63651.0,
+     "ratio": 0.20117515828502303
+    },
+    {
+     "fips": 29097,
+     "county": "Jasper, MO",
+     "mcc": 14537.0,
+     "occupied_units": 48367.0,
+     "ratio": 0.3005561643269171
+    },
+    {
+     "fips": 37001,
+     "county": "Alamance, NC",
+     "mcc": 925.0,
+     "occupied_units": 68441.0,
+     "ratio": 0.013515290542218845
+    },
+    {
+     "fips": 37021,
+     "county": "Buncombe, NC",
+     "mcc": 32499.0,
+     "occupied_units": 102672.0,
+     "ratio": 0.3165322580645161
+    },
+    {
+     "fips": 37025,
+     "county": "Cabarrus, NC",
+     "mcc": 36290.0,
+     "occupied_units": 80370.0,
+     "ratio": 0.4515366430260047
+    },
+    {
+     "fips": 37035,
+     "county": "Catawba, NC",
+     "mcc": 8165.0,
+     "occupied_units": 65201.0,
+     "ratio": 0.12522814067268906
+    },
+    {
+     "fips": 37063,
+     "county": "Durham, NC",
+     "mcc": 6008.0,
+     "occupied_units": 138502.0,
+     "ratio": 0.04337843496844811
+    },
+    {
+     "fips": 37067,
+     "county": "Forsyth, NC",
+     "mcc": 27915.0,
+     "occupied_units": 155743.0,
+     "ratio": 0.17923759013246182
+    },
+    {
+     "fips": 37081,
+     "county": "Guilford, NC",
+     "mcc": 41756.0,
+     "occupied_units": 215807.0,
+     "ratio": 0.1934876996575644
+    },
+    {
+     "fips": 37085,
+     "county": "Harnett, NC",
+     "mcc": 22060.0,
+     "occupied_units": 48639.0,
+     "ratio": 0.45354550874812394
+    },
+    {
+     "fips": 37087,
+     "county": "Haywood, NC",
+     "mcc": null,
+     "occupied_units": 26772.0,
+     "ratio": null
+    },
+    {
+     "fips": 37089,
+     "county": "Henderson, NC",
+     "mcc": 24.0,
+     "occupied_units": 50423.0,
+     "ratio": 0.0004759732661682169
+    },
+    {
+     "fips": 37097,
+     "county": "Iredell, NC",
+     "mcc": 35197.0,
+     "occupied_units": 73913.0,
+     "ratio": 0.47619498599705057
+    },
+    {
+     "fips": 37101,
+     "county": "Johnston, NC",
+     "mcc": 13828.0,
+     "occupied_units": 82293.0,
+     "ratio": 0.16803373312432407
+    },
+    {
+     "fips": 37119,
+     "county": "Mecklenburg, NC",
+     "mcc": 28172.0,
+     "occupied_units": 455494.0,
+     "ratio": 0.06184933281228732
+    },
+    {
+     "fips": 37129,
+     "county": "New Hanover, NC",
+     "mcc": 2544.0,
+     "occupied_units": 102376.0,
+     "ratio": 0.024849574118934126
+    },
+    {
+     "fips": 37135,
+     "county": "Orange, NC",
+     "mcc": 19163.0,
+     "occupied_units": 56456.0,
+     "ratio": 0.3394324783902508
+    },
+    {
+     "fips": 37159,
+     "county": "Rowan, NC",
+     "mcc": 16951.0,
+     "occupied_units": 57762.0,
+     "ratio": 0.29346283023441017
+    },
+    {
+     "fips": 37183,
+     "county": "Wake, NC",
+     "mcc": 46622.0,
+     "occupied_units": 445636.0,
+     "ratio": 0.10461901641698607
+    },
+    {
+     "fips": 37191,
+     "county": "Wayne, NC",
+     "mcc": 18042.0,
+     "occupied_units": 46888.0,
+     "ratio": 0.3847892851049309
+    },
+    {
+     "fips": 48441,
+     "county": "Taylor, TX",
+     "mcc": 18703.0,
+     "occupied_units": 54390.0,
+     "ratio": 0.34386835815407246
+    }
+   ],
+   "outage_windows_excluded": 5,
+   "outage_windows_total": 67,
+   "outage_events_losing_all_counties": 2,
+   "placebo_windows_excluded": 6,
+   "placebo_windows_total": 442,
+   "candidate_county_years_excluded": 8,
+   "candidate_county_years_total": 216,
+   "candidate_counties_excluded": 8
+  },
+  "n_outage_windows_dq": 62,
+  "n_events_with_outage_dq": 26,
+  "n_placebo_windows_dq": 436,
+  "n_events_with_placebo_dq": 44,
+  "placebo_rejected_peakfrac_ge_1pct": 343
+ },
+ "new_york_county_exclusion": {
+  "rule": "drop windows of 36061 whose k = -24..+72 touch local 2019-07-13",
+  "candidate_windows_of_36061": 7,
+  "dropped": [],
+  "remaining_36061_windows_touching_2019_07_06": 0,
+  "selected_windows_of_36061": 4
+ },
+ "events": {
+  "outage_events": [
+   1,
+   7,
+   19,
+   24,
+   44,
+   46,
+   54,
+   57,
+   58,
+   61,
+   65,
+   72,
+   75,
+   76,
+   84,
+   86,
+   94,
+   99,
+   103,
+   112,
+   113,
+   114,
+   119,
+   121,
+   124,
+   125
+  ],
+  "by_month_of_event_start": {
+   "1": 1,
+   "2": 2,
+   "3": 1,
+   "5": 5,
+   "6": 5,
+   "7": 2,
+   "8": 2,
+   "9": 1,
+   "10": 5,
+   "11": 2
+  },
+  "no_active_warning_events": [
+   7,
+   94,
+   113
+  ],
+  "no_active_warning_events_red_flag_ignored": [
+   7,
+   94,
+   112,
+   113
+  ],
+  "warnings_coverage": {
+   "months_checked": 11,
+   "min_county_rows_in_a_month": 5651,
+   "threshold": 2105.5
+  }
+ },
+ "expected_counts_totals": {
+  "E_L_k-2_+1": {
+   "outage": 3.5429810928326333,
+   "placebo": 78.4269873788271,
+   "outage_windows_nan": 0,
+   "placebo_windows_nan": 0
+  },
+  "E_G_k-2_+1": {
+   "outage": 2.371051508351229,
+   "placebo": 54.78518619394556,
+   "outage_windows_nan": 0,
+   "placebo_windows_nan": 0
+  },
+  "E_T_k-2_+1": {
+   "outage": 2.5000000298023224,
+   "placebo": 98.33333358168602,
+   "outage_windows_nan": 1,
+   "placebo_windows_nan": 0
+  },
+  "E_Tf_k-2_+1": {
+   "outage": 2.734610999090364,
+   "placebo": 100.21445048606256,
+   "outage_windows_nan": 1,
+   "placebo_windows_nan": 0
+  },
+  "E_L_k0_+5": {
+   "outage": 4.960905145475408,
+   "placebo": 90.67497726092006,
+   "outage_windows_nan": 0,
+   "placebo_windows_nan": 0
+  },
+  "E_G_k0_+5": {
+   "outage": 3.536040740524186,
+   "placebo": 63.777727705648594,
+   "outage_windows_nan": 0,
+   "placebo_windows_nan": 0
+  },
+  "E_T_k0_+5": {
+   "outage": 5.166666746139526,
+   "placebo": 116.4166669845581,
+   "outage_windows_nan": 1,
+   "placebo_windows_nan": 0
+  },
+  "E_Tf_k0_+5": {
+   "outage": 5.5140500471316045,
+   "placebo": 119.69183440209599,
+   "outage_windows_nan": 1,
+   "placebo_windows_nan": 0
+  }
+ },
+ "E_L_k-2_+1_per_window": {
+  "outage_quantiles_0_10_50_90_100": [
+   0.0014954210782889277,
+   0.003186758141964674,
+   0.012891595251858234,
+   0.09709195494651791,
+   1.0616781562566757
+  ],
+  "placebo_quantiles_0_10_50_90_100": [
+   0.00028654153538809624,
+   0.004393732175230981,
+   0.03357518860138953,
+   0.6752384729683404,
+   6.9700011014938354
+  ],
+  "windows_below_floor": {
+   "0.01": {
+    "outage": 27,
+    "placebo": 44
+   },
+   "0.02": {
+    "outage": 35,
+    "placebo": 76
+   },
+   "0.05": {
+    "outage": 50,
+    "placebo": 124
+   }
+  }
+ },
+ "january_2019_lag_edges": {
+  "T_fewer_than_4_lag_weeks (before 2019-01-29)": {
+   "window_hours_k-2_+1": 20,
+   "windows_k-2_+1": 5,
+   "window_hours_k-24_+72": 485,
+   "windows_k-24_+72": 5
+  },
+  "ai_lag7_zero_filled (before 2019-01-08)": {
+   "window_hours_k-2_+1": 0,
+   "windows_k-2_+1": 0,
+   "window_hours_k-24_+72": 0,
+   "windows_k-24_+72": 0
+  },
+  "ai_lag7_7d_partly_zero (before 2019-01-14)": {
+   "window_hours_k-2_+1": 20,
+   "windows_k-2_+1": 5,
+   "window_hours_k-24_+72": 304,
+   "windows_k-24_+72": 5
+  },
+  "ai_lag7_28d_partly_zero (before 2019-02-04)": {
+   "window_hours_k-2_+1": 20,
+   "windows_k-2_+1": 5,
+   "window_hours_k-24_+72": 485,
+   "windows_k-24_+72": 5
+  },
+  "ai_lag7_28d_B2_path_vs_panel_difference (before 2019-01-04)": {
+   "window_hours_k-2_+1": 0,
+   "windows_k-2_+1": 0,
+   "window_hours_k-24_+72": 0,
+   "windows_k-24_+72": 0
+  }
+ },
+ "clean_onset_flag": {
+  "outage_windows_pre_peakfrac_ge_1pct": 30,
+  "placebo_windows_pre_peakfrac_ge_1pct": 0
+ },
+ "files": {
+  "windows.csv": {
+   "path": "experiments/derived/confirm-v2/C1/windows.csv",
+   "sha256": "a9955f0887973192782b0596a8704f1ae1e19b8e445a87e461e0abb12191959d"
+  },
+  "windows-expected.csv": {
+   "path": "experiments/derived/confirm-v2/C1/windows-expected.csv",
+   "sha256": "a7835e07eb20a8df3dfc777f5362ef1de8e4899f90ca0c766b09705d0f346af6"
+  }
+ },
+ "secs": 17.9
+}

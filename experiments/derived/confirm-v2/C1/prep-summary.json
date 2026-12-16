@@ -1,0 +1,681 @@
+{
+ "label": "CONFIRM-v2 C1 PREP (exposure/eligibility only): no type-353 or 321 count of a 2019 outage or placebo window was read, tabulated or written; research/confirmatory-preregistration-v2.md",
+ "step": "v2_c1_summary",
+ "written_utc": "2026-09-30T06:25:18Z",
+ "inputs": {
+  "weather": true,
+  "check2024": true,
+  "frozen2019": true,
+  "predictions": true,
+  "eligibility": true,
+  "windows": true
+ },
+ "nfirs_access": {
+  "log": "experiments/logs/outcome-access.jsonl",
+  "entries_total": 14498,
+  "c1_prep_entries": 422,
+  "c1_prep_by_form": {
+   "layer 2019 stats where=(INC_TYPE IS NULL OR INC_TYPE NOT IN ('321','353')) groupby=INC_DATE": 422
+  },
+  "c1_prep_row_pulls": 0,
+  "c1_prep_non_2019_layer": 0,
+  "c1_prep_where_not_excluding_321_353": 0,
+  "first_utc": "2026-09-30T05:55:29Z",
+  "last_utc": "2026-09-30T06:16:01Z",
+  "other_CONFIRM-v2_C1_entries_without_the_prefix": 0
+ },
+ "frozen_integrity": {
+  "frozen_code_changed_since_baseline": [],
+  "frozen_code_differs_from_code_freeze_json": [],
+  "frozen_code_checked": [
+   "code/common.py",
+   "code/confirm.py",
+   "code/estimate.py",
+   "code/events.py",
+   "code/instruments.py",
+   "code/ledger.py",
+   "code/nfirs.py",
+   "code/panel.py",
+   "code/run_confirm.sh",
+   "code/strengthen.py",
+   "code/weather_om.py"
+  ],
+  "derived_confirm_files_baseline": 109,
+  "derived_confirm_files_now": 109,
+  "derived_confirm_changed_or_added": [],
+  "derived_confirm_removed": []
+ },
+ "outcome_column_scan": {
+  "files_checked": 17,
+  "files_with_outcome_columns": {},
+  "y_symlinks_left": []
+ },
+ "ledger_v2_c1": [
+  {
+   "run_id": "v2_c1_eligibility",
+   "status": "failed",
+   "exit_code": 1,
+   "started_utc": "2026-09-30T05:55:06Z",
+   "completed_utc": "2026-09-30T06:01:58Z",
+   "log_path": "experiments/logs/v2_c1_eligibility.log"
+  },
+  {
+   "run_id": "v2_c1_predict_check2024",
+   "status": "failed",
+   "exit_code": 1,
+   "started_utc": "2026-09-30T06:03:01Z",
+   "completed_utc": "2026-09-30T06:04:37Z",
+   "log_path": "experiments/logs/v2_c1_predict_check2024.log"
+  },
+  {
+   "run_id": "v2_c1_weather",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T05:53:47Z",
+   "completed_utc": "2026-09-30T06:09:50Z",
+   "log_path": "experiments/logs/v2_c1_weather.log"
+  },
+  {
+   "run_id": "v2_c1_predict_check2024_r2",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T06:10:47Z",
+   "completed_utc": "2026-09-30T06:12:22Z",
+   "log_path": "experiments/logs/v2_c1_predict_check2024_r2.log"
+  },
+  {
+   "run_id": "v2_c1_predict_c1",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T06:11:26Z",
+   "completed_utc": "2026-09-30T06:13:49Z",
+   "log_path": "experiments/logs/v2_c1_predict_c1.log"
+  },
+  {
+   "run_id": "v2_c1_eligibility_r2",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T06:11:08Z",
+   "completed_utc": "2026-09-30T06:16:10Z",
+   "log_path": "experiments/logs/v2_c1_eligibility_r2.log"
+  },
+  {
+   "run_id": "v2_c1_predict_frozen2019",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T06:13:33Z",
+   "completed_utc": "2026-09-30T06:16:26Z",
+   "log_path": "experiments/logs/v2_c1_predict_frozen2019.log"
+  },
+  {
+   "run_id": "v2_c1_windows",
+   "status": "failed",
+   "exit_code": 1,
+   "started_utc": "2026-09-30T06:16:50Z",
+   "completed_utc": "2026-09-30T06:17:09Z",
+   "log_path": "experiments/logs/v2_c1_windows.log"
+  },
+  {
+   "run_id": "v2_c1_windows_r2",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T06:17:58Z",
+   "completed_utc": "2026-09-30T06:18:41Z",
+   "log_path": "experiments/logs/v2_c1_windows_r2.log"
+  },
+  {
+   "run_id": "v2_c1_windows_s2check",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T06:20:01Z",
+   "completed_utc": "2026-09-30T06:20:44Z",
+   "log_path": "experiments/logs/v2_c1_windows_s2check.log"
+  },
+  {
+   "run_id": "v2_c1_windows_r3",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T06:20:45Z",
+   "completed_utc": "2026-09-30T06:21:29Z",
+   "log_path": "experiments/logs/v2_c1_windows_r3.log"
+  },
+  {
+   "run_id": "v2_c1_summary",
+   "status": "completed",
+   "exit_code": 0,
+   "started_utc": "2026-09-30T06:22:29Z",
+   "completed_utc": "2026-09-30T06:22:49Z",
+   "log_path": "experiments/logs/v2_c1_summary.log"
+  }
+ ],
+ "files": {
+  "experiments/derived/confirm-v2/C1/eligibility-E19.csv": {
+   "sha256": "ffabf1962f13e633d8b91b4a306ff81a5df6e378da091cab9a20cd9939b0523a",
+   "bytes": 36433
+  },
+  "experiments/derived/confirm-v2/C1/eligibility-E19.json": {
+   "sha256": "2c773b5a282901f1dd1ce70b6a497a6c5125d2d37cc503584de16af75625d8e3",
+   "bytes": 2315
+  },
+  "experiments/derived/confirm-v2/C1/predict-check-2024.json": {
+   "sha256": "b2179e8271c6dda7d81fb3a867141a3d40b6fea58d938854638d0e1da8fc8530",
+   "bytes": 6456
+  },
+  "experiments/derived/confirm-v2/C1/predict-frozen-inputs-2019.json": {
+   "sha256": "5304a6497380d5e11c06de604fb318b972078990317de33ab1724c874f5e69f4",
+   "bytes": 4806
+  },
+  "experiments/derived/confirm-v2/C1/predictions-2019-index.json": {
+   "sha256": "8e00ffc5423c88f4f503aaa056baa2320e2b9adae6cf31580fb01c9d55297897",
+   "bytes": 6041
+  },
+  "experiments/derived/confirm-v2/C1/predictions-2019.json": {
+   "sha256": "1f311ccf17fa1350f31a1a06de3fc9e9e5883c17e27747c16af3061f589442e9",
+   "bytes": 5281
+  },
+  "experiments/derived/confirm-v2/C1/weather-2019.json": {
+   "sha256": "8c0a1916147357a25092ca9154f4fc38df4a0c55a5780cd3a73f6c729e097d99",
+   "bytes": 6000
+  },
+  "experiments/derived/confirm-v2/C1/windows-build/windows3.json": {
+   "sha256": "0728e906ab690cb07dc6829095770b0bb4cde76c12e8ce3ed55c78147fddd0d8",
+   "bytes": 4023
+  },
+  "experiments/derived/confirm-v2/C1/windows-expected.csv": {
+   "sha256": "a7835e07eb20a8df3dfc777f5362ef1de8e4899f90ca0c766b09705d0f346af6",
+   "bytes": 56699
+  },
+  "experiments/derived/confirm-v2/C1/windows-path-check-S2.json": {
+   "sha256": "31b2af2b8366fa13f763813c7151243c178eed2202dfc8270e4cc444a5fb6785",
+   "bytes": 1003
+  },
+  "experiments/derived/confirm-v2/C1/windows-summary.json": {
+   "sha256": "e75cd36c1f2ff2974c27e5ae0bba84b64b525da973f2e337be09c222a8fc6f42",
+   "bytes": 10817
+  },
+  "experiments/derived/confirm-v2/C1/windows.csv": {
+   "sha256": "a9955f0887973192782b0596a8704f1ae1e19b8e445a87e461e0abb12191959d",
+   "bytes": 70070
+  },
+  "experiments/scratch/confirm-v2/C1/weather_daily_2019.parquet": {
+   "sha256": "9e9343ece001b3d82cd64c79aa377cdfa5c6cffa50ae48a5a6cd1d312d6c2a46",
+   "bytes": 1404869
+  },
+  "experiments/scratch/confirm-v2/C1/panel_2019/predictions.parquet": {
+   "sha256": "dfd065d16f38a9fbd9d9fca53e738d3cc81dd2c9da42ccd67d10128334c55716",
+   "bytes": 50658600
+  },
+  "experiments/scratch/confirm-v2/C1/panel_2019/exposure.parquet": {
+   "sha256": "31bd0462c7f6e32a38daa5d567edaaf8c5c13a569ac1063ddd38a529f641d5fa",
+   "bytes": 24643655
+  },
+  "experiments/scratch/confirm-v2/C1/panel_2019/pred_G.parquet": {
+   "sha256": "99df48499916be7d65224aceaa4444cbbc44694d7e6397e47f40724e1d3e7c99",
+   "bytes": 25242170
+  },
+  "experiments/scratch/confirm-v2/C1/windows-build/windows3.parquet": {
+   "sha256": "09d236dfc6fab4a05b6b6c9149f7704e3a1735e60553e7589d22017f6fa4a263",
+   "bytes": 77201
+  },
+  "experiments/scratch/confirm-v2/C1/windows-build/med_intervals.parquet": {
+   "sha256": "8998ea2dfe4ae07de4cb99d2c1014ac68c5c42ee51fa78112ae8f25a0a487bec",
+   "bytes": 4842
+  }
+ },
+ "windows_path_check_S2": {
+  "pass": true,
+  "windows3_frame_equal_to_audit_parquet": true,
+  "count_mismatches_vs_audit": {}
+ },
+ "weather": {
+  "pass": true,
+  "raw_2020_bitwise": {
+   "t2m": true,
+   "snow": true,
+   "pr": true,
+   "u10": true,
+   "v10": true
+  },
+  "daily_2020_01_mismatches": {
+   "tmin": 0,
+   "tmax": 0,
+   "precip": 0,
+   "wind": 0,
+   "snow_depth": 0
+  },
+  "counties": 632,
+  "rows": 230680,
+  "missing_share_2019": {
+   "tmin": 0.009494,
+   "tmax": 0.009494,
+   "precip": 0.0,
+   "wind": 0.0,
+   "snow_depth": 0.009494
+  },
+  "counties_with_missing_tmin_2019": 6
+ },
+ "check2024": {
+  "pass": true,
+  "counties": 632,
+  "window": [
+   "2024-09-01",
+   "2024-12-28"
+  ],
+  "check_window": {
+   "muL": {
+    "rows": 1789824,
+    "rows_finite_frozen": 1704864,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muG": {
+    "rows": 1789824,
+    "rows_finite_frozen": 1704864,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1916241215992329e-07,
+    "share_bitwise_equal": 0.9983611595998273,
+    "pass": true
+   },
+   "muT": {
+    "rows": 1789824,
+    "rows_finite_frozen": 1748254,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   }
+  }
+ },
+ "frozen_inputs_2019": {
+  "pass_all_2019_hours": false,
+  "pass_from_2019_01_04": true,
+  "predictions_vs_predictions_parquet_2019": {
+   "muT": {
+    "rows": 5536320,
+    "rows_finite_frozen": 5226402,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muTf": {
+    "rows": 5536320,
+    "rows_finite_frozen": 4993397,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muG": {
+    "rows": 5536320,
+    "rows_finite_frozen": 5273520,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1920806741727574e-07,
+    "share_bitwise_equal": 0.9982787587797145,
+    "pass": true
+   },
+   "muL": {
+    "rows": 5536320,
+    "rows_finite_frozen": 5273520,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 4.870932907194324,
+    "share_bitwise_equal": 0.9917808219178083,
+    "pass": false
+   }
+  },
+  "predictions_vs_predictions_parquet_2019_from_01_04": {
+   "muT": {
+    "rows": 5490816,
+    "rows_finite_frozen": 5226402,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muTf": {
+    "rows": 5490816,
+    "rows_finite_frozen": 4993397,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   },
+   "muG": {
+    "rows": 5490816,
+    "rows_finite_frozen": 5230176,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 1.1920806741727574e-07,
+    "share_bitwise_equal": 0.9982788342113152,
+    "pass": true
+   },
+   "muL": {
+    "rows": 5490816,
+    "rows_finite_frozen": 5230176,
+    "finite_pattern_mismatches": 0,
+    "max_relative_difference": 0.0,
+    "share_bitwise_equal": 1.0,
+    "pass": true
+   }
+  },
+  "feature_mismatches": {
+   "ai_lag7_28d": {
+    "rows": 5536320,
+    "mismatches": 45504,
+    "mismatches_from_2019_01_04": 0,
+    "mismatch_local_hours_first_last": [
+     "2019-01-01 00:00:00",
+     "2019-01-03 23:00:00"
+    ],
+    "mismatch_hours": 72
+   }
+  }
+ },
+ "predictions_2019": {
+  "finite_share_2019": {
+   "muT": 0.9440209380960638,
+   "muTf": 0.9019343173804982,
+   "muG": 0.9525316455696202,
+   "muL": 0.9525316455696202
+  },
+  "weather_missing_share_2019_hours": {
+   "tmin": 0.00949367088607595,
+   "tmax": 0.00949367088607595,
+   "precip": 0.0,
+   "wind": 0.0
+  },
+  "change_vs_frozen_2019_predictions": {
+   "muG": {
+    "rows_both_finite": 5273520,
+    "finite_pattern_mismatches_vs_frozen": 0,
+    "ratio_to_frozen_2019_quantiles_5_50_95": [
+     0.9248519446483292,
+     1.0061505275204996,
+     1.0676980635607414
+    ],
+    "sum_ratio_to_frozen": 1.0028573881142473
+   },
+   "muL": {
+    "rows_both_finite": 5273520,
+    "finite_pattern_mismatches_vs_frozen": 0,
+    "ratio_to_frozen_2019_quantiles_5_50_95": [
+     0.7284926606023365,
+     0.9713691996677707,
+     1.2059413985965868
+    ],
+    "sum_ratio_to_frozen": 0.9599914808874649
+   },
+   "muT": {
+    "rows_both_finite": 170529,
+    "finite_pattern_mismatches_vs_frozen": 0,
+    "ratio_to_frozen_2019_quantiles_5_50_95": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sum_ratio_to_frozen": 1.0
+   }
+  }
+ },
+ "eligibility_E19": {
+  "panel_counties": 632,
+  "pass_b": 422,
+  "queries_needed": 422,
+  "pass_a_among_queried": 396,
+  "eligible_2019": 396,
+  "day_share_among_queried": {
+   "min": 0.5178082191780822,
+   "median": 1.0,
+   "n_below_0.95": 26
+  },
+  "comparison_audit_scenarios": {
+   "S2_flag2021_eligible_panel": 415,
+   "E19_and_S2": 390,
+   "E19_not_S2": 6,
+   "S2_not_E19": 25,
+   "S1_flag2020_eligible_panel": 471,
+   "E19_and_S1": 370
+  },
+  "empty_results": []
+ },
+ "windows": {
+  "summary_rows_audit_table_2a": {
+   "eligible_counties": 396,
+   "events_pilot_definition_2019": 46,
+   "events_with_outage_window_any_dq": 28,
+   "events_with_dq_pass_outage_window": 26,
+   "outage_windows_dq_pass": 62,
+   "outage_counties": 53,
+   "placebo_windows": 222,
+   "events_with_placebo_window": 26,
+   "placebo_counties": 126,
+   "outage_windows_lost_to_dq": 5,
+   "customers_out_peak_sum_outage_windows": 2918358.5,
+   "no_active_warning_events": 3,
+   "no_active_warning_events_red_flag_ignored": 4
+  },
+  "audit_S2_flag2021_reference": {
+   "eligible_counties": 415,
+   "events_with_dq_pass_outage_window": 27,
+   "outage_windows_dq_pass": 66,
+   "outage_counties": 56,
+   "placebo_windows": 298,
+   "events_with_placebo_window": 27,
+   "outage_windows_lost_to_dq": 5,
+   "customers_out_peak_sum_outage_windows": 3030000.0,
+   "no_active_warning_events": 3,
+   "no_active_warning_events_red_flag_ignored": 4
+  },
+  "difference_vs_audit_S2": {
+   "eligible_counties": -19,
+   "events_with_dq_pass_outage_window": -1,
+   "outage_windows_dq_pass": -4,
+   "outage_counties": -3,
+   "placebo_windows": -76,
+   "events_with_placebo_window": -1,
+   "outage_windows_lost_to_dq": 0,
+   "customers_out_peak_sum_outage_windows": -111642.0,
+   "no_active_warning_events": 0,
+   "no_active_warning_events_red_flag_ignored": 0
+  },
+  "new_york_county_exclusion": {
+   "rule": "drop windows of 36061 whose k = -24..+72 touch local 2019-07-13",
+   "candidate_windows_of_36061": 7,
+   "dropped": [],
+   "remaining_36061_windows_touching_2019_07_06": 0,
+   "selected_windows_of_36061": 4
+  },
+  "january_2019_lag_edges": {
+   "T_fewer_than_4_lag_weeks (before 2019-01-29)": {
+    "window_hours_k-2_+1": 20,
+    "windows_k-2_+1": 5,
+    "window_hours_k-24_+72": 485,
+    "windows_k-24_+72": 5
+   },
+   "ai_lag7_zero_filled (before 2019-01-08)": {
+    "window_hours_k-2_+1": 0,
+    "windows_k-2_+1": 0,
+    "window_hours_k-24_+72": 0,
+    "windows_k-24_+72": 0
+   },
+   "ai_lag7_7d_partly_zero (before 2019-01-14)": {
+    "window_hours_k-2_+1": 20,
+    "windows_k-2_+1": 5,
+    "window_hours_k-24_+72": 304,
+    "windows_k-24_+72": 5
+   },
+   "ai_lag7_28d_partly_zero (before 2019-02-04)": {
+    "window_hours_k-2_+1": 20,
+    "windows_k-2_+1": 5,
+    "window_hours_k-24_+72": 485,
+    "windows_k-24_+72": 5
+   },
+   "ai_lag7_28d_B2_path_vs_panel_difference (before 2019-01-04)": {
+    "window_hours_k-2_+1": 0,
+    "windows_k-2_+1": 0,
+    "window_hours_k-24_+72": 0,
+    "windows_k-24_+72": 0
+   }
+  },
+  "clean_onset_flag": {
+   "outage_windows_pre_peakfrac_ge_1pct": 30,
+   "placebo_windows_pre_peakfrac_ge_1pct": 0
+  },
+  "E_L_k-2_+1_per_window": {
+   "outage_quantiles_0_10_50_90_100": [
+    0.0014954210782889277,
+    0.003186758141964674,
+    0.012891595251858234,
+    0.09709195494651791,
+    1.0616781562566757
+   ],
+   "placebo_quantiles_0_10_50_90_100": [
+    0.00028654153538809624,
+    0.004393732175230981,
+    0.03357518860138953,
+    0.6752384729683404,
+    6.9700011014938354
+   ],
+   "windows_below_floor": {
+    "0.01": {
+     "outage": 27,
+     "placebo": 44
+    },
+    "0.02": {
+     "outage": 35,
+     "placebo": 76
+    },
+    "0.05": {
+     "outage": 50,
+     "placebo": 124
+    }
+   }
+  },
+  "expected_k-2_+1": {
+   "E_L_k-2_+1": {
+    "outage": 3.5429810928326333,
+    "placebo": 78.4269873788271,
+    "outage_windows_nan": 0,
+    "placebo_windows_nan": 0
+   },
+   "E_G_k-2_+1": {
+    "outage": 2.371051508351229,
+    "placebo": 54.78518619394556,
+    "outage_windows_nan": 0,
+    "placebo_windows_nan": 0
+   },
+   "E_T_k-2_+1": {
+    "outage": 2.5000000298023224,
+    "placebo": 98.33333358168602,
+    "outage_windows_nan": 1,
+    "placebo_windows_nan": 0
+   },
+   "E_Tf_k-2_+1": {
+    "outage": 2.734610999090364,
+    "placebo": 100.21445048606256,
+    "outage_windows_nan": 1,
+    "placebo_windows_nan": 0
+   }
+  },
+  "expected_k0_+5": {
+   "E_L_k0_+5": {
+    "outage": 4.960905145475408,
+    "placebo": 90.67497726092006,
+    "outage_windows_nan": 0,
+    "placebo_windows_nan": 0
+   },
+   "E_G_k0_+5": {
+    "outage": 3.536040740524186,
+    "placebo": 63.777727705648594,
+    "outage_windows_nan": 0,
+    "placebo_windows_nan": 0
+   },
+   "E_T_k0_+5": {
+    "outage": 5.166666746139526,
+    "placebo": 116.4166669845581,
+    "outage_windows_nan": 1,
+    "placebo_windows_nan": 0
+   },
+   "E_Tf_k0_+5": {
+    "outage": 5.5140500471316045,
+    "placebo": 119.69183440209599,
+    "outage_windows_nan": 1,
+    "placebo_windows_nan": 0
+   }
+  },
+  "no_active_warning_events": [
+   7,
+   94,
+   113
+  ]
+ },
+ "nyc_pilot_day_tlag_check": {
+  "method": "New York County's 2019 non-outage mask is True through the 13 Jul 2019 blackout (no EAGLE-I exposure), so T (and L through T) can carry type-353 counts of the pilot's check-2 days. Counts the T lag hours (1-4 weeks, and the 12-week fallback) of every selected 36061 window hour that fall on local 2019-07-13 or 2019-07-06 (hour arithmetic only; no count is read).",
+  "windows": [
+   {
+    "window_id": 149,
+    "event_id": 58,
+    "role": "placebo",
+    "onset_local": "2019-05-28 21:00:00"
+   },
+   {
+    "window_id": 193,
+    "event_id": 75,
+    "role": "placebo",
+    "onset_local": "2019-06-29 17:00:00"
+   },
+   {
+    "window_id": 239,
+    "event_id": 86,
+    "role": "placebo",
+    "onset_local": "2019-07-22 19:00:00"
+   },
+   {
+    "window_id": 277,
+    "event_id": 124,
+    "role": "placebo",
+    "onset_local": "2019-11-01 00:00:00"
+   }
+  ],
+  "lag_hours_on_day": {
+   "2019-07-13 k-2_+1": {
+    "4_week_lags": 0,
+    "12_week_fallback": 0
+   },
+   "2019-07-13 k-24_+72": {
+    "4_week_lags": 0,
+    "12_week_fallback": 0
+   },
+   "2019-07-06 k-2_+1": {
+    "4_week_lags": 0,
+    "12_week_fallback": 0
+   },
+   "2019-07-06 k-24_+72": {
+    "4_week_lags": 0,
+    "12_week_fallback": 0
+   }
+  },
+  "pass": true
+ },
+ "deviations_from_audit_expectations": [
+  "Eligibility: E19 gives 396 eligible counties (audit S2 stand-in 415); 6 counties are E19-only and 25 S2-only. 422 county queries as the audit expected; 26 queried counties fail (a) (lowest day share 0.518).",
+  "Events: 26 C1 events with a DQ-pass outage window, one fewer than audit S2 (27) and below the audit's 27-36 range; 62 outage windows in 53 counties (S2 66 in 56); 222 placebo windows (S2 298); 5 outage windows lost to DQ (S2 5); peak customers out 2.92 M (S2 3.03 M); no-active-warning events 3 (4 red flag ignored), as S2.",
+  "The window path itself reproduces the audit: with S2 eligibility it returns the audit's windows3.parquet frame exactly (windows-path-check-S2.json), so every C1 difference comes from rule E19.",
+  "B2 path vs development panel on 2019 hours: every exposure, calendar, weather, T and lag column and muT, muTf, muG agree; ai_lag7_28d differs on local 2019-01-01..03 (panel.py NaN, confirm.ai_features 0: both zero-fill the absent 2018 days), which moves muL on those 72 hours only; 0 window hours fall there. From 2019-01-04 the frozen-input predictions are bitwise equal (muG <= 1.2e-7).",
+  "January 2019 lags (frozen behaviour kept): 5 windows (event 1, 12 Jan 2019: 1 outage, 4 placebo) have 20 hours in k = -2..+1 with T built from fewer than 4 lag weeks and partly zero-filled 7- and 28-day all-incident means (485 hours over k = -24..+72); no window hour uses a fully zero-filled ai_lag7 (before 2019-01-08).",
+  "muT/muTf are missing in k = -2..+1 for 1 outage window (no non-outage lag hours); muL and muG are finite in every window hour.",
+  "Weather: the frozen weather table's 2019-12-31 row is a partial day (UTC hours from 2020 only); C1 uses the full local day. 6 panel counties have no ERA5-Land temperature cell (tmin/tmax NaN, as in 2020-2024).",
+  "Failed runs (ledger): v2_c1_eligibility (one NFIRS query failed after 6 SSL attempts during the concurrent weather download; 10 county files kept, rerun r2); v2_c1_predict_check2024 (my float32 cmean assertion; rerun r2); v2_c1_windows (timedelta arithmetic after windows.csv was written; reruns r2 and r3 give identical files)."
+ ],
+ "risks_to_sealing": [
+  "T is the frozen design: 2019 type-353 counts at non-outage hours 1-12 weeks earlier, which can include hours of placebo windows (placebo counties are mostly non-outage). build_b2_panel held those counts in memory to build T; its y panel file was a symlink to /dev/null, and y was never summarised. L carries T as a feature.",
+  "L's ai_lag7* features use the 2019 daily all-incident pulls (include 353 and 321; lag >= 7 days): the frozen feature definition.",
+  "The E19 query results (scratch/confirm-v2/C1/e19/county/*.json) are 2019 daily incident counts excluding 321 and 353, window days included; outcome-blind by rule, but they should not be combined with other files to infer 353.",
+  "nfirs.py logs only successful requests: the failed query of run v2_c1_eligibility (6 SSL attempts, no data returned) is not in the access log; the r2 retry wrapper recorded no failures.",
+  "New York County: no C1 window touches local 2019-07-13 (none dropped) or 2019-07-06; 4 placebo windows of 36061 remain and none of their T lag hours (4-week or 12-week fallback) falls on either pilot check-2 day.",
+  "As the audit states, the seal is procedural: the full 2019 type-353 record set is on disk (raw file, rows_353.parquet, panel.parquet y). Nothing here read those in a window; the C1 unseal must read them once.",
+  "Other workstreams (v2c2-*, v2cal-sim) ran concurrently and write to the same access log and ledger; the C1 counts use the C1 purpose prefix only."
+ ],
+ "secs": 1.7
+}

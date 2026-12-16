@@ -1,0 +1,37 @@
+{
+ "label": "CONFIRMATION PREP (exposure only): no NFIRS outcome of a 2020-2021 outage window and no 2025 NFIRS data were read or queried.",
+ "step": "prep_windows",
+ "share20_cutpoints_frozen_from_development": {
+  "q33": 0.04858490905807645,
+  "q67": 0.0817351017772102,
+  "q90": 0.146512310747634,
+  "n_counties": 572
+ },
+ "B1": {
+  "events_pilot_definition": 122,
+  "events_with_dq_pass_outage_window": 90,
+  "events_with_placebo_window": 78,
+  "outage_windows_dq_pass": 299,
+  "placebo_windows_primary": 819,
+  "outage_counties": 191,
+  "eligible_counties_by_year": {
+   "2020": 471,
+   "2021": 415
+  },
+  "customers_out_peak_sum": 17833864.5,
+  "windows3_json": "experiments/derived/confirm/prep/B1/windows3.json"
+ },
+ "B2": {
+  "events_pilot_definition": 66,
+  "events_with_dq_pass_outage_window": 47,
+  "events_with_placebo_window": 41,
+  "outage_windows_dq_pass": 97,
+  "placebo_windows_primary": 389,
+  "outage_counties": 80,
+  "eligible_counties_by_year": {
+   "2025": 539
+  },
+  "customers_out_peak_sum": 6190772.75,
+  "windows3_json": "experiments/derived/confirm/prep/B2/windows3.json"
+ }
+}

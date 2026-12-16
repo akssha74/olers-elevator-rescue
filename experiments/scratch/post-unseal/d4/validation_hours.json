@@ -1,0 +1,93 @@
+{
+ "arm": "validation_hours",
+ "seed_base": 20261779,
+ "events_with_valid_shift": 147,
+ "sizes": {
+  "47": {
+   "events": 47,
+   "replicates": 1000,
+   "bootstrap_resamples": 2000,
+   "secs": 449.6,
+   "wald_p_lt_0.05": {
+    "rate": 0.945,
+    "mc_se": 0.007209368904418752,
+    "count": 945
+   },
+   "frozen_R4_pass_false": {
+    "rate": 0.951,
+    "mc_se": 0.006826346021115546,
+    "count": 951
+   },
+   "sum_-24_-7_ci_excludes_0": {
+    "rate": 0.146,
+    "mc_se": 0.011166198995181842,
+    "count": 146
+   },
+   "wald_p_quantiles": {
+    "0.05": 4.817782059507448e-06,
+    "0.25": 0.00018289376364277743,
+    "0.5": 0.0015074218679161366
+   },
+   "mean_chi2_18": 41.94306543608721,
+   "null_primary_estimate_mean": 0.02765979914839868
+  },
+  "90": {
+   "events": 90,
+   "replicates": 1000,
+   "bootstrap_resamples": 2000,
+   "secs": 396.3,
+   "wald_p_lt_0.05": {
+    "rate": 0.513,
+    "mc_se": 0.015806043148112688,
+    "count": 513
+   },
+   "frozen_R4_pass_false": {
+    "rate": 0.581,
+    "mc_se": 0.015602531845825537,
+    "count": 581
+   },
+   "sum_-24_-7_ci_excludes_0": {
+    "rate": 0.13,
+    "mc_se": 0.010634848376916336,
+    "count": 130
+   },
+   "wald_p_quantiles": {
+    "0.05": 3.125023303660602e-05,
+    "0.25": 0.001777445533751365,
+    "0.5": 0.04127843187006047
+   },
+   "mean_chi2_18": 31.04459197990023,
+   "null_primary_estimate_mean": -0.00011959198339619625
+  },
+  "147": {
+   "events": 147,
+   "replicates": 1000,
+   "bootstrap_resamples": 2000,
+   "secs": 468.9,
+   "wald_p_lt_0.05": {
+    "rate": 0.218,
+    "mc_se": 0.0130566458173606,
+    "count": 218
+   },
+   "frozen_R4_pass_false": {
+    "rate": 0.31,
+    "mc_se": 0.014625320509308504,
+    "count": 310
+   },
+   "sum_-24_-7_ci_excludes_0": {
+    "rate": 0.114,
+    "mc_se": 0.010050074626588601,
+    "count": 114
+   },
+   "wald_p_quantiles": {
+    "0.05": 0.000715258441568606,
+    "0.25": 0.061119634072998,
+    "0.5": 0.23110971525317964
+   },
+   "mean_chi2_18": 23.774873732666524,
+   "null_primary_estimate_mean": 0.01681842738722348
+  }
+ },
+ "secs": 1328.1,
+ "completed_utc": "2026-09-30T05:31:57Z"
+}

@@ -1,0 +1,58 @@
+{
+ "label": "CONFIRMATORY block B2 (2025 events; final out-of-time confirmation), research/confirmatory-preregistration.md. Frozen development code (confirm.py -> strengthen.py).",
+ "definition": "Prereg subgroup: events with no NWS warning in any outage county (DQ-pass eligible episode county, the DiD's     outage windows) within +/- 12 h of that county's recorded onset. Sensitivity: all episode counties of the event,     every episode onset (pilot S3 rule).",
+ "coverage": {
+  "months_checked": 11,
+  "min_county_rows_in_a_month": 3767,
+  "threshold": 2105.5
+ },
+ "events": 39,
+ "no_active_warning_events": [
+  20250290,
+  20250314,
+  20250356,
+  20250381,
+  20250386,
+  20250398,
+  20250476
+ ],
+ "n_no_active_warning": 7,
+ "A1_9_red_flag_ignored": {
+  "definition": "as above, ignoring red-flag warnings (VTEC FW.W) in every block (Amendment A1.9 sensitivity beside S2)",
+  "no_active_warning_events": [
+   20250290,
+   20250314,
+   20250356,
+   20250381,
+   20250386,
+   20250398,
+   20250435,
+   20250476
+  ],
+  "n_no_active_warning": 8
+ },
+ "sensitivity_all_episode_counties": [
+  20250290,
+  20250314,
+  20250356,
+  20250381,
+  20250386,
+  20250398,
+  20250476
+ ],
+ "n_sensitivity_all_episode_counties": 7,
+ "warning_phenomena_event_counts": {
+  "SV": 21,
+  "HW": 10,
+  "TO": 10,
+  "FW": 4,
+  "FF": 3,
+  "WS": 3,
+  "FA": 2,
+  "FL": 1,
+  "SQ": 1,
+  "DU": 1,
+  "BZ": 1
+ },
+ "warnings_table_sha256": "4e1e514c2c4df5722dcf6f4df91d617731baae24edf0e090c42bf4c804783353"
+}

@@ -1,0 +1,11 @@
+{
+ "label": "CONFIRMATORY block B1 (2020-2021 events; internal replication), research/confirmatory-preregistration.md. Frozen development code (confirm.py -> strengthen.py).",
+ "t_utc": "2026-09-30T02:32:57Z",
+ "t353": {
+  "2020": 77537,
+  "2021": 82240
+ },
+ "med_queries": 1905,
+ "drift_county_queries": 878,
+ "counties": 386
+}

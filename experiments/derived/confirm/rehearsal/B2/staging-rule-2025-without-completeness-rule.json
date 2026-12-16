@@ -1,0 +1,127 @@
+{
+ "label": "REHEARSAL on SYNTHETIC outcomes (code-path test of the sealed steps). Not data; no sealed outcome read.",
+ "t_utc": "2026-09-30T02:15:51Z",
+ "population": "without the A1.1 completeness rule (reported)",
+ "rule_file": "experiments/derived/strengthen/staging-rule-frozen.json",
+ "rule_sha256": "40db277bf9d1fd11b6c53d6a0beb447a2eb3ff915090ef41518e6ed4bcc5792c",
+ "n_county_onsets": 97,
+ "n_events": 47,
+ "counties_without_frozen_cmean_scored_excess_only": [
+  15001,
+  29099,
+  51121
+ ],
+ "onsets_without_frozen_cmean": 4,
+ "performance": {
+  "primary_E6": {
+   "n_county_onsets": 97,
+   "n_triggered": 16,
+   "n_events_with_trigger": 12,
+   "triggered": {
+    "n": 16,
+    "observed_0_5h": 3.0,
+    "predicted_0_5h": 50.311920136251395,
+    "O_over_E": {
+     "est": 0.05962801641987822,
+     "ci95": [
+      0.0,
+      0.20734198985544955
+     ]
+    },
+    "share_with_ge1_rescue": {
+     "est": 0.1875,
+     "ci95": [
+      0.0,
+      0.4118872549019601
+     ]
+    }
+   },
+   "not_triggered": {
+    "n": 81,
+    "observed_0_5h": 14.0,
+    "predicted_0_5h": 31.46693157208824,
+    "O_over_E": {
+     "est": 0.44491150870325924,
+     "ci95": [
+      0.2041177377422757,
+      0.6818704563053628
+     ]
+    },
+    "share_with_ge1_rescue": {
+     "est": 0.16049382716049382,
+     "ci95": [
+      0.07245940282870614,
+      0.25
+     ]
+    }
+   },
+   "share_difference_triggered_minus_not": {
+    "est": 0.027006172839506182,
+    "ci95": [
+     -0.18841580142764439,
+     0.2895054773895436
+    ]
+   },
+   "sensitivity_share_of_observed_0_5h_rescues_in_triggered": 0.17647058823529413,
+   "triggered_by_baseline_alone": 0
+  },
+  "excess_only": {
+   "n_county_onsets": 97,
+   "n_triggered": 15,
+   "n_events_with_trigger": 11,
+   "triggered": {
+    "n": 15,
+    "observed_0_5h": 2.0,
+    "predicted_0_5h": 46.54501217404091,
+    "O_over_E": {
+     "est": 0.04296915838203261,
+     "ci95": [
+      0.0,
+      0.17558593718794496
+     ]
+    },
+    "share_with_ge1_rescue": {
+     "est": 0.13333333333333333,
+     "ci95": [
+      0.0,
+      0.3333333333333333
+     ]
+    }
+   },
+   "not_triggered": {
+    "n": 82,
+    "observed_0_5h": 15.0,
+    "predicted_0_5h": 29.335210794349848,
+    "O_over_E": {
+     "est": 0.5113309089597234,
+     "ci95": [
+      0.24768909452331403,
+      0.7659522041628701
+     ]
+    },
+    "share_with_ge1_rescue": {
+     "est": 0.17073170731707318,
+     "ci95": [
+      0.08064052651093807,
+      0.2551074685193226
+     ]
+    }
+   },
+   "share_difference_triggered_minus_not": {
+    "est": -0.03739837398373985,
+    "ci95": [
+     -0.21687507606182305,
+     0.18334467821782172
+    ]
+   },
+   "sensitivity_share_of_observed_0_5h_rescues_in_triggered": 0.11764705882352941,
+   "triggered_by_baseline_alone": 0
+  }
+ },
+ "success_criteria": "O/E 95% CI contains 1 AND the triggered-minus-non-triggered share difference has a 95% CI above 0",
+ "success": {
+  "O_over_E_ci_contains_1": false,
+  "share_difference_ci_above_0": false,
+  "rule_succeeds": false
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "label": "CONFIRM-v2 C2 label crosswalk (from overall label lists only; no counts)",
+ "created_utc": "2026-09-30T06:08:16Z",
+ "primary_outcome": "dispatched elevator/escalator entrapment or rescue call, one per incident id",
+ "dst_rule": "Timestamps are floating local wall-clock values (no offset). Counts use naive local hours. The repeated fall-back hour (01:00-01:59 local on the first Sunday of November) mixes two real hours and cannot be split, and the spring-forward hour (02:00-02:59 local on the second Sunday of March) does not exist: both are DROPPED (calls in them discarded; the hour is missing in O and E and in baseline means). Window and baseline arithmetic is in naive local hours, so 'same local hour of week' is the same wall-clock hour 7 days earlier.",
+ "dedupe": "one call per incident id (earliest timestamp; its geography and class)",
+ "rule_code": {
+  "file": "experiments/code/v2_c2_calls.py",
+  "sha256": "358beb57996c5912655ab896f7107f9325fed6861d6a3c90938efe9cf92cbf81"
+ },
+ "sources": {
+  "montgomery": {
+   "socrata_id": "v68m-9rt9",
+   "snapshot_file": "raw/cad/montgomery/elev_rows_20260930.csv.gz",
+   "snapshot_sha256": "632ecff45cde9a93c5dae39361130eb86a733dd851ef0cf1f91659ebf0af0d27",
+   "label_field": "call_type_description",
+   "incident_id": "incident_number",
+   "timestamp_field": "date",
+   "tz": "America/New_York",
+   "fips": [
+    24031
+   ],
+   "observed_labels": {
+    "ALS1 - ELEVATOR MALFUNCTION - SICK PERSON": "primary",
+    "ELEVATOR ALARM": "elevator_alarm",
+    "ELEVATOR ALARM - FIRE ROUTINE RESPONSE": "elevator_alarm",
+    "ELEVATOR MALFUNCTION": "primary",
+    "ELEVATOR MALFUNCTION W/ SICK PERSON": "primary",
+    "ELEVATOR MALFUNCTION-FIRE ROUTINE RESPONSE": "primary",
+    "ESCALATOR ENTRAPMENT": "primary"
+   },
+   "primary": [
+    "ALS1 - ELEVATOR MALFUNCTION - SICK PERSON",
+    "ELEVATOR MALFUNCTION",
+    "ELEVATOR MALFUNCTION W/ SICK PERSON",
+    "ELEVATOR MALFUNCTION-FIRE ROUTINE RESPONSE",
+    "ESCALATOR ENTRAPMENT"
+   ],
+   "secondary": {
+    "elevator_alarm": [
+     "ELEVATOR ALARM",
+     "ELEVATOR ALARM - FIRE ROUTINE RESPONSE"
+    ]
+   },
+   "rule": "ELEVATOR MALFUNCTION* (incl. W/ SICK PERSON, -FIRE ROUTINE RESPONSE, ALS1 - ... SICK PERSON) + ESCALATOR ENTRAPMENT = primary; ELEVATOR ALARM* = named secondary 'elevator_alarm'; ELEVATED STRUCTURE FIRE excluded at download",
+   "timestamp": "date (calendar date) + time (HH:MM:SS)",
+   "geography": "MCFRS dispatches county-wide: every row -> 24031 (location point kept, unused)"
+  },
+  "seattle": {
+   "socrata_id": "kzjm-xkqj",
+   "snapshot_file": "raw/cad/seattle/elev_rows_20260930.csv.gz",
+   "snapshot_sha256": "e3594de422901603d45e03d0b8d5e6a6864b2af2a7bd0dda04b344a9bac96b4b",
+   "label_field": "type",
+   "incident_id": "incident_number",
+   "timestamp_field": "datetime",
+   "tz": "America/Los_Angeles",
+   "fips": [
+    53033
+   ],
+   "observed_labels": {
+    "Rescue Elevator": "primary"
+   },
+   "primary": [
+    "Rescue Elevator"
+   ],
+   "secondary": {},
+   "rule": "type = 'Rescue Elevator' (the only elevator type)",
+   "timestamp": "datetime",
+   "geography": "keep rows with non-blank, non-zero latitude/longitude inside the Seattle city polygon (Census 2023 cartographic boundary place 5363000, cb_2023_53_place_500k) buffered by 200 m (shoreline/pier geocodes) -> 53033; others dropped"
+  },
+  "sf": {
+   "socrata_id": "nuek-vuh3",
+   "snapshot_file": "raw/cad/sf/elev_rows_20260930.csv.gz",
+   "snapshot_sha256": "6482a6e021d9e57fd88004e748c607e01f8052ed497b765ca3f17d93651ae8ea",
+   "label_field": "call_type",
+   "incident_id": "call_number",
+   "timestamp_field": "received_dttm",
+   "tz": "America/Los_Angeles",
+   "fips": [
+    6075
+   ],
+   "observed_labels": {
+    "Elevator / Escalator Rescue": "primary"
+   },
+   "primary": [
+    "Elevator / Escalator Rescue"
+   ],
+   "secondary": {},
+   "rule": "call_type = 'Elevator / Escalator Rescue'; rows are unit responses -> dedupe by call_number",
+   "timestamp": "received_dttm (call received at 911)",
+   "geography": "City and County of San Francisco -> 06075; every observed zipcode_of_incident is an SF ZIP (no 94128/SFO rows), blanks kept"
+  },
+  "nyc": {
+   "socrata_id": "8m42-w767",
+   "snapshot_file": "raw/cad/nyc/elev_rows_20260930.csv.gz",
+   "snapshot_sha256": "66846c75a995ddd2d30cee3199f3ae4535ce4accbcb4c2774b40651ac121a1f3",
+   "label_field": "incident_classification",
+   "incident_id": "starfire_incident_id",
+   "timestamp_field": "incident_datetime",
+   "tz": "America/New_York",
+   "fips": [
+    36005,
+    36047,
+    36061,
+    36081,
+    36085
+   ],
+   "observed_labels": {
+    "Elevator Emergency - Occupied": "primary",
+    "Elevator Emergency - Undefined": "primary",
+    "Elevator Emergency - Unoccupied": "unoccupied"
+   },
+   "primary": [
+    "Elevator Emergency - Occupied",
+    "Elevator Emergency - Undefined"
+   ],
+   "secondary": {
+    "unoccupied": [
+     "Elevator Emergency - Unoccupied"
+    ]
+   },
+   "rule": "Occupied + Undefined = primary; Unoccupied = named secondary / negative control only",
+   "timestamp": "incident_datetime",
+   "geography": "incident_borough -> county FIPS: {\"BRONX\": 36005, \"BROOKLYN\": 36047, \"MANHATTAN\": 36061, \"QUEENS\": 36081, \"RICHMOND / STATEN ISLAND\": 36085}; New York County (36061) never enters (EAGLE-I does not observe Manhattan outages, filter d)",
+   "observed_geography_values": {
+    "MANHATTAN": 36061,
+    "BROOKLYN": 36047,
+    "BRONX": 36005,
+    "RICHMOND / STATEN ISLAND": 36085,
+    "QUEENS": 36081
+   }
+  },
+  "cincinnati": {
+   "socrata_id": "vnsz-a3wp",
+   "snapshot_file": "raw/cad/cincinnati/elev_rows_20260930.csv.gz",
+   "snapshot_sha256": "26777b570abda822a9a02fe3004f4aade974ed79822aeb795267ab04d14969af",
+   "label_field": "incident_type_id",
+   "incident_id": "event_number",
+   "timestamp_field": "create_time_incident",
+   "tz": "America/New_York",
+   "fips": [
+    39061
+   ],
+   "observed_labels": {
+    "=STUCK": "primary",
+    "INFOF     56O1": "excluded",
+    "INVEST - 56B3 ELEV/ESCALATOR": "primary",
+    "INVEST - 56O2 ELEV/ESCALATOR": "primary",
+    "INVEST - 73B4 BOAT STUCK": "excluded",
+    "INVEST - STUCK     56B3": "primary",
+    "INVEST - STUCK     56O2": "primary",
+    "REF - 56O1 MALF, NOTIFY CO/B&I": "excluded",
+    "SICK - 26O20 OBJECT STUCK": "excluded",
+    "STUCK": "primary",
+    "STUCK     56A1": "primary",
+    "STUCK     56B1": "primary",
+    "STUCK - 56A1": "primary",
+    "STUCK - 56A2": "primary",
+    "STUCK - 56B1": "primary",
+    "TRAP (C)     56D1": "primary",
+    "TRAP - 56D2 ELEVATOR": "primary"
+   },
+   "primary": "legacy 'STUCK' (and '=STUCK', the same code with a stray '=') + every STUCK*/TRAP*/INVEST* code carrying a protocol-56 determinant (56A1, 56A2, 56B1, 56B3, 56D1, 56D2, 56O2)",
+   "secondary": {},
+   "rule": "excluded: INFOF 56O1 and REF - 56O1 (no-dispatch records), 67C/67D/57D (not elevator), and non-56 codes caught by the broad download filter (INVEST - 73B4 BOAT STUCK, SICK - 26O20 OBJECT STUCK)",
+   "timestamp": "create_time_incident",
+   "geography": "Cincinnati Fire Department (city) -> 39061 (lat/lon kept, unused)"
+  },
+  "ramsey": {
+   "socrata_id": "khr9-xwfu",
+   "snapshot_file": "raw/cad/ramsey/elev_rows_20260930.csv.gz",
+   "snapshot_sha256": "8447876543a6299dfc8ccc025ca847a833df68c6e54b1b66b47781922737dabc",
+   "label_field": "problem",
+   "incident_id": "master_incident_number",
+   "timestamp_field": "response_date",
+   "tz": "America/Chicago",
+   "fips": [
+    27123
+   ],
+   "observed_labels": {
+    "ELV - Elevator Rescue": "primary"
+   },
+   "primary": [
+    "ELV - Elevator Rescue"
+   ],
+   "secondary": {},
+   "rule": "problem = 'ELV - Elevator Rescue' and agency_type = 'Medical/Fire'",
+   "timestamp": "response_date",
+   "geography": "keep rows whose city is a Ramsey County municipality -> 27123 (ANOKA has changed CITY to: Mounds V, Arden Hills, Falcon Heights, Gem Lake, Lauderdale, Little Canada, Maplewood, Mounds View, New Brighton, North Oaks, North St Paul, Roseville, Shoreview, St Paul, Vadnais Heights, White Bear Lake, White Bear Twp); the value 'ANOKA has changed CITY to: Mounds V' is a corrected entry for Mounds View (Ramsey County) and is kept; Blaine, Spring Lake Park and any other Anoka-side or out-of-county city dropped (none observed in the snapshot)",
+   "observed_geography_values": {
+    "Roseville": 27123,
+    "St Paul": 27123,
+    "Maplewood": 27123,
+    "Vadnais Heights": 27123,
+    "Lauderdale": 27123,
+    "Shoreview": 27123,
+    "North St Paul": 27123,
+    "Arden Hills": 27123,
+    "New Brighton": 27123,
+    "Falcon Heights": 27123,
+    "White Bear Lake": 27123,
+    "Little Canada": 27123,
+    "Mounds View": 27123,
+    "North Oaks": 27123,
+    "ANOKA has changed CITY to: Mounds V": 27123,
+    "White Bear Twp": 27123
+   },
+   "observed_jurisdictions": [
+    "Falcon Heights Fire Department",
+    "Lake Johanna Fire Department",
+    "Little Canada Fire Department",
+    "Maplewood Fire Department",
+    "New Brighton Public Safety (Fire)",
+    "North St. Paul Fire Department",
+    "Roseville Fire Department",
+    "SBM FD",
+    "Spring Lake Park, Blaine, Mounds View Fire Department",
+    "St. Paul Fire Department",
+    "Vadnais Heights Fire Department",
+    "White Bear Lake Fire Department"
+   ]
+  },
+  "everett": {
+   "socrata_id": "w35j-83t3",
+   "snapshot_file": "raw/cad/everett/elev_rows_20260930.csv.gz",
+   "snapshot_sha256": "921570c5fff8607e7d888e6c940b211ebe2f4e779b3f18c44013db534ff33a55",
+   "label_field": "finalcalltype",
+   "incident_id": "incidentnumber",
+   "timestamp_field": "startdatetime",
+   "tz": "America/Los_Angeles",
+   "fips": [
+    53061
+   ],
+   "observed_labels": {
+    "ELEV": "primary"
+   },
+   "primary": [
+    "ELEV"
+   ],
+   "secondary": {},
+   "rule": "finalcalltype = 'ELEV' (final call type; 'ELEVATOR RESPONSE'); rows are unit dispatches -> dedupe by incidentnumber",
+   "timestamp": "startdatetime",
+   "geography": "calllocationfiredepartment = 'EVERETT FIRE DEPARTMENT' -> 53061; calls located in other departments' areas (SOUTH SNOHOMISH COUNTY FIRE AND RESCUE) dropped",
+   "observed_geography_values": {
+    "EVERETT FIRE DEPARTMENT": 53061,
+    "SOUTH SNOHOMISH COUNTY FIRE AND RESCUE": null
+   }
+  }
+ }
+}

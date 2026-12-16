@@ -1,0 +1,81 @@
+{
+  "checked_utc": "2026-09-30T10:35:00Z",
+  "method": "Anonymous GET of each Socrata dataset's metadata (https://<portal>/api/views/<id>.json: licenseId, license, attribution) and, where no dataset licence is set, the portal's published terms page. No account or token.",
+  "dispatch_sources": [
+    {
+      "key": "montgomery",
+      "dataset": "v68m-9rt9",
+      "portal": "data.montgomerycountymd.gov",
+      "licence": "Public Domain (licenseId PUBLIC_DOMAIN)",
+      "attribution": "Montgomery County, MD",
+      "redistribute_rows": true
+    },
+    {
+      "key": "seattle",
+      "dataset": "kzjm-xkqj",
+      "portal": "data.seattle.gov",
+      "licence": "Public Domain (licenseId PUBLIC_DOMAIN)",
+      "attribution": "City of Seattle",
+      "redistribute_rows": true
+    },
+    {
+      "key": "sf",
+      "dataset": "nuek-vuh3",
+      "portal": "data.sfgov.org",
+      "licence": "Open Data Commons Public Domain Dedication and License (PDDL 1.0)",
+      "attribution": null,
+      "redistribute_rows": true
+    },
+    {
+      "key": "cincinnati",
+      "dataset": "vnsz-a3wp",
+      "portal": "data.cincinnati-oh.gov",
+      "licence": "Public Domain (licenseId PUBLIC_DOMAIN)",
+      "attribution": "City of Cincinnati",
+      "redistribute_rows": true
+    },
+    {
+      "key": "nyc",
+      "dataset": "8m42-w767",
+      "portal": "data.cityofnewyork.us",
+      "licence": "none set on the dataset; NYC Open Data terms of use apply (page is script-rendered and its text could not be retrieved anonymously)",
+      "attribution": "Fire Department of New York City (FDNY)",
+      "redistribute_rows": false
+    },
+    {
+      "key": "ramsey",
+      "dataset": "khr9-xwfu",
+      "portal": "data.ramseycountymn.gov",
+      "licence": "none set on the dataset; no portal terms page found",
+      "attribution": "Ramsey County Emergency Communications Center",
+      "redistribute_rows": false
+    },
+    {
+      "key": "everett",
+      "dataset": "w35j-83t3",
+      "portal": "data.everettwa.gov",
+      "licence": "none set on the dataset; City of Everett Open Data Terms of Use (https://everettwa.gov/2464/Open-Data-Terms-of-Use-and-Privacy) permit use, require a stated disclaimer on applications using the data, and reserve the right to require that distribution stop",
+      "attribution": "Sno911",
+      "redistribute_rows": false,
+      "required_disclaimer": "The data made available here has been modified for use from its original source, which is the City of Everett. Neither the City of Everett nor the Information Technology Department makes any claims as to the completeness, timeliness, accuracy or content of any data contained in this application; makes any representation of any kind, including, but not limited to, warranty of the accuracy or fitness for a particular use; nor are any such warranties to be implied or inferred with respect to the information or data furnished herein. The data is subject to change as modifications and updates are complete. It is understood that the information contained in the web feed is being used at one's own risk."
+    }
+  ],
+  "other_sources_checked_this_pass": [
+    {
+      "id": "iem-vtec-warnings",
+      "licence": "Public domain: 'The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose. Attributing the Iowa Environmental Mesonet of Iowa State University would be appreciated.' (https://mesonet.agron.iastate.edu/disclaimer.php)",
+      "redistribute": true
+    },
+    {
+      "id": "nws-zone-county",
+      "licence": "Public domain unless noted: 'The information on National Weather Service (NWS) Web pages are in the public domain, unless specifically noted otherwise, and may be used without charge for any lawful purpose' with no claim of ownership or implied endorsement (https://www.weather.gov/disclaimer)",
+      "redistribute": true
+    },
+    {
+      "id": "timezone-boundary-builder-2024a",
+      "licence": "Output data ODbL 1.0; construction code MIT (repository README and GitHub licence API)",
+      "redistribute": "not needed: the deposit carries county time-zone assignments only, with attribution; if polygons were redistributed, ODbL share-alike would apply"
+    }
+  ],
+  "release_rule": "The deposit carries derived counts (hourly rescue-call counts per onset and control window, onset and control lists) for all seven sources, the retrieval code and the portal query parameters, with attribution; raw dispatch rows are redistributed only for the four public-domain sources, and the Everett disclaimer is reproduced in the release README."
+}

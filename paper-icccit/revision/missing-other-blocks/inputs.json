@@ -1,0 +1,30 @@
+{
+  "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+  "pandas": "3.0.5",
+  "numpy": "2.5.2",
+  "pyarrow": "21.0.0",
+  "sha256": {
+    "disaster-outage-elevator-rescue/experiments/raw/eaglei/eaglei_outages_2015.csv": "49de89b3427d564efbd9c80183caf4e9777966f7e319d4b30d682c1c0d064505",
+    "disaster-outage-elevator-rescue/experiments/raw/eaglei/eaglei_outages_2016.csv": "2c1b364a3b06aee56326174c4644750ea86ba9be4585c5e40eeb7835431bfc9c",
+    "disaster-outage-elevator-rescue/experiments/raw/eaglei/eaglei_outages_2017.csv": "47479c4fd645ec69685447f90baa51f08a85e776cedf612279b3e41c13147c8d",
+    "disaster-outage-elevator-rescue/experiments/raw/eaglei/eaglei_outages_2018.csv": "85e0a864aa272e75892e181f1da4754ed78f7bf0bef75a279d8ab381baa7db70",
+    "disaster-outage-elevator-rescue/experiments/raw/eaglei/eaglei_outages_2019.csv": "4cc277a138b326bd0e1f203558539a9422b40dacdf439e3d5b58ee71d7462d27",
+    "disaster-outage-elevator-rescue/experiments/raw/eaglei/eaglei_outages_2020.csv": "2a20b62e5245b1b9d4fcedc1bdbaf691bb1e17f75094975c8c6cb854f52e721a",
+    "disaster-outage-elevator-rescue/experiments/raw/eaglei/eaglei_outages_2021.csv": "e3e7ac40a40d92d92488501881ab381b8931833e486941424ac55ea20ffde319",
+    "disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2022.csv": "ff8b58ae30fcbaf290f820bcd4f1420e536994bc9f0a87bb80991130478461b0",
+    "disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2023.csv": "c028f42dae8522ecfb787ad0b6461cfc809bb04856eef20cb389e486d5657f7e",
+    "disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2024.csv": "d5d75ea4ef3943446aaf0623e9b451cb4e7796d20cc379de9cf497106ebab2e6",
+    "disaster-power-telecom-restoration/experiments/raw/external/eaglei/eaglei_outages_2025.csv": "4148a4a3b26e58024403cef98ccb324d1656f476613d6afff4451e33faf468c9",
+    "disaster-outage-elevator-rescue/experiments/scratch/confirm/B1/block/pool_353_primary.parquet": "81af97cb990065c64a01b27c81db953472f73a37635d8a621617674e24aa1d88",
+    "disaster-outage-elevator-rescue/experiments/scratch/confirm/B1/block/pool_353_primary.npz": "f9ea518fd441ad8255cc9dfc07282eeffe40b1b7038bfc6171f174dedcf35aab",
+    "disaster-outage-elevator-rescue/experiments/derived/confirm/B1/block-summary.json": "5d1a37d9e65da0c7f346d305e02b78e9332d08ea3e4d30517c14c55fdef380cf",
+    "disaster-outage-elevator-rescue/experiments/scratch/confirm/B2/block_rule/pool_353_primary.parquet": "3a034a9c9d22662efd6bfcb4081d17f841f257c3817ea0ecef8fb56ab882669f",
+    "disaster-outage-elevator-rescue/experiments/scratch/confirm/B2/block_rule/pool_353_primary.npz": "3c6d62299f1cde67567a17ce7c07b64ac5e25d287dde0792b51e6cd1bd725baa",
+    "disaster-outage-elevator-rescue/experiments/derived/confirm/B2/block-summary.json": "ad28aedcdc6e3ae8ad546ff901b9fb4f1d2ec2081d59e3548b6677a26e0a7cc8",
+    "disaster-outage-elevator-rescue/experiments/derived/confirm/pooled.json": "4c30913c7b6faae856d33867c03b53cf357c083c10e60b7061018e1d444dcf7e",
+    "disaster-outage-elevator-rescue/experiments/derived/confirm-v2/C2/confirm-hourly.csv": "e225a80c7b045fe501f11a51e895cc551b0be548a8365cb374dec230521e0d8e",
+    "disaster-outage-elevator-rescue/experiments/derived/confirm-v2/C2/onsets.csv": "77960de44801c9b30e2fb574246f18eae9c5996e9ba4302766fe0e438c798d06",
+    "disaster-outage-elevator-rescue/experiments/derived/confirm-v2/C2/controls.csv": "d06e9dd2d53b8ebbdf2f4e735d8dd70059c657b1d27aad159ddff4bcb0e14d4f",
+    "disaster-outage-elevator-rescue/experiments/derived/confirm-v2/C2/results.json": "4ad447465bca8b901e7a853ba3e796e057e613a0724c5141ae13e36f82596c27"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "python": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "sklearn": "1.9.0",
+  "sha256": {
+    "experiments/derived/onset-staging/results-surge-learn.json": "a18294b5fbff9f569db63d3cec8e88b2c8522a465c90cb9ae7336adb9ff06262",
+    "experiments/code/onset_surge_learn.py": "e781ddacbfd869237861bd61333e3b24fe4b2807b643fe359ab7abe9d309ec2c",
+    "experiments/code/onset_surge_model.py": "77c9bc0f31836f4296b8ded4ec605f479b669e9984121651e187c45903472e7f",
+    "experiments/code/onset_staging_model.py": "709c0fdbfd671c0be39b82a32a4381163df3a1ad3689882103670aff791526e1",
+    "experiments/scratch/strengthen/windows3.parquet": "c26913ed4cb0909466faa178a53edfbaa899de66df5bab31299c6258d97b4be7",
+    "experiments/scratch/confirm/B1/block/windows3.parquet": "773b9fde79526805c425aee2201da9c89a0fd59e11dc7c621794d3365ee1113d",
+    "experiments/scratch/confirm/B2/block_rule/windows3.parquet": "f3d894b71bbeeb50cc3c2ec63e2619c05434376830ec495fbca778f937ab77b9",
+    "experiments/scratch/confirm/B2/block/windows3.parquet": "d64ab641f4ffaaacb8ad7b1635be98f840ce97dfc0635fcbe7946716d1364db5",
+    "experiments/derived/confirm-v2/C1/windows.csv": "a9955f0887973192782b0596a8704f1ae1e19b8e445a87e461e0abb12191959d",
+    "experiments/scratch/confirm-v2/C1/panel_2019/predictions.parquet": "dfd065d16f38a9fbd9d9fca53e738d3cc81dd2c9da42ccd67d10128334c55716"
+  }
+}

@@ -1,0 +1,716 @@
+{
+ "source": "IEM watchwarn.py accept=csv, location_group=states, states=CA,WA,NY,OH,MD,MN",
+ "months": [
+  "2014-11",
+  "2018-11"
+ ],
+ "build_info": {
+  "all_rows_read": 150028,
+  "rows_by_significance": {
+   "Y": 66519,
+   "W": 54694,
+   "A": 25952,
+   "S": 2863
+  },
+  "W_ugc_rows": 39556,
+  "W_ugc_duplicate_event_ugc_rows": 73,
+  "never_active_rows": 365,
+  "ugc_kind_rows": {
+   "county": 23088,
+   "public_zone": 12940,
+   "fire_zone": 3528
+  },
+  "map_src_rows": {
+   "county_ugc": 23088,
+   "bp_in_effect": 12561,
+   "bp_fallback": 1612,
+   "overlay_fire_in_effect": 1224,
+   "": 692,
+   "overlay_public": 379
+  },
+  "marine_zone_rows_unmapped_by_design": 0,
+  "unmapped_land_rows_by_kind": {
+   "fire_zone": 692
+  },
+  "unmapped_land_ugcs_top": {
+   "WAZ675": 42,
+   "WAZ641": 41,
+   "CAZ278": 34,
+   "WAZ639": 33,
+   "CAZ263": 31,
+   "CAZ279": 31,
+   "CAZ204": 30,
+   "WAZ676": 30,
+   "CAZ264": 28,
+   "CAZ216": 27,
+   "CAZ255": 26,
+   "CAZ273": 24,
+   "CAZ248": 23,
+   "CAZ257": 22,
+   "CAZ256": 22,
+   "CAZ240": 20,
+   "CAZ283": 19,
+   "CAZ258": 18,
+   "CAZ250": 16,
+   "WAZ687": 16,
+   "CAZ277": 16,
+   "CAZ295": 14,
+   "MNZ900": 14,
+   "CAZ211": 14,
+   "WAZ660": 13
+  },
+  "unmapped_land_rows_by_year": {
+   "2014": 23,
+   "2015": 150,
+   "2016": 146,
+   "2017": 198,
+   "2018": 175
+  },
+  "county_rows_before_dedup": 43703,
+  "county_rows": 39828,
+  "overlay_rule_check_public_2022-03-22_vs_bp22mr22": {
+   "zones_compared": 3840,
+   "zones_exact_same_county_set": 3434,
+   "county_pair_recall": 0.9900755124056095,
+   "county_pair_precision": 0.9190867214099739
+  },
+  "secs": 159.0,
+  "significances": [
+   "W"
+  ]
+ },
+ "overlap_2018_12_C2_counties": {
+  "extension_rows": 25,
+  "study_rows": 25,
+  "common": 25,
+  "only_extension": [],
+  "only_study": []
+ },
+ "zone_mapping_check_c2_counties": {
+  "zone_date_pairs": 112,
+  "agree": 87,
+  "disagreements": [
+   {
+    "geo_date": "2014-11-01",
+    "ugc": "MDZ503",
+    "bp": [
+     24031
+    ],
+    "overlay": [],
+    "c2_counties_bp": [
+     24031
+    ],
+    "c2_counties_overlay": [],
+    "agree_on_c2_counties": false,
+    "n_rows": 7
+   },
+   {
+    "geo_date": "2014-11-01",
+    "ugc": "MDZ504",
+    "bp": [
+     24031
+    ],
+    "overlay": [],
+    "c2_counties_bp": [
+     24031
+    ],
+    "c2_counties_overlay": [],
+    "agree_on_c2_counties": false,
+    "n_rows": 7
+   },
+   {
+    "geo_date": "2014-11-01",
+    "ugc": "NYZ072",
+    "bp": [
+     36061
+    ],
+    "overlay": [
+     36005,
+     36061
+    ],
+    "c2_counties_bp": [
+     36061
+    ],
+    "c2_counties_overlay": [
+     36005,
+     36061
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 6
+   },
+   {
+    "geo_date": "2014-11-01",
+    "ugc": "NYZ075",
+    "bp": [
+     36047
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36047
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 7
+   },
+   {
+    "geo_date": "2014-11-01",
+    "ugc": "NYZ178",
+    "bp": [
+     36081
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36081
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 7
+   },
+   {
+    "geo_date": "2015-10-01",
+    "ugc": "NYZ072",
+    "bp": [
+     36061
+    ],
+    "overlay": [
+     36005,
+     36061
+    ],
+    "c2_counties_bp": [
+     36061
+    ],
+    "c2_counties_overlay": [
+     36005,
+     36061
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 2
+   },
+   {
+    "geo_date": "2015-10-01",
+    "ugc": "NYZ075",
+    "bp": [
+     36047
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36047
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 6
+   },
+   {
+    "geo_date": "2015-10-01",
+    "ugc": "NYZ178",
+    "bp": [
+     36081
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36081
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 6
+   },
+   {
+    "geo_date": "2016-04-01",
+    "ugc": "NYZ072",
+    "bp": [
+     36061
+    ],
+    "overlay": [
+     36005,
+     36061
+    ],
+    "c2_counties_bp": [
+     36061
+    ],
+    "c2_counties_overlay": [
+     36005,
+     36061
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 7
+   },
+   {
+    "geo_date": "2016-04-01",
+    "ugc": "NYZ075",
+    "bp": [
+     36047
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36047
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 8
+   },
+   {
+    "geo_date": "2016-04-01",
+    "ugc": "NYZ178",
+    "bp": [
+     36081
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36081
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 8
+   },
+   {
+    "geo_date": "2016-10-01",
+    "ugc": "NYZ072",
+    "bp": [
+     36061
+    ],
+    "overlay": [
+     36005,
+     36061
+    ],
+    "c2_counties_bp": [
+     36061
+    ],
+    "c2_counties_overlay": [
+     36005,
+     36061
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 6
+   },
+   {
+    "geo_date": "2016-10-01",
+    "ugc": "NYZ075",
+    "bp": [
+     36047
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36047
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 8
+   },
+   {
+    "geo_date": "2016-10-01",
+    "ugc": "NYZ178",
+    "bp": [
+     36081
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36081
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 8
+   },
+   {
+    "geo_date": "2017-04-01",
+    "ugc": "NYZ075",
+    "bp": [
+     36047
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36047
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 1
+   },
+   {
+    "geo_date": "2017-04-01",
+    "ugc": "NYZ178",
+    "bp": [
+     36081
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36081
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 1
+   },
+   {
+    "geo_date": "2017-10-01",
+    "ugc": "NYZ072",
+    "bp": [
+     36061
+    ],
+    "overlay": [
+     36005,
+     36061
+    ],
+    "c2_counties_bp": [
+     36061
+    ],
+    "c2_counties_overlay": [
+     36005,
+     36061
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 7
+   },
+   {
+    "geo_date": "2017-10-01",
+    "ugc": "NYZ075",
+    "bp": [
+     36047
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36047
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 7
+   },
+   {
+    "geo_date": "2017-10-01",
+    "ugc": "NYZ178",
+    "bp": [
+     36081
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36081
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 13
+   },
+   {
+    "geo_date": "2018-04-01",
+    "ugc": "NYZ072",
+    "bp": [
+     36061
+    ],
+    "overlay": [
+     36005,
+     36061
+    ],
+    "c2_counties_bp": [
+     36061
+    ],
+    "c2_counties_overlay": [
+     36005,
+     36061
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 1
+   },
+   {
+    "geo_date": "2018-04-01",
+    "ugc": "NYZ075",
+    "bp": [
+     36047
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36047
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 1
+   },
+   {
+    "geo_date": "2018-04-01",
+    "ugc": "NYZ178",
+    "bp": [
+     36081
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36081
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 3
+   },
+   {
+    "geo_date": "2018-10-01",
+    "ugc": "NYZ072",
+    "bp": [
+     36061
+    ],
+    "overlay": [
+     36005,
+     36061
+    ],
+    "c2_counties_bp": [
+     36061
+    ],
+    "c2_counties_overlay": [
+     36005,
+     36061
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 2
+   },
+   {
+    "geo_date": "2018-10-01",
+    "ugc": "NYZ075",
+    "bp": [
+     36047
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36047
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 3
+   },
+   {
+    "geo_date": "2018-10-01",
+    "ugc": "NYZ178",
+    "bp": [
+     36081
+    ],
+    "overlay": [
+     36047,
+     36081
+    ],
+    "c2_counties_bp": [
+     36081
+    ],
+    "c2_counties_overlay": [
+     36047,
+     36081
+    ],
+    "agree_on_c2_counties": false,
+    "n_rows": 3
+   }
+  ]
+ },
+ "c2_county_rows_by_year": {
+  "6075": {
+   "2014": 3,
+   "2015": 3,
+   "2016": 3,
+   "2017": 8,
+   "2018": 1
+  },
+  "24031": {
+   "2014": 1,
+   "2015": 61,
+   "2016": 89,
+   "2017": 70,
+   "2018": 106
+  },
+  "27123": {
+   "2014": 1,
+   "2015": 13,
+   "2016": 17,
+   "2017": 6,
+   "2018": 25
+  },
+  "36005": {
+   "2014": 5,
+   "2015": 20,
+   "2016": 27,
+   "2017": 21,
+   "2018": 22
+  },
+  "36047": {
+   "2014": 3,
+   "2015": 19,
+   "2016": 30,
+   "2017": 18,
+   "2018": 24
+  },
+  "36061": {
+   "2014": 2,
+   "2015": 18,
+   "2016": 24,
+   "2017": 18,
+   "2018": 17
+  },
+  "36081": {
+   "2014": 4,
+   "2015": 21,
+   "2016": 32,
+   "2017": 20,
+   "2018": 37
+  },
+  "36085": {
+   "2014": 1,
+   "2015": 14,
+   "2016": 24,
+   "2017": 17,
+   "2018": 14
+  },
+  "39061": {
+   "2014": 3,
+   "2015": 34,
+   "2016": 47,
+   "2017": 59,
+   "2018": 43
+  },
+  "53033": {
+   "2014": 9,
+   "2015": 43,
+   "2016": 23,
+   "2017": 34,
+   "2018": 16
+  },
+  "53061": {
+   "2014": 12,
+   "2015": 56,
+   "2016": 25,
+   "2017": 31,
+   "2018": 18
+  }
+ },
+ "monthly_W_ugc_rows_six_states": {
+  "2014-11": 511,
+  "2014-12": 554,
+  "2015-01": 560,
+  "2015-02": 863,
+  "2015-03": 291,
+  "2015-04": 1056,
+  "2015-05": 762,
+  "2015-06": 1615,
+  "2015-07": 1345,
+  "2015-08": 705,
+  "2015-09": 259,
+  "2015-10": 534,
+  "2015-11": 418,
+  "2015-12": 635,
+  "2016-01": 502,
+  "2016-02": 572,
+  "2016-03": 399,
+  "2016-04": 844,
+  "2016-05": 656,
+  "2016-06": 1257,
+  "2016-07": 1460,
+  "2016-08": 1102,
+  "2016-09": 542,
+  "2016-10": 335,
+  "2016-11": 220,
+  "2016-12": 716,
+  "2017-01": 974,
+  "2017-02": 996,
+  "2017-03": 971,
+  "2017-04": 512,
+  "2017-05": 1069,
+  "2017-06": 1044,
+  "2017-07": 1814,
+  "2017-08": 1152,
+  "2017-09": 629,
+  "2017-10": 730,
+  "2017-11": 671,
+  "2017-12": 618,
+  "2018-01": 694,
+  "2018-02": 660,
+  "2018-03": 704,
+  "2018-04": 1041,
+  "2018-05": 1274,
+  "2018-06": 991,
+  "2018-07": 1254,
+  "2018-08": 1030,
+  "2018-09": 849,
+  "2018-10": 575,
+  "2018-11": 591
+ },
+ "months_below_25pct_of_median": [],
+ "missing_months": [],
+ "secs": 301.2
+}
